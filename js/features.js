@@ -1,7 +1,7 @@
 /* Features: an animated tour of the nine real modules. Each module has its own composition. */
 (function () {
   const RS = window.RS, $ = RS.$, $$ = RS.$$, ic = RS.ic;
-  const tabsEl = $('#ftTabs'), box = $('#ftWin'), stage = $('#ftStage');
+  const tabsEl = $('#trk'), box = $('#ftWin'), stage = $('#ftStage');
 
   const MODS = [
     { key: 'home', nav: 'home', name: 'Home', h: 'Start every day knowing where to look.', p: 'Buying signals, hottest leads, pipeline and recent activity, all on one screen.', call: ['Hottest lead', 'Priya Sharma · score 72', 'bolt'] },
@@ -15,16 +15,50 @@
     { key: 'cockpit', nav: 'cockpit', name: 'Cockpit & Reports', h: 'See what is working, as it happens.', p: 'Funnel, speed to first contact and results by source, course and rep.', call: ['First contact', 'Target 60 min', 'target'] }
   ];
 
-  // ---- tabs ----
-  MODS.forEach((m, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'ft-tab'; b.id = 'ft-t' + i; b.setAttribute('role', 'tab');
-    b.setAttribute('aria-selected', i === 0); b.setAttribute('aria-controls', 'ftWin'); b.tabIndex = i === 0 ? 0 : -1;
-    b.innerHTML = `<span class="nm"><em>${String(i + 1).padStart(2, '0')}</em><span>${m.name}</span></span><span class="ex"><div><h3>${m.h}</h3><p>${m.p}</p><i class="pg"></i></div></span>`;
-    b.addEventListener('click', () => go(i));
-    tabsEl.appendChild(b);
-  });
-  const tabs = $$('.ft-tab', tabsEl);
+  /* ---- ONE storyline: six stages, each demonstrating one or two CRM modules (single source of truth) ----
+     Priya Sharma's Data Science enquiry is followed through every stage; module indexes refer to MODS above. */
+  const STAGES = [
+    { name: 'Capture', t: 'Capture the opportunity', p: 'Every customer journey starts with an enquiry. Capture customer information from connected channels and bring it into one organised sales workspace.', mods: [1], ag: '' },
+    { name: 'Identify', t: 'Recognise the intent', p: 'Understand who is showing genuine interest. Surface buying signals and prioritise the customers who need attention.', mods: [0, 1], ag: 'Disha scores and prioritises the lead.' },
+    { name: 'Connect', t: 'Connect intelligently', p: 'Turn customer interest into meaningful conversations. Keep call outcomes, transcripts and interaction history connected to the customer.', mods: [7, 6], ag: 'Vani places AI calls · Shruti reads the conversation.' },
+    { name: 'Plan', t: 'Turn conversations into action', p: 'Every conversation deserves a next step. Create follow-up tasks, schedule meetings and organise upcoming activities in one place.', mods: [4, 5], ag: '' },
+    { name: 'Manage', t: 'Move the opportunity forward', p: 'Keep customer relationships and sales opportunities connected. Track deal stages, understand deal health and identify risks before they slow progress.', mods: [2, 3], ag: 'Lakshya scores deal health.' },
+    { name: 'Convert', t: 'Convert and measure success', p: 'Turn opportunities into measurable outcomes. Understand conversions, team performance and the health of your sales funnel.', mods: [8], ag: '' }
+  ];
+  const SLOTS = [];                                   // the walkthrough as a flat list of (stage, module) steps
+  STAGES.forEach((st, si) => st.mods.forEach(mi => SLOTS.push({ s: si, m: mi })));
+  const slotOf = (si, mi) => SLOTS.findIndex(x => x.s === si && x.m === mi);
+
+  // journey tracker: Capture, Identify, Connect, Plan, Manage, Convert
+  tabsEl.innerHTML = '<li class="tr-line" aria-hidden="true"><i></i></li>' + STAGES.map((st, i) =>
+    `<li><button type="button" class="tr-b" data-s="${i}" aria-label="Stage ${i + 1} of 6: ${st.name}"><span class="tr-d">${i + 1}</span><span class="tr-l">${st.name}</span></button></li>`).join('');
+  const trBtns = $$('.tr-b', tabsEl), trFill = $('.tr-line i', tabsEl);
+  const card = $('#stCard'), stMods = $('#stMods');
+  const tabs = trBtns;
+  trBtns.forEach((b, i) => b.addEventListener('click', () => go(slotOf(i, STAGES[i].mods[0]))));
+  let curStage = -1;
+  function paintStage(si, mi, animate) {
+    const st = STAGES[si], newStage = si !== curStage;
+    curStage = si;
+    trBtns.forEach((b, i) => { b.classList.toggle('on', i === si); b.classList.toggle('done', i < si); b.setAttribute('aria-current', i === si ? 'step' : 'false'); });
+    if (newStage) {
+      $('.st-n', card).textContent = `Stage ${si + 1} of 6`;
+      $('.st-h', card).textContent = st.t; $('.st-p', card).textContent = st.p;
+      $('.st-ag', card).textContent = st.ag; $('.st-ag', card).style.display = st.ag ? '' : 'none';
+      stMods.innerHTML = st.mods.map(m => `<button type="button" role="tab" class="st-m" data-m="${m}">${MODS[m].name}</button>`).join('');
+      $$('.st-m', stMods).forEach(b => b.addEventListener('click', () => go(slotOf(curStage, +b.dataset.m))));
+      if (animate && !RS.reduce) {
+        gsap.fromTo($('.st-h', card), { yPercent: 105 }, { yPercent: 0, duration: .55, ease: 'power3.out', overwrite: true });
+        gsap.fromTo([$('.st-n', card), $('.st-p', card), $('.st-ag', card), ...$$('.st-m', stMods)], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, stagger: .06, ease: 'power2.out', overwrite: true });
+      }
+    }
+    $$('.st-m', stMods).forEach(b => { const on = +b.dataset.m === mi; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  }
+  function paintLine(k, frac) {                       // orange journey line: continuous through the stages
+    const sl = SLOTS[k], inStage = STAGES[sl.s].mods.length, idx = STAGES[sl.s].mods.indexOf(sl.m);
+    const f = (sl.s + (idx + frac) / inStage) / (STAGES.length - 1);
+    gsap.to(trFill, { scaleX: RS.clamp(f, 0, 1), duration: .35, overwrite: true, ease: 'power1.out' });
+  }
 
   // ---- window shell (shared frame, swapped content) ----
   box.innerHTML = RS.win('<div class="ft-host"></div>', { active: 'home', cls: 'win-ft', w: 860, h: 510, mw: 480, mh: 430 });
@@ -32,7 +66,6 @@
   const win = $('.win', box), host = $('.ft-host', win);
   host.style.cssText = 'position:absolute;inset:0';
   const callEl = document.createElement('div'); callEl.className = 'ft-call'; stage.appendChild(callEl);
-  const mob = document.createElement('div'); mob.className = 'ft-mob'; mob.setAttribute('aria-hidden', 'true'); tabsEl.after(mob);
   const callPos = [{ right: '-1.5%', top: '9%' }, { left: '-1%', bottom: '14%' }, { right: '-2%', bottom: '16%' }, { left: '-1.5%', top: '40%' }, { right: '-1.5%', top: '14%' }, { left: '-1%', bottom: '20%' }, { right: '-2%', top: '16%' }, { left: '-1.5%', bottom: '26%' }, { right: '-1.5%', bottom: '12%' }];
 
   let cur = -1, anim = null, timer = null, paused = false, hovering = false, inView = false, userPick = false, extra = [];
@@ -177,14 +210,12 @@
     return tl;
   };
 
-  function select(i, manual) {
-    if (i === cur) return;
-    const first = cur < 0;
-    cur = i;
-    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; gsap.set($('.pg', t), { scaleX: 0 }); });
-    const m = MODS[i];
-    mob.innerHTML = `<h3>${m.h}</h3><p>${m.p}</p>`;
-    if (RS.narrow()) tabsEl.scrollTo({ left: tabs[i].offsetLeft - 16, behavior: 'smooth' });
+  function select(k, manual) {                          // k = step in SLOTS (stage + module)
+    if (k === cur) return;
+    cur = k;
+    const i = SLOTS[k].m, m = MODS[i];
+    paintStage(SLOTS[k].s, i, true);
+    paintLine(k, 0);
     $$('.sb-i', win).forEach(n => n.classList.toggle('on', n.dataset.nav === m.nav));
     anim && anim.kill();
     clearTimeout(timer);
@@ -199,7 +230,7 @@
     host.appendChild(el);
     if (old) { old.style.pointerEvents = 'none'; gsap.killTweensOf(old); gsap.to(old, { opacity: 0, y: -10, duration: .25, onComplete: () => old.remove() }); gsap.delayedCall(.5, () => old.remove()); }
     gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: .3 });
-    if (RS.reduce) { cur = i; progressTab(); return; }
+    if (RS.reduce) { progressTab(); return; }
     anim = A[m.key](el);
     // floating call-out (depth layer)
     const c = m.call, pos = callPos[i];
@@ -211,59 +242,65 @@
   }
 
   const prog = $('.ft-prog i');
-  function progressTab() { if (!(ftST && ftST.isActive)) gsap.to(prog, { scaleX: (cur + 1) / MODS.length, duration: .5, overwrite: true }); } // the automatic cycle (RS.autoCycle, below) replaces the old per-tab timer
+  function progressTab() { if (!(ftST && ftST.isActive)) gsap.to(prog, { scaleX: (cur + 1) / SLOTS.length, duration: .5, overwrite: true }); } // the automatic cycle (RS.autoCycle, below) replaces the old per-tab timer
   const sync = () => {};
 
-  // keyboard (roving tabindex)
+  // keyboard: arrow keys move between stages when the tracker has focus
   tabsEl.addEventListener('keydown', e => {
     const k = e.key; let n = null;
-    if (k === 'ArrowDown' || k === 'ArrowRight') n = (cur + 1) % MODS.length;
-    else if (k === 'ArrowUp' || k === 'ArrowLeft') n = (cur - 1 + MODS.length) % MODS.length;
-    else if (k === 'Home') n = 0; else if (k === 'End') n = MODS.length - 1;
-    if (n !== null) { e.preventDefault(); go(n); tabs[n].focus(); }
+    if (k === 'ArrowRight' || k === 'ArrowDown') n = Math.min(STAGES.length - 1, curStage + 1);
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') n = Math.max(0, curStage - 1);
+    else if (k === 'Home') n = 0; else if (k === 'End') n = STAGES.length - 1;
+    if (n !== null) { e.preventDefault(); go(slotOf(n, STAGES[n].mods[0])); trBtns[n].focus(); }
   });
   /* scroll-driven tour: the grid pins and the page scroll steps through all nine modules */
-  const SCROLL = !RS.reduce && innerHeight >= 520;
+  const SCROLL = !RS.reduce && innerHeight >= 520 && !RS.narrow();   // tablet / phone: a compact step-by-step walkthrough, no pinned scroll
   let ftST = null;
-  function go(i) {
-    if (!ftST) { select(i, true); return; }
-    const y = ftST.start + ((i + .5) / MODS.length) * (ftST.end - ftST.start);
+  function go(k) {
+    if (!ftST) { select(k, true); return; }
+    const y = ftST.start + ((k + .5) / SLOTS.length) * (ftST.end - ftST.start);
     gsap.to(window, { scrollTo: { y, autoKill: true }, duration: .9, ease: 'power2.inOut', overwrite: true });
   }
   if (SCROLL) {
     ftST = ScrollTrigger.create({
-      id: 'features', trigger: '.ft-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * MODS.length * .3),
+      id: 'tour', trigger: '.ft-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * SLOTS.length * .32),
       pin: true, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: self => {
-        const p = self.progress * MODS.length, i = Math.min(MODS.length - 1, Math.floor(p));
-        if (i !== cur) select(i);
-        gsap.set($('.pg', tabs[cur]), { scaleX: p - i >= 1 ? 1 : p - i });
+        const p = self.progress * SLOTS.length, k = Math.min(SLOTS.length - 1, Math.floor(p));
+        if (k !== cur) select(k);
+        paintLine(k, Math.min(1, p - k));
         gsap.killTweensOf(prog); gsap.set(prog, { scaleX: self.progress });
       }
     });
+    RS.pins.tour = RS.pins.workflow = RS.pins.features = ftST;
   }
 
   select(0);
-  // content animations only start (and the auto-tour only runs) while the section is on screen
+  // content animations only start while the section is on screen
   ScrollTrigger.create({
-    trigger: '#features', start: 'top 70%', end: 'bottom 20%',
+    trigger: '#tour', start: 'top 70%', end: 'bottom 20%',
     onToggle: s => { inView = s.isActive; sync(); anim && (inView ? anim.play() : anim.pause()); }
   });
   if (!inView) anim && anim.pause(0);   // only hold the first module back if the section is not already on screen
 
-  /* ---- automatic cycle: runs from 3 s after load, even if the section has not been scrolled to ---- */
-  let pgAuto = null;
-  const DWELL = 4200;
-  const auto = RS.autoCycle({
-    root: $('#features'), count: MODS.length, dwell: DWELL, index: () => cur,
-    takeover: () => { pgAuto && pgAuto.kill(); pgAuto = null; },
-    step: n => {
-      if (ftST && ftST.isActive) { auto.ignoreScroll(1300); go(n); return; }       // inside the pinned tour: the page moves with it
-      select(n);
-      pgAuto && pgAuto.kill();
-      pgAuto = gsap.fromTo($('.pg', tabs[n]), { scaleX: 0 }, { scaleX: 1, duration: DWELL / 1000, ease: 'none' });
-    }
-  });
+  // narrow screens: a clear "next stage" control instead of a pinned scroll
+  if (!SCROLL) {
+    const nx = document.createElement('button');
+    nx.type = 'button'; nx.className = 'tr-next'; nx.innerHTML = 'Next stage <span aria-hidden="true">→</span>';
+    nx.addEventListener('click', () => { const ns = (curStage + 1) % STAGES.length; go(slotOf(ns, STAGES[ns].mods[0])); });
+    card.appendChild(nx);
+  }
+  // module links elsewhere on the page (footer) open the matching stage and module
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-mod]'); if (!a) return;
+    const mi = MODS.findIndex(m => m.key === a.dataset.mod); if (mi < 0) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const k = SLOTS.findIndex(x => x.m === mi);
+    if (ftST) { const y = ftST.start + ((k + .5) / SLOTS.length) * (ftST.end - ftST.start); gsap.to(window, { scrollTo: { y, autoKill: true }, duration: 1, ease: 'power2.inOut', overwrite: true }); }
+    else { select(k, true); document.getElementById('tour').scrollIntoView({ behavior: RS.reduce ? 'auto' : 'smooth' }); }
+  }, true);
+  // exit line: the walkthrough hands over to the Intelligence section
+  if (!RS.reduce) gsap.from('#tourBridge', { opacity: 0, y: 30, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '#tourBridge', start: 'top 88%', once: true } });
 
   // parallax depth + reveal
   if (!RS.reduce) {
@@ -271,6 +308,6 @@
     gsap.to('.ft-fl2', { y: -90, ease: 'none', scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.to(callEl, { yPercent: -35, ease: 'none', scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.from(win, { y: 70, opacity: 0, scale: .96, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: stage, start: 'top 85%', once: true } });
-    gsap.from('.ft-tab', { opacity: 0, x: -30, stagger: .06, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: tabsEl, start: 'top 85%', once: true } });
+    gsap.from('.tr-b', { opacity: 0, y: 14, stagger: .06, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: tabsEl, start: 'top 85%', once: true } });
   }
 })();

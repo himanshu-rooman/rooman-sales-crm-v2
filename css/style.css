@@ -469,3 +469,50 @@ h2{font-size:clamp(44px,5.6vw,84px)}
 .built-by img{display:block;height:25px;width:auto}
 .built-by:hover{transform:translateY(-2px);box-shadow:0 12px 30px #00000029}
 @media(max-width:760px){.built-by{padding:7px 12px 7px 14px;font-size:12px;gap:7px}.built-by img{height:20px}}
+
+/* ---------- product tour: one CRM window, six stages ---------- */
+.anchor{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none}
+.tour{position:relative}
+.tour .ft-grid{grid-template-columns:minmax(340px,38%) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
+.tour .ft-l{display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.6svh,16px);min-width:0}
+.tour .ft-l h2{font-size:clamp(28px,min(3.3vw,5.2svh),50px);margin:0;line-height:1}
+.tour-p{margin:0;font-size:clamp(13px,1.9svh,15.5px);line-height:1.5;color:#55555a;max-width:460px}
+.tr{list-style:none;padding:0;margin:clamp(2px,.8svh,8px) 0 0;display:flex;position:relative}
+.tr li{flex:1;display:flex;justify-content:center}
+.tr li.tr-line{position:absolute;left:8.33%;right:8.33%;top:13px;height:3px;background:#dcdcdf;border-radius:3px;flex:none;display:block;overflow:hidden}
+.tr-line i{display:block;height:100%;background:var(--or);transform-origin:left;transform:scaleX(0);border-radius:3px}
+.tr-b{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 2px;color:#8a8a90;transition:color .3s}
+.tr-d{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #d4d4d8;font:700 12px var(--dm);transition:background .3s,border-color .3s,color .3s,transform .3s var(--ease),box-shadow .3s}
+.tr-l{font:600 clamp(10.5px,1.5svh,12.5px) var(--dm);letter-spacing:.02em}
+.tr-b:hover .tr-d{border-color:var(--or)}
+.tr-b.done .tr-d{background:var(--or);border-color:var(--or);color:#fff}
+.tr-b.on{color:var(--ink)}.tr-b.on .tr-d{background:var(--ink);border-color:var(--ink);color:#fff;transform:scale(1.14);box-shadow:0 0 0 5px #f7992340}
+.tr-b:focus-visible{outline:2px solid var(--or);outline-offset:4px;border-radius:8px}
+.st-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(12px,2svh,20px) clamp(14px,1.6vw,22px);box-shadow:0 14px 34px -22px #0003;height:clamp(224px,35svh,290px);overflow:hidden}
+.st-top{display:grid;gap:4px}
+.st-n{font:700 11px var(--dm);letter-spacing:.12em;text-transform:uppercase;color:var(--or-d);font-style:normal}
+.st-top{overflow:hidden}
+.st-h{margin:0;font:700 clamp(26px,4svh,36px)/1 var(--fr);text-transform:uppercase}
+.st-p{margin:clamp(6px,1.2svh,10px) 0 clamp(8px,1.6svh,14px);font-size:clamp(12.5px,1.8svh,14.5px);line-height:1.5;color:#55555a}
+.st-mods{display:flex;flex-wrap:wrap;gap:7px}
+.st-m{padding:6px 13px;border-radius:99px;border:1px solid #d9d9dc;background:#fff;font:600 12px var(--dm);color:#44444a;transition:background .25s,border-color .25s,color .25s}
+.st-m:hover{border-color:var(--or)}
+.st-m.on{background:var(--or);border-color:var(--or);color:var(--char)}
+.st-m:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.st-ag{margin:9px 0 0;font:500 12px var(--dm);color:#6a6a70}
+.tour-skip{align-self:flex-start;font:600 12.5px var(--dm);color:#6a6a70;text-decoration:underline;text-underline-offset:3px}
+.tour-skip:hover{color:var(--ink)}
+.tour-note{margin:8px 0 0;font:500 11px var(--dm);color:#8a8a90;text-align:right}
+.tour .ft-tabs{display:none}
+.tr-next{margin-top:12px;padding:9px 18px;border-radius:99px;background:var(--or);color:var(--char);font:700 13px var(--dm)}
+.tour-bridge{margin:0 auto;max-width:880px;padding:clamp(64px,12svh,130px) 6% clamp(56px,10svh,110px);text-align:center;font:700 clamp(28px,4vw,52px)/1.08 var(--fr);text-transform:uppercase;color:var(--ink)}
+@media(max-width:1100px){.tour .ft-grid{grid-template-columns:minmax(300px,40%) minmax(0,1fr)}}
+@media(max-width:900px){
+  .tour .ft-grid{height:auto;min-height:0;grid-template-columns:minmax(0,1fr);padding:96px 0 40px;gap:18px;align-content:start}
+  .tour .ft-l h2{font-size:clamp(28px,8vw,40px)}
+  .tour .ft-pin{height:auto}
+  .tour-note{text-align:center}
+  .tr-l{font-size:10.5px}
+  .st-card{height:auto;min-height:0;overflow:visible}
+}
+@media(max-width:560px){.tr-l{font-size:9.5px;letter-spacing:0}.tr-d{width:26px;height:26px}.tr li.tr-line{top:12px}}

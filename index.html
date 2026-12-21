@@ -20,8 +20,7 @@
   <a class="brand" href="#home" aria-label="Rooman Sales CRM, back to top"><img src="assets/logo.webp" width="132" height="34" alt="Rooman"></a>
   <nav id="navlinks" aria-label="Main">
     <span class="nav-ind" aria-hidden="true"></span>
-    <a href="#workflow" data-s="workflow">How it works</a>
-    <a href="#features" data-s="features">Inside the CRM</a>
+    <a href="#tour" data-s="tour">Product Tour</a>
     <a href="#intelligence" data-s="intelligence">Intelligence</a>
     <a href="#teams" data-s="teams">Who it’s for</a>
     <a href="#faq" data-s="faq">FAQ</a>
@@ -63,7 +62,7 @@
     <p class="hero-p">From capturing leads to closing deals, bring AI, customer intelligence and sales execution together in one connected workspace.</p>
     <div class="cta-row">
       <a class="btn btn-solid" href="https://crm.rooman.net/" target="_blank" rel="noopener">Login<span class="sr"> (opens in a new tab)</span></a>
-      <a class="btn btn-line" href="#workflow" data-go="workflow">Explore CRM</a>
+      <a class="btn btn-line" href="#tour" data-go="tour">Explore CRM</a>
     </div>
   </div>
 
@@ -102,46 +101,35 @@
   </div>
 </section>
 
-<!-- ============ 3. WORKFLOW ============ -->
-<section id="workflow" class="workflow" aria-labelledby="wf-h">
-  <div class="wf-pin"><div class="wf-stage">
-    <div class="wf-l">
-      <h2 id="wf-h">FROM THE FIRST HELLO TO THE FINAL <span class="mk"><span class="mk-t">CONVERSION.</span></span></h2>
-      <ol class="wf-steps" id="wfSteps">
-        <li><button type="button"><span class="n">01</span><span class="t">Capture the enquiry</span></button><p>Enquiries from the website, WhatsApp and e-mail land in Leads, where Priya’s course enquiry is waiting.</p></li>
-        <li><button type="button"><span class="n">02</span><span class="t">Understand interest</span></button><p>A submitted form, an opened e-mail and a clicked link are buying signals. They push Priya to the top.</p></li>
-        <li><button type="button"><span class="n">03</span><span class="t">Start the conversation</span></button><p>Open the lead, call, and keep the transcript and history together in one place.</p></li>
-        <li><button type="button"><span class="n">04</span><span class="t">Plan the next action</span></button><p>Create a High-priority follow-up task, schedule an online meeting, and watch both land in the Calendar.</p></li>
-        <li><button type="button"><span class="n">05</span><span class="t">Manage the opportunity</span></button><p>The qualified lead becomes a deal. Its stage, health score and risks show what needs attention.</p></li>
-        <li><button type="button"><span class="n">06</span><span class="t">Complete the conversion</span></button><p>The deal closes, and the Cockpit counts it: funnel, speed to first contact and enrolments.</p></li>
-      </ol>
-    </div>
-    <div class="wf-r">
-      <div class="wf-win" id="wfWin"></div>
-      <div class="wf-cap" aria-live="polite"><span class="wf-no">01</span><b class="wf-ct">Capture the enquiry</b></div>
-      <div class="wf-prog" aria-hidden="true"><i></i></div>
-    </div>
-  </div></div>
-</section>
-
-<!-- ============ 4. FEATURES ============ -->
-<section id="features" class="features" aria-labelledby="ft-h">
+<!-- ============ 3. PRODUCT TOUR (one customer, six stages, one CRM window) ============ -->
+<section id="tour" class="features tour" aria-labelledby="ft-h">
+  <span id="workflow" class="anchor" aria-hidden="true"></span><span id="features" class="anchor" aria-hidden="true"></span>
   <div class="ft-pin">
     <div class="ft-grid">
       <div class="ft-l">
-        <h2 id="ft-h">NINE MODULES. <span class="mk"><span class="mk-t">ONE CUSTOMER RECORD.</span></span></h2>
-        <div class="ft-tabs" id="ftTabs" role="tablist" aria-label="CRM modules" aria-orientation="vertical"></div>
+        <h2 id="ft-h">EVERY STAGE OF SALES. <span class="mk"><span class="mk-t">ONE CONNECTED WORKSPACE.</span></span></h2>
+        <p class="tour-p">From the first customer enquiry to the final conversion, discover how every part of Rooman Sales CRM works together.</p>
+        <ol class="tr" id="trk" aria-label="Sales journey"></ol>
+        <div class="st-card" id="stCard" aria-live="polite">
+          <div class="st-top"><em class="st-n"></em><h3 class="st-h"></h3></div>
+          <p class="st-p"></p>
+          <div class="st-mods" id="stMods" role="tablist" aria-label="CRM modules in this stage"></div>
+          <p class="st-ag"></p>
+        </div>
+        <a class="tour-skip" href="#intelligence" data-go="intelligence">Skip walkthrough <span aria-hidden="true">↓</span></a>
       </div>
       <div class="ft-r">
         <div class="ft-stage" id="ftStage">
           <div class="ft-fl ft-fl1" aria-hidden="true"></div>
           <div class="ft-fl ft-fl2" aria-hidden="true"></div>
-          <div class="ft-winbox" id="ftWin" role="tabpanel" aria-live="polite"></div>
+          <div class="ft-winbox" id="ftWin" role="region" aria-label="Rooman Sales CRM, demonstration with sample data" aria-live="polite"></div>
         </div>
         <div class="wf-prog ft-prog" aria-hidden="true"><i></i></div>
+        <p class="tour-note">Demonstration data. Nothing here is sent to the CRM.</p>
       </div>
     </div>
   </div>
+  <p class="tour-bridge" id="tourBridge">Behind every smarter sales decision is an intelligent system working with your team.</p>
 </section>
 
 <!-- ============ 5. INTELLIGENCE ============ -->
@@ -350,8 +338,8 @@
     <a class="foot-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
   </div>
   <nav class="foot-cols" aria-label="Footer">
-      <div class="fc"><h3>Sales CRM</h3><ul><li><a href="#workflow">How it works</a></li><li><a href="#features">Inside the CRM</a></li><li><a href="#intelligence">Intelligence</a></li><li><a href="#teams">Who it’s for</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://crm.rooman.net/">Login</a></li></ul></div>
-      <div class="fc"><h3>Inside the CRM</h3><ul><li><a href="#features">Home</a></li><li><a href="#features">Leads</a></li><li><a href="#features">Contacts &amp; Accounts</a></li><li><a href="#features">Deals</a></li><li><a href="#features">Tasks</a></li><li><a href="#features">Calendar &amp; Meetings</a></li><li><a href="#features">Calls &amp; Recordings</a></li><li><a href="#features">Live AI Calls</a></li><li><a href="#features">Cockpit &amp; Reports</a></li></ul></div>
+      <div class="fc"><h3>Sales CRM</h3><ul><li><a href="#tour">Product Tour</a></li><li><a href="#intelligence">Intelligence</a></li><li><a href="#teams">Who it’s for</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://crm.rooman.net/">Login</a></li></ul></div>
+      <div class="fc"><h3>Inside the CRM</h3><ul><li><a href="#tour" data-mod="home">Home</a></li><li><a href="#tour" data-mod="leads">Leads</a></li><li><a href="#tour" data-mod="contacts">Contacts &amp; Accounts</a></li><li><a href="#tour" data-mod="deals">Deals</a></li><li><a href="#tour" data-mod="tasks">Tasks</a></li><li><a href="#tour" data-mod="calendar">Calendar &amp; Meetings</a></li><li><a href="#tour" data-mod="calls">Calls &amp; Recordings</a></li><li><a href="#tour" data-mod="live">Live AI Calls</a></li><li><a href="#tour" data-mod="cockpit">Cockpit &amp; Reports</a></li></ul></div>
       <div class="fc"><h3>AI agents</h3><ul><li><a href="#intelligence">Shruti</a></li><li><a href="#intelligence">Disha</a></li><li><a href="#intelligence">Anu</a></li><li><a href="#intelligence">Vani</a></li><li><a href="#intelligence">Lakshya</a></li><li><a href="#intelligence">Gyan</a></li><li><a href="#intelligence">Mitra</a></li><li><a href="#intelligence">Vidhi</a></li><li><a href="#intelligence">Shuchi</a></li><li><a href="#intelligence">Guru</a></li><li><a href="#intelligence">Ask CRM</a></li></ul></div>
       <div class="fc"><h3>Rooman</h3><ul><li><a href="https://rooman.com">Rooman</a></li><li><a href="https://rooman.com/build/aicxo">AICXO</a></li><li><a href="https://rooman-ai-cso.pages.dev">AI CSO</a></li><li><a href="https://rooman-voice-landing-site.vercel.app/">Voice</a></li><li><a href="https://rooman.com/contact">Contact us</a></li></ul></div>
       <div class="fc fc-contact">
@@ -379,7 +367,6 @@
 <script src="js/auto.js"></script>
 <script src="js/hero.js"></script>
 <script src="js/problem.js"></script>
-<script src="js/workflow.js"></script>
 <script src="js/features.js"></script>
 <script src="js/intel.js"></script>
 <script src="js/teams.js"></script>

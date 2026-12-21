@@ -34,7 +34,7 @@
     links.forEach(l => { const on = l.dataset.s === id; l.classList.toggle('on', on); on ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); });
     moveInd(links.find(l => l.dataset.s === id));
   }
-  ['workflow', 'features', 'intelligence', 'teams', 'faq'].forEach(id => {
+  ['tour', 'intelligence', 'teams', 'faq'].forEach(id => {
     ScrollTrigger.create({
       trigger: '#' + id, start: 'top 55%', end: 'bottom 55%',
       onToggle: s => { if (s.isActive) setActive(id); else if (active === id) setActive(null); }
@@ -100,7 +100,7 @@
   /* ---------- section entrances ---------- */
   RS.marks($$('.mk').filter(m => !m.closest('.hero, .problem')));
   if (!RS.reduce) {
-    RS.reveal('.features .sec-head > *', { y: 40 });
+    
     RS.reveal('.fq-i', { y: 30, stagger: .06 });
     gsap.from('.faq-t h2', { yPercent: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.faq-t', start: 'top 82%', once: true } });
     gsap.from('.closing-panel', { y: 80, opacity: 0, scale: .96, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.closing-panel', start: 'top 90%', once: true } });
