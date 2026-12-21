@@ -56,7 +56,7 @@ h2{font-size:clamp(44px,5.6vw,84px)}
 #menu[aria-expanded=true] span:first-child{top:21px;transform:rotate(45deg)}#menu[aria-expanded=true] span:last-child{top:21px;transform:rotate(-45deg)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:max(820px,100svh);padding:clamp(108px,15svh,150px) 0 40px;text-align:center;background:linear-gradient(180deg,#fafafa 0%,#f4f4f4 58%,#fcfcfc)}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;padding:clamp(92px,13svh,150px) 0 clamp(36px,6svh,56px);text-align:center;background:linear-gradient(180deg,#fafafa 0%,#f4f4f4 58%,#fcfcfc)}
 .hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .scenery{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%}
 .px{will-change:transform}
@@ -67,7 +67,7 @@ h2{font-size:clamp(44px,5.6vw,84px)}
 @keyframes float{50%{translate:0 -12px;rotate:3deg}}
 .hero-copy{position:relative;z-index:2;padding-inline:4%}
 .hero-eyebrow{color:#343436;margin-bottom:6px}
-.hero h1{font-size:clamp(54px,min(7.4vw,11svh),118px);margin:0 0 clamp(14px,2.4svh,24px);letter-spacing:-.012em}
+.hero h1{font-size:clamp(46px,min(7.4vw,9svh),118px);margin:0 0 clamp(10px,2.2svh,24px);letter-spacing:-.012em}
 .ln{display:block;overflow:hidden;padding:.02em .2em .06em;margin:0 -.2em}
 .ln-i{display:inline-block;will-change:transform}
 .hero h1 .mk-t{color:var(--ink)}
@@ -78,9 +78,9 @@ h2{font-size:clamp(44px,5.6vw,84px)}
 .op{position:relative;display:inline-block;color:var(--or-t)}
 .sp{position:absolute;fill:var(--or);width:.36em;height:.36em;opacity:0}
 .sp.s1{right:-.34em;top:-.04em}.sp.s2{right:-.5em;top:.34em;width:.2em;height:.2em}
-.hero-p{max-width:780px;margin:0 auto clamp(18px,3svh,28px);font-size:clamp(16px,1.35vw,19.5px);color:#444;line-height:1.55}
+.hero-p{max-width:780px;margin:0 auto clamp(14px,3svh,28px);font-size:clamp(15px,min(1.35vw,2.6svh),19.5px);color:#444;line-height:1.55}
 .cta-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-.flow{position:relative;width:min(1100px,92%);height:clamp(190px,26svh,240px);margin:clamp(26px,4svh,44px) auto 0;z-index:2}
+.flow{position:relative;width:min(1100px,92%);height:clamp(130px,21svh,240px);margin:clamp(14px,3.5svh,44px) auto 0;z-index:2}
 .flow-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .flow-base{fill:none;stroke:#e88b19;stroke-opacity:.55;stroke-width:2;stroke-dasharray:7 8}
 .flow-done{fill:none;stroke:var(--or);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
@@ -155,9 +155,9 @@ h2{font-size:clamp(44px,5.6vw,84px)}
 .features{position:relative;background:#fff;border-top:1px solid #eee;padding:clamp(80px,10vw,150px) 0}
 .ft-grid{display:grid;grid-template-columns:minmax(290px,33%) minmax(0,1fr);gap:clamp(24px,3.4vw,64px);align-items:start}
 .ft-tabs{position:sticky;top:110px}
-.ft-tab{display:block;width:100%;text-align:left;border-top:1px solid #dcdcdc;position:relative;padding:11px 0;transition:padding .4s var(--ease)}
+.ft-tab{display:block;width:100%;text-align:left;border-top:1px solid #dcdcdc;position:relative;padding:clamp(5px,1.1svh,11px) 0;transition:padding .4s var(--ease)}
 .ft-tab:last-child{border-bottom:1px solid #dcdcdc}
-.ft-tab .nm{display:flex;gap:14px;align-items:baseline;font:700 clamp(23px,2.2vw,31px) var(--fr);text-transform:uppercase;color:#a2a2a6;transition:color .3s,transform .4s var(--ease);letter-spacing:.005em}
+.ft-tab .nm{display:flex;gap:14px;align-items:baseline;font:700 clamp(19px,min(2.2vw,3.5svh),31px) var(--fr);text-transform:uppercase;color:#a2a2a6;transition:color .3s,transform .4s var(--ease);letter-spacing:.005em}
 .ft-tab .nm em{font:700 12.5px var(--dm);letter-spacing:.1em;min-width:22px;font-style:normal}
 .ft-tab:hover .nm{color:var(--ink);transform:translateX(6px)}
 .ft-tab .nm span{position:relative;isolation:isolate}
@@ -166,7 +166,7 @@ h2{font-size:clamp(44px,5.6vw,84px)}
 .ft-tab .ex{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
 .ft-tab .ex>div{overflow:hidden;padding-left:36px}
 .ft-tab[aria-selected=true] .ex{grid-template-rows:1fr}
-.ft-tab h3{font:700 17px/1.3 var(--dm);margin:10px 0 5px}.ft-tab .ex p{font-size:14.5px;line-height:1.55;color:#55555a;padding-bottom:6px}
+.ft-tab h3{font:700 clamp(14px,2svh,17px)/1.3 var(--dm);margin:clamp(5px,1.1svh,10px) 0 5px}.ft-tab .ex p{font-size:clamp(12.5px,1.75svh,14.5px);line-height:1.5;color:#55555a;padding-bottom:6px}
 .ft-tab .pg{display:block;height:3px;border-radius:3px;background:var(--or);transform:scaleX(0);transform-origin:left;margin:8px 0 4px}
 .ft-stage{position:relative;padding:34px 0 34px 8px}
 .ft-fl1{position:absolute;z-index:0;inset:6px -3% 6px 11%;border-radius:38px;background:linear-gradient(150deg,#fff0b7,#f9d468 64%,#f79923);transform:rotate(-1.6deg)}

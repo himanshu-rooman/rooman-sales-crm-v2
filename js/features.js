@@ -233,7 +233,7 @@
   if (RS.reduce) playBtn.style.display = 'none';
 
   /* scroll-driven tour: the grid pins and the page scroll steps through all nine modules */
-  const SCROLL = !RS.reduce && innerHeight >= 620;
+  const SCROLL = !RS.reduce && innerHeight >= 520;
   let ftST = null;
   function go(i) {
     if (!ftST) { select(i, true); return; }
@@ -243,7 +243,7 @@
   if (SCROLL) {
     playBtn.style.display = 'none';
     ftST = ScrollTrigger.create({
-      id: 'features', trigger: '.ft-grid', start: () => 'top ' + (RS.narrow() ? 84 : 96) + 'px', end: () => '+=' + Math.round(innerHeight * MODS.length * .3),
+      id: 'features', trigger: '.ft-grid', start: () => 'top ' + Math.round(Math.min(RS.narrow() ? 84 : 96, innerHeight * .1)) + 'px', end: () => '+=' + Math.round(innerHeight * MODS.length * .3),
       pin: true, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: self => {
         const p = self.progress * MODS.length, i = Math.min(MODS.length - 1, Math.floor(p));
