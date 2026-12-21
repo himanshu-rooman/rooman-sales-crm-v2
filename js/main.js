@@ -107,18 +107,7 @@
     gsap.from('.cl-copy > *', { y: 36, opacity: 0, stagger: .12, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.closing-panel', start: 'top 78%', once: true } });
     gsap.from('.closing .btn', { scale: .8, opacity: 0, duration: .7, ease: 'back.out(2)', scrollTrigger: { trigger: '.closing-panel', start: 'top 72%', once: true } });
     gsap.from('.footer .wordmark', { yPercent: 25, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.footer', start: 'top 85%', once: true } });
-    // the closing plane flies its dashed route
-    const cp = $('.cl-plane'), route = $('.cl-route path'), panel = $('.closing-panel');
-    const o = { p: 0 };
-    const ro = () => {
-      const w = panel.clientWidth, h = panel.clientHeight, L = route.getTotalLength();
-      const f = o.p, a = route.getPointAtLength(L * f), b = route.getPointAtLength(Math.min(L, L * f + 4));
-      const sx = w / 600, sy = h / 200;
-      gsap.set(cp, { x: a.x * sx, y: a.y * sy, rotation: Math.atan2((b.y - a.y) * sy, (b.x - a.x) * sx) * 180 / Math.PI + 17 });
-    };
-    gsap.to(o, { p: 1, duration: 9, ease: 'none', repeat: -1, onUpdate: ro, scrollTrigger: { trigger: panel, start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' } });
-    ro();
-  } else { $('.cl-plane').style.display = 'none'; }
+  }
 
   /* ---------- boot ---------- */
   RS.observeFit();
