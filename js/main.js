@@ -1,0 +1,129 @@
+/* Navigation, FAQ, generic reveals and boot. */
+(function () {
+  const RS = window.RS, $ = RS.$, $$ = RS.$$;
+  const nav = $('#nav'), links = $$('#navlinks a'), ind = $('.nav-ind'), menu = $('#menu'), navLinks = $('#navlinks');
+
+  /* ---------- navbar: hides on the way down, returns on the way up ---------- */
+  let hidden = false, lock = false, menuOpen = false;
+  function showNav(v) {
+    if (v === !hidden) return;
+    hidden = !v;
+    gsap.to(nav, { yPercent: v ? 0 : -170, duration: .5, ease: v ? 'power3.out' : 'power3.in', overwrite: 'auto' });
+  }
+  RS.navLock = v => { lock = v; if (v) showNav(true); };
+  ScrollTrigger.create({
+    start: 0, end: 'max',
+    onUpdate: self => {
+      if (lock || menuOpen) return;
+      const y = self.scroll();
+      if (y < 90) showNav(true);
+      else if (self.direction === 1 && y > 140) showNav(false);
+      else if (self.direction === -1) showNav(true);
+    }
+  });
+
+  /* ---------- active section + sliding indicator ---------- */
+  let active = null;
+  function moveInd(a) {
+    if (!a) { gsap.to(ind, { opacity: 0, duration: .25 }); return; }
+    gsap.to(ind, { x: a.offsetLeft, width: a.offsetWidth, opacity: 1, duration: .55, ease: 'power3.out' });
+  }
+  function setActive(id) {
+    if (id === active) return;
+    active = id;
+    links.forEach(l => { const on = l.dataset.s === id; l.classList.toggle('on', on); on ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); });
+    moveInd(links.find(l => l.dataset.s === id));
+  }
+  ['workflow', 'features', 'intelligence', 'teams', 'faq'].forEach(id => {
+    ScrollTrigger.create({
+      trigger: '#' + id, start: 'top 55%', end: 'bottom 55%',
+      onToggle: s => { if (s.isActive) setActive(id); else if (active === id) setActive(null); }
+    });
+  });
+  ScrollTrigger.create({ trigger: '#home', start: 'top top', end: 'bottom 55%', onToggle: s => s.isActive && setActive(null) });
+  ScrollTrigger.create({ trigger: '#problem', start: 'top 55%', end: 'bottom 55%', onToggle: s => s.isActive && setActive(null) });
+  ScrollTrigger.create({ trigger: '#cta', start: 'top 70%', onToggle: s => s.isActive && setActive(null) });
+  addEventListener('resize', () => moveInd(links.find(l => l.dataset.s === active)));
+
+  /* ---------- animated section navigation ---------- */
+  function targetY(id) {
+    if (id === 'home') return 0;
+    const pin = RS.pins[id];
+    if (pin) return pin.start;
+    const el = document.getElementById(id);
+    return el.getBoundingClientRect().top + scrollY;
+  }
+  let navTween = null;
+  RS.goto = function (id) {
+    const el = document.getElementById(id); if (!el) return;
+    RS.teams && RS.teams.unlock();
+    RS.teams && RS.teams.setNavigating(true);
+    const y = Math.max(0, Math.round(targetY(id)));
+    const dist = Math.abs(y - scrollY);
+    navTween && navTween.kill();
+    closeMenu();
+    if (RS.reduce || dist < 4) { scrollTo(0, y); RS.teams && RS.teams.setNavigating(false); id === 'teams' && RS.teams.captureHere(); return; }
+    navTween = gsap.to(window, {
+      scrollTo: { y, autoKill: true }, duration: RS.clamp(.7 + dist / 2600, .8, 2.4), ease: 'power3.inOut', overwrite: true,
+      onComplete: () => { RS.teams && RS.teams.setNavigating(false); if (id === 'teams') RS.teams.captureHere(); },
+      onInterrupt: () => { RS.teams && RS.teams.setNavigating(false); }
+    });
+    history.replaceState(null, '', id === 'home' ? location.pathname : '#' + id);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = (a.dataset.go || a.getAttribute('href').slice(1));
+    if (!id || !document.getElementById(id)) return;
+    e.preventDefault(); RS.goto(id);
+  });
+
+  /* ---------- mobile menu ---------- */
+  function closeMenu() { if (!menuOpen) return; menuOpen = false; menu.setAttribute('aria-expanded', 'false'); navLinks.classList.remove('open'); }
+  menu.addEventListener('click', () => {
+    menuOpen = !menuOpen; menu.setAttribute('aria-expanded', menuOpen); navLinks.classList.toggle('open', menuOpen);
+    if (menuOpen) showNav(true);
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  /* ---------- FAQ accordion ---------- */
+  const items = $$('.fq-i');
+  items.forEach(it => {
+    const b = $('button', it);
+    b.addEventListener('click', () => {
+      const open = !it.classList.contains('open');
+      items.forEach(o => { o.classList.remove('open'); $('button', o).setAttribute('aria-expanded', 'false'); });
+      if (open) { it.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  /* ---------- section entrances ---------- */
+  RS.marks($$('.mk').filter(m => !m.closest('.hero, .problem')));
+  if (!RS.reduce) {
+    RS.reveal('.features .sec-head > *', { y: 40 });
+    RS.reveal('.fq-i', { y: 30, stagger: .06 });
+    gsap.from('.faq-t h2', { yPercent: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.faq-t', start: 'top 82%', once: true } });
+    gsap.from('.closing-panel', { y: 80, opacity: 0, scale: .96, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.closing-panel', start: 'top 90%', once: true } });
+    gsap.from('.cl-copy > *', { y: 36, opacity: 0, stagger: .12, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.closing-panel', start: 'top 78%', once: true } });
+    gsap.from('.closing .btn', { scale: .8, opacity: 0, duration: .7, ease: 'back.out(2)', scrollTrigger: { trigger: '.closing-panel', start: 'top 72%', once: true } });
+    gsap.from('.footer .wordmark', { yPercent: 25, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.footer', start: 'top 85%', once: true } });
+    // the closing plane flies its dashed route
+    const cp = $('.cl-plane'), route = $('.cl-route path'), panel = $('.closing-panel');
+    const o = { p: 0 };
+    const ro = () => {
+      const w = panel.clientWidth, h = panel.clientHeight, L = route.getTotalLength();
+      const f = o.p, a = route.getPointAtLength(L * f), b = route.getPointAtLength(Math.min(L, L * f + 4));
+      const sx = w / 600, sy = h / 200;
+      gsap.set(cp, { x: a.x * sx, y: a.y * sy, rotation: Math.atan2((b.y - a.y) * sy, (b.x - a.x) * sx) * 180 / Math.PI + 17 });
+    };
+    gsap.to(o, { p: 1, duration: 9, ease: 'none', repeat: -1, onUpdate: ro, scrollTrigger: { trigger: panel, start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' } });
+    ro();
+  } else { $('.cl-plane').style.display = 'none'; }
+
+  /* ---------- boot ---------- */
+  RS.observeFit();
+  const boot = () => { RS.fit(); ScrollTrigger.refresh(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { RS.heroPlace && RS.heroPlace(); boot(); });
+  addEventListener('load', () => setTimeout(boot, 50));
+  window.__rsReady = true;
+})();
