@@ -1,7 +1,7 @@
 /* Features: an animated tour of the nine real modules. Each module has its own composition. */
 (function () {
   const RS = window.RS, $ = RS.$, $$ = RS.$$, ic = RS.ic;
-  const tabsEl = $('#ftTabs'), box = $('#ftWin'), stage = $('#ftStage'), playBtn = $('#ftPlay');
+  const tabsEl = $('#ftTabs'), box = $('#ftWin'), stage = $('#ftStage');
 
   const MODS = [
     { key: 'home', nav: 'home', name: 'Home', h: 'Start every day knowing where to look.', p: 'Buying signals, hottest leads, pipeline and recent activity, all on one screen.', call: ['Hottest lead', 'Priya Sharma · score 72', 'bolt'] },
@@ -190,12 +190,14 @@
     clearTimeout(timer);
     extra.forEach(t => t.kill()); extra = [];
     // swap content
-    const old = host.firstElementChild;
+    // sweep: anything still left from a faster-than-fade switch goes now, so screens never stack
+    while (host.children.length > 1) { gsap.killTweensOf(host.firstElementChild); host.firstElementChild.remove(); }
+    const old = host.lastElementChild;
     const el = document.createElement('div');
     el.style.cssText = 'position:absolute;inset:0';
     el.innerHTML = RS.features[m.key]();
     host.appendChild(el);
-    if (old) gsap.to(old, { opacity: 0, y: -10, duration: .25, onComplete: () => old.remove() });
+    if (old) { old.style.pointerEvents = 'none'; gsap.killTweensOf(old); gsap.to(old, { opacity: 0, y: -10, duration: .25, onComplete: () => old.remove() }); gsap.delayedCall(.5, () => old.remove()); }
     gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: .3 });
     if (RS.reduce) { cur = i; progressTab(); return; }
     anim = A[m.key](el);
@@ -208,13 +210,9 @@
     progressTab();
   }
 
-  let pgTween = null;
-  function progressTab() {
-    pgTween && pgTween.kill();
-    if (RS.reduce || SCROLL) return;
-    pgTween = gsap.to($('.pg', tabs[cur]), { scaleX: 1, duration: 8.5, ease: 'none', paused: paused || hovering || !inView, onComplete: () => select((cur + 1) % MODS.length) });
-  }
-  const sync = () => pgTween && pgTween.paused(paused || hovering || !inView);
+  const prog = $('.ft-prog i');
+  function progressTab() { if (!(ftST && ftST.isActive)) gsap.to(prog, { scaleX: (cur + 1) / MODS.length, duration: .5, overwrite: true }); } // the automatic cycle (RS.autoCycle, below) replaces the old per-tab timer
+  const sync = () => {};
 
   // keyboard (roving tabindex)
   tabsEl.addEventListener('keydown', e => {
@@ -224,14 +222,6 @@
     else if (k === 'Home') n = 0; else if (k === 'End') n = MODS.length - 1;
     if (n !== null) { e.preventDefault(); go(n); tabs[n].focus(); }
   });
-  [tabsEl, box].forEach(n => { n.addEventListener('pointerenter', () => { hovering = true; sync(); }); n.addEventListener('pointerleave', () => { hovering = false; sync(); }); });
-  tabsEl.addEventListener('focusin', () => { hovering = true; sync(); }); tabsEl.addEventListener('focusout', () => { hovering = false; sync(); });
-  playBtn.addEventListener('click', () => {
-    paused = !paused; playBtn.textContent = paused ? '▶' : 'Ⅱ';
-    playBtn.setAttribute('aria-label', paused ? 'Play automatic tour' : 'Pause automatic tour'); sync();
-  });
-  if (RS.reduce) playBtn.style.display = 'none';
-
   /* scroll-driven tour: the grid pins and the page scroll steps through all nine modules */
   const SCROLL = !RS.reduce && innerHeight >= 520;
   let ftST = null;
@@ -241,14 +231,14 @@
     gsap.to(window, { scrollTo: { y, autoKill: true }, duration: .9, ease: 'power2.inOut', overwrite: true });
   }
   if (SCROLL) {
-    playBtn.style.display = 'none';
     ftST = ScrollTrigger.create({
-      id: 'features', trigger: '.ft-pin', start: () => 'top ' + Math.round(Math.min(RS.narrow() ? 84 : 96, innerHeight * .1)) + 'px', end: () => '+=' + Math.round(innerHeight * MODS.length * .3),
+      id: 'features', trigger: '.ft-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * MODS.length * .3),
       pin: true, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: self => {
         const p = self.progress * MODS.length, i = Math.min(MODS.length - 1, Math.floor(p));
         if (i !== cur) select(i);
         gsap.set($('.pg', tabs[cur]), { scaleX: p - i >= 1 ? 1 : p - i });
+        gsap.killTweensOf(prog); gsap.set(prog, { scaleX: self.progress });
       }
     });
   }
@@ -259,7 +249,21 @@
     trigger: '#features', start: 'top 70%', end: 'bottom 20%',
     onToggle: s => { inView = s.isActive; sync(); anim && (inView ? anim.play() : anim.pause()); }
   });
-  anim && anim.pause(0);
+  if (!inView) anim && anim.pause(0);   // only hold the first module back if the section is not already on screen
+
+  /* ---- automatic cycle: runs from 3 s after load, even if the section has not been scrolled to ---- */
+  let pgAuto = null;
+  const DWELL = 4200;
+  const auto = RS.autoCycle({
+    root: $('#features'), count: MODS.length, dwell: DWELL, index: () => cur,
+    takeover: () => { pgAuto && pgAuto.kill(); pgAuto = null; },
+    step: n => {
+      if (ftST && ftST.isActive) { auto.ignoreScroll(1300); go(n); return; }       // inside the pinned tour: the page moves with it
+      select(n);
+      pgAuto && pgAuto.kill();
+      pgAuto = gsap.fromTo($('.pg', tabs[n]), { scaleX: 0 }, { scaleX: 1, duration: DWELL / 1000, ease: 'none' });
+    }
+  });
 
   // parallax depth + reveal
   if (!RS.reduce) {

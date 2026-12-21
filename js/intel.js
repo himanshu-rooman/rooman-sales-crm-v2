@@ -97,20 +97,31 @@
   function layout() {
     svg.innerHTML = ''; lines = []; dots = [];
     if (!wide.matches) return;
-    const g = grid.getBoundingClientRect(), h = hub.getBoundingClientRect();
-    svg.setAttribute('viewBox', `0 0 ${g.width} ${g.height}`);
-    const hc = { x: h.left - g.left + h.width / 2, y: h.top - g.top + h.height / 2 };
-    cards.forEach(c => {
-      const r = c.getBoundingClientRect();
-      const tx = RS.clamp(hc.x, r.left - g.left + 24, r.right - g.left - 24), ty = RS.clamp(hc.y, r.top - g.top + 24, r.bottom - g.top - 24);
-      const p = document.createElementNS(NS, 'path');
-      const mx = (hc.x + tx) / 2, my = (hc.y + ty) / 2;
-      p.setAttribute('d', `M${hc.x} ${hc.y} Q${mx + (ty - hc.y) * .1} ${my - (tx - hc.x) * .1} ${tx} ${ty}`);
+    // offset geometry: unaffected by the entrance transforms (y / scale) on cards and hub
+    const gw = grid.offsetWidth, gh = grid.offsetHeight;
+    svg.setAttribute('viewBox', `0 0 ${gw} ${gh}`);
+    const hc = { x: hub.offsetLeft + hub.offsetWidth / 2, y: hub.offsetTop + hub.offsetHeight / 2 };
+    // minimal "bus" routing: one horizontal trunk through the hub, one straight drop to each card (no crossings)
+    const mk = d => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); return p; };
+    const geo = cards.map(c => {
+      const r = { left: c.offsetLeft, top: c.offsetTop, w: c.offsetWidth, h: c.offsetHeight };
+      return { cx: r.left + r.w / 2, ty: r.top < hc.y ? r.top + r.h - 1 : r.top + 1 };
+    });
+    const xs = geo.map(g => g.cx).filter(x => Math.abs(x - hc.x) > 30);
+    const xl = Math.min(...xs), xr = Math.max(...xs);
+    [mk(`M${hc.x} ${hc.y}H${xl}`), mk(`M${hc.x} ${hc.y}H${xr}`)].forEach(p => { p.setAttribute('class', 'vis'); svg.appendChild(p); });
+    geo.forEach(g => {
+      if (Math.abs(g.cx - hc.x) > 30) { const v = mk(`M${g.cx} ${hc.y}V${g.ty}`); v.setAttribute('class', 'vis'); svg.appendChild(v); }
+      const p = mk(`M${hc.x} ${hc.y}H${g.cx}V${g.ty}`);   // the signal path (not drawn)
       svg.appendChild(p); lines.push(p);
-      const d = document.createElementNS(NS, 'circle'); d.setAttribute('r', 5); d.setAttribute('opacity', 0); svg.appendChild(d); dots.push(d);
+      const d = document.createElementNS(NS, 'circle'); d.setAttribute('r', 4); d.setAttribute('opacity', 0); svg.appendChild(d); dots.push(d);
     });
   }
   layout();
+  let inView = false;
+  function relayout() { layout(); if (master) { master.kill(); master = null; if (inView && wide.matches) { build(); master.paused(false); } } }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+  if (window.ResizeObserver) new ResizeObserver(relayout).observe(grid);
 
   const SLOT = 2.5;
   let master = null;
@@ -148,6 +159,7 @@
   ScrollTrigger.create({
     trigger: grid, start: 'top 60%', end: 'bottom 20%',
     onToggle: s => {
+      inView = s.isActive;
       if (!wide.matches) return;
       if (!master) build();
       master.paused(!s.isActive);
@@ -159,6 +171,6 @@
     onEnter: () => { if (!wide.matches) A[k].restart(); }
   }));
   ScrollTrigger.create({ trigger: '#inAsk', start: 'top 88%', once: true, onEnter: () => ask.restart() });
-  ScrollTrigger.addEventListener('refresh', () => { layout(); master && (master.kill(), master = null); });
+  ScrollTrigger.addEventListener('refresh', relayout);
   gsap.from('.intel .sec-head > *', { opacity: 0, y: 40, stagger: .1, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.intel .sec-head', start: 'top 85%', once: true } });
 })();

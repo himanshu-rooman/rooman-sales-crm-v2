@@ -4,10 +4,9 @@
   const hero = $('#home'), flow = $('#heroFlow');
   const path = $('#flowPath'), done = $('#flowDone'), plane = $('.plane', flow);
   const nodes = $$('.fnode', flow);
-  const VBW = 1100, VBH = 230, STOPS = [0.035, 0.36, 0.665, 0.975];
+  const IN = .09, SPAN = .82, VBW = 1100, VBH = 230, STOPS = [0.035, 0.36, 0.665, 0.975];
   const icons = ['globe', 'bolt', 'calls', 'check'];
   nodes.forEach((n, i) => (n.firstElementChild.innerHTML = RS.ic(icons[i], 21, 1.9)));
-  RS.heroPaused = false;
 
   const L = path.getTotalLength();
   const ptAt = f => path.getPointAtLength(L * f);
@@ -15,7 +14,7 @@
   function placeNodes() {
     nodes.forEach((n, i) => {
       const p = ptAt(STOPS[i]);
-      n.style.left = (p.x / VBW) * 100 + '%';
+      n.style.left = (IN + (p.x / VBW) * SPAN) * 100 + '%';
       n.style.top = (p.y / VBH) * 100 + '%';
     });
   }
@@ -23,11 +22,19 @@
 
   const mobile = () => RS.mobile();
   function renderPlane(p) {
-    const sx = flow.clientWidth / VBW, sy = flow.clientHeight / VBH;
+    const sx = flow.clientWidth * SPAN / VBW, sy = flow.clientHeight / VBH;
     const f = RS.clamp(p, 0, 1);
     const a = ptAt(f), b = ptAt(Math.min(1, f + 0.006)), c = ptAt(Math.max(0, f - 0.006));
     const ang = Math.atan2((b.y - c.y) * sy, (b.x - c.x) * sx) * 180 / Math.PI;
-    gsap.set(plane, { x: a.x * sx, y: a.y * sy, rotation: ang + 17 });
+    // the plane only shows on the thread: it fades out as it reaches each box and back in as it leaves
+    const px = flow.clientWidth * IN + a.x * sx, py = a.y * sy, fr = flow.getBoundingClientRect();
+    let dmin = 1e9;
+    nodes.forEach(n => {
+      const r = n.getBoundingClientRect(), l = r.left - fr.left, t = r.top - fr.top;
+      const dx = Math.max(l - px, 0, px - (l + r.width)), dy = Math.max(t - py, 0, py - (t + r.height));
+      dmin = Math.min(dmin, Math.hypot(dx, dy));
+    });
+    gsap.set(plane, { x: px, y: py, rotation: ang + 17, opacity: RS.clamp(dmin / 22, 0, 1) });
     done.style.strokeDashoffset = 1 - f;
     nodes.forEach((n, i) => n.classList.toggle('lit', f >= STOPS[i] - 0.012));
   }
@@ -60,32 +67,21 @@
     gsap.set(plane, { opacity: 0 });
     done.style.strokeDashoffset = 0;
     nodes.forEach(n => n.classList.add('lit'));
-    $('#pause').style.display = 'none';
   } else {
     // ---------- load animation ----------
     gsap.set('.ln-i', { yPercent: 118, autoAlpha: 0 });
     gsap.set('.nav', { yPercent: -160, autoAlpha: 1 });
-    gsap.set('.hero .ul svg path', { '--o': 1 });
     const tl = gsap.timeline({ delay: .15, defaults: { ease: 'power3.out' } });
     tl.to('.nav', { yPercent: 0, duration: .9 }, .1)
       .to('.ln-i', { yPercent: 0, autoAlpha: 1, duration: 1.15, stagger: .13, ease: 'power4.out' }, .2)
       .to('.hero .mk', { '--mk': 1, duration: .85, ease: 'power3.inOut' }, 1.0)
-      .to('.hero .ul svg path', { '--o': 0, duration: 1.0, ease: 'power2.inOut' }, 1.15)
       .fromTo('.hero .sp', { opacity: 0, scale: 0, rotate: -40 }, { opacity: 1, scale: 1, rotate: 0, duration: .7, stagger: .15, ease: 'back.out(2.4)' }, 1.5)
-      .fromTo('.hero-p', { y: 24 }, { y: 0, opacity: 1, duration: .8 }, 1.05)
-      .fromTo('.cta-row .btn', { y: 22 }, { y: 0, opacity: 1, duration: .7, stagger: .1 }, 1.25)
-      .fromTo('.amb i', { scale: .3 }, { scale: 1, opacity: 1, duration: .9, stagger: .09, ease: 'back.out(1.6)' }, 1.2)
-      .fromTo(flow, { y: 40 }, { y: 0, opacity: 1, duration: .9 }, 1.35)
+      .fromTo('.hero-p', { y: 24 }, { y: 0, autoAlpha: 1, duration: .8 }, 1.05)
+      .fromTo('.cta-row .btn', { y: 22 }, { y: 0, autoAlpha: 1, duration: .7, stagger: .1 }, 1.25)
+      .fromTo('.amb i', { scale: .3 }, { scale: 1, autoAlpha: 1, duration: .9, stagger: .09, ease: 'back.out(1.6)' }, 1.2)
+      .fromTo(flow, { y: 40 }, { y: 0, autoAlpha: 1, duration: .9 }, 1.35)
       .fromTo(nodes, { scale: .8 }, { scale: 1, duration: .6, stagger: .1, ease: 'back.out(1.8)', clearProps: 'scale' }, 1.5)
-      .to('.scroll-cue', { opacity: 1, duration: .6 }, 2.2)
       .call(() => { renderPlane(0); startLoop(); }, null, 1.9);
-    $('#pause').addEventListener('click', () => {
-      RS.heroPaused = !RS.heroPaused;
-      document.body.classList.toggle('paused', RS.heroPaused);
-      loop && loop.paused(RS.heroPaused);
-      $('#pause').textContent = RS.heroPaused ? '▶' : 'Ⅱ';
-      $('#pause').setAttribute('aria-label', RS.heroPaused ? 'Play animation' : 'Pause animation');
-    });
 
     // ---------- parallax: pointer (layers) + scroll (depth) ----------
     if (RS.canHover) {

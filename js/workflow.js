@@ -211,4 +211,21 @@
   });
   ui(0);
 
+  /* ---- automatic cycle: runs from 3 s after load, even if the section has not been scrolled to ---- */
+  let autoTw = null, autoScroll = null;
+  const stepNow = () => Math.min(5, Math.floor(tl.progress() * 6 + 0.0001));
+  const auto = RS.autoCycle({
+    root: $('#workflow'), count: 6, dwell: 3600, index: stepNow,
+    takeover: () => { autoTw && autoTw.kill(); autoTw = null; autoScroll && autoScroll.kill(); autoScroll = null; },
+    step: n => {
+      if (st.isActive) {
+        // the visitor is inside the pinned story: move the page itself so scroll position and scene stay in step
+        auto.ignoreScroll(1200);
+        autoScroll = gsap.to(window, { scrollTo: { y: st.start + ((n + .9) / 6) * (st.end - st.start), autoKill: false }, duration: n === 0 ? 1.1 : .9, ease: 'power2.inOut', overwrite: true });
+      } else {
+        autoTw && autoTw.kill();
+        autoTw = gsap.to(tl, { progress: (n + .9) / 6, duration: n === 0 ? .9 : 1.6, ease: 'power2.inOut', onUpdate: () => ui(tl.progress()) });
+      }
+    }
+  });
 })();
