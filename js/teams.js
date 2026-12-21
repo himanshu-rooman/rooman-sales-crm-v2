@@ -157,7 +157,7 @@
   /* scroll-driven, like Features: the section pins and the scroll position picks the role */
   const pinOn = !free();
   const st = ScrollTrigger.create({
-    trigger: sec, start: 'top top', end: () => '+=' + Math.round(innerHeight * N * .6),
+    trigger: sec, start: 'top top', end: () => '+=' + Math.round(innerHeight * N * .4),
     pin: pinOn, anticipatePin: 1, invalidateOnRefresh: true,
     onUpdate: self => { if (!pinOn) return; const i = Math.min(N - 1, Math.floor(self.progress * N)); if (i !== idx) go(i); }
   });

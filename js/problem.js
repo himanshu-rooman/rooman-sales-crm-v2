@@ -47,9 +47,8 @@
     return;
   }
 
-  const rows = $$('.pc-r:not([data-pr="1"]), .pc-t .cd', crmMount);
+  const rows = $$('.pc-r, .pc-t .cd', crmMount);
   gsap.set(rows, { opacity: 0, y: 16 });
-  const row1 = $('.pc-r[data-pr="1"]', crmMount), slot = $('.slot', row1);
   const enq = A.find(a => a.k === 'enq').el;
 
   const dTo = (el, target) => {
@@ -59,8 +58,8 @@
 
   const tl = gsap.timeline({
     scrollTrigger: {
-      id: 'problem', trigger: stage, start: 'top top', end: () => '+=' + Math.round(innerHeight * 3.6),
-      pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true
+      id: 'problem', trigger: stage, start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.2),
+      pin: true, scrub: .25, anticipatePin: 1, invalidateOnRefresh: true
     }
   });
   RS.pins.problem = tl.scrollTrigger;
@@ -94,12 +93,7 @@
       scale: .25, rotation: 0, opacity: 0, duration: 1.5, ease: 'power3.in'
     }, T2 + .5 + i * .12);
   });
-  tl.to(enq, {
-    x: () => gsap.getProperty(enq, 'x') + dTo(enq, slot).x,
-    y: () => gsap.getProperty(enq, 'y') + dTo(enq, slot).y,
-    scale: .82, rotation: 0, duration: 1.6, ease: 'power2.inOut'
-  }, T2 + .8);
-  tl.to(row1, { borderColor: '#f79923', boxShadow: '0 0 0 3px rgba(247,153,35,.35)', duration: .4 }, T2 + 2.2);
+  tl.to(enq, { opacity: 0, duration: .8 }, T2 + .6); // the card stays exactly where it is and simply gives way to the CRM
 
   // Phase 3: the CRM fills in and each problem turns into a solved one
   const T3 = T2 + 2.1;

@@ -218,7 +218,7 @@
     <div class="pc">
       <div class="pc-h"><div><b>Leads</b><small>Capture · Qualify · Convert</small></div><span class="btn-a">${ic('plus', 12)}Create Lead</span></div>
       <div class="pc-list">
-        <div class="pc-r" data-pr="1"><div class="slot s-pc"></div></div>
+        <div class="pc-r" data-pr="1">${av('PS', 1)}<div class="lr-t"><b>Priya Sharma</b><small>Website form · Data Science</small></div>${pl('new', 'New')}</div>
         <div class="pc-r" data-pr="2">${av('RV', 3)}<div class="lr-t"><b>Rohan Verma</b><small>WhatsApp · call back requested</small></div>${pl('hot', 'Hot')}</div>
         <div class="pc-r" data-pr="3">${av('AI', 2)}<div class="lr-t"><b>Ananya Iyer</b><small>E-mail · brochure request</small></div>${pl('new', 'New')}</div>
         <div class="pc-r" data-pr="4">${av('VR', 4)}<div class="lr-t"><b>Vikram Rao</b><small>Website · deal in discussion</small></div>${pl('warm', 'Warm')}</div>

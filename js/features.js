@@ -243,7 +243,7 @@
   if (SCROLL) {
     playBtn.style.display = 'none';
     ftST = ScrollTrigger.create({
-      id: 'features', trigger: '.ft-grid', start: () => 'top ' + (RS.narrow() ? 84 : 96) + 'px', end: () => '+=' + Math.round(innerHeight * MODS.length * .5),
+      id: 'features', trigger: '.ft-grid', start: () => 'top ' + (RS.narrow() ? 84 : 96) + 'px', end: () => '+=' + Math.round(innerHeight * MODS.length * .3),
       pin: true, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: self => {
         const p = self.progress * MODS.length, i = Math.min(MODS.length - 1, Math.floor(p));

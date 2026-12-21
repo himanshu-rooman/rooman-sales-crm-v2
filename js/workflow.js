@@ -79,8 +79,8 @@
   const tl = gsap.timeline({
     defaults: { ease: 'power2.inOut' },
     scrollTrigger: {
-      id: 'workflow', trigger: stage, start: 'top top', end: () => '+=' + Math.round(innerHeight * (RS.narrow() ? 5 : 5.4)),
-      pin: true, scrub: .7, anticipatePin: 1, invalidateOnRefresh: true,
+      id: 'workflow', trigger: stage, start: 'top top', end: () => '+=' + Math.round(innerHeight * (RS.narrow() ? 3.2 : 3.4)),
+      pin: true, scrub: .25, anticipatePin: 1, invalidateOnRefresh: true,
       snap: {
         snapTo: v => { const pts = [0, 1, 2, 3, 4, 5].map(i => (i + .9) / 6); return pts.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a)); },
         directional: false, inertia: false, delay: .12, duration: { min: .25, max: .8 }, ease: 'power1.inOut'
@@ -206,7 +206,7 @@
   steps.forEach((li, i) => {
     $('button', li).addEventListener('click', () => {
       const y = st.start + ((i + .9) / 6) * (st.end - st.start);
-      gsap.to(window, { scrollTo: { y, autoKill: true }, duration: 1.2, ease: 'power2.inOut' });
+      gsap.to(window, { scrollTo: { y, autoKill: true }, duration: .7, ease: 'power2.inOut' });
     });
   });
   ui(0);
