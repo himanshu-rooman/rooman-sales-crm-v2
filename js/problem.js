@@ -47,64 +47,83 @@
     return;
   }
 
+  /* Autonomous showcase: a timed, looping "video" built from live elements. It never touches the scroll position:
+     the page scrolls freely, and the loop simply plays while the section is on screen. */
   const rows = $$('.pc-r, .pc-t .cd', crmMount);
-  gsap.set(rows, { opacity: 0, y: 16 });
   const enq = A.find(a => a.k === 'enq').el;
+  const arts = A.map(a => a.el), others = A.filter(a => a.k !== 'enq');
+  const flags = A.map(a => $('.flag', a.el));
+  const dots = items.map(li => $('i', li));
 
   const dTo = (el, target) => {
     const a = el.getBoundingClientRect(), b = target.getBoundingClientRect();
     return { x: b.left + b.width / 2 - (a.left + a.width / 2), y: b.top + b.height / 2 - (a.top + a.height / 2) };
   };
+  // initial frame: the CRM dashboard alone, the problem list neutral, only the new-enquiry card hidden too
+  function reset() {
+    gsap.set(arts, { opacity: 0, scale: .85, x: 0, y: 0 });
+    A.forEach(a => gsap.set(a.el, { rotation: a.r }));
+    gsap.set(flags, { opacity: 0, scale: .6 });
+    gsap.set(crmMount, { opacity: 1, y: 0 });
+    gsap.set(rows, { opacity: 1, y: 0 });
+    gsap.set(items, { clearProps: 'opacity,backgroundColor,borderColor' });
+    gsap.set(dots, { clearProps: 'backgroundColor,boxShadow' });
+    gsap.set('.p-h1', { autoAlpha: 1, y: 0 });
+    gsap.set('.p-h2', { autoAlpha: 0, y: 0 });
+    gsap.set('.p-h2 .mk', { '--mk': 0 });
+  }
+  reset();
 
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      id: 'problem', trigger: stage, start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.2),
-      pin: true, scrub: .25, anticipatePin: 1, invalidateOnRefresh: true
-    }
-  });
-  RS.pins.problem = tl.scrollTrigger;
-
-  // Phase 1: name the problems, one by one
+  const tl = gsap.timeline({ paused: true, repeat: -1, repeatRefresh: true, defaults: { ease: 'power2.out' } });
+  // STAGE 1 (0 – 1.8s): the CRM dashboard with its leads and activity
+  tl.fromTo(crmMount, { opacity: 0, y: 28, scale: .97 }, { opacity: 1, y: 0, scale: 1, duration: .8 }, 0)
+    .fromTo(rows, { opacity: 0, y: 12 }, { opacity: 1, y: 0, stagger: .1, duration: .45 }, .25);
+  // STAGE 2 (1.8 – 3.8s): customer activity from everywhere appears around it
+  tl.to(arts, { opacity: 1, scale: 1, duration: .6, stagger: { each: .14, from: 'random' }, ease: 'back.out(1.5)' }, 1.8);
+  // STAGE 3 (3.8 – 6.2s): the problems are named, one by one, in red
   const bad = { opacity: 1, backgroundColor: '#fff5f5', borderColor: '#fecaca', duration: .3 };
   const dotBad = { backgroundColor: '#dc2626', boxShadow: '0 0 0 4px rgba(220,38,38,.15)', duration: .3 };
   items.forEach((li, k) => {
-    const t = .15 + k * .55;
-    tl.to(li, bad, t).to($('i', li), dotBad, t);
-    A.filter(a => a.p === k).forEach(a => {
-      tl.to($('.flag', a.el), { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.4)' }, t)
-        .to(a.el, { rotation: a.r + 4, duration: .1, yoyo: true, repeat: 3, ease: 'sine.inOut' }, t);
-    });
+    const t = 3.8 + k * .3;
+    tl.to(li, bad, t).to(dots[k], dotBad, t);
+    A.filter(a => a.p === k).forEach(a => tl.to($('.flag', a.el), { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2)' }, t));
   });
-  tl.to($('.flag', enq), { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.4)' }, 1.0);
-
-  // Phase 2: heading changes and everything gathers into the CRM
-  const T2 = 4.6;
-  tl.to($('.p-h1'), { autoAlpha: 0, y: -26, duration: .6 }, T2)
-    .to(A.map(a => $('.flag', a.el)), { opacity: 0, scale: .6, duration: .3 }, T2 - .1)
-    .to(crmMount, { opacity: 1, y: 0, duration: 1.1, ease: 'power2.out' }, T2 + .3)
-    .to('.p-h2', { autoAlpha: 1, duration: .1 }, T2 + .6)
-    .fromTo('.p-h2', { y: 26 }, { y: 0, duration: .7 }, T2 + .6)
-    .to('.p-h2 .mk', { '--mk': 1, duration: .8, ease: 'power3.inOut' }, T2 + 1.3);
-  const others = A.filter(a => a.k !== 'enq');
+  tl.to($('.flag', enq), { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2)' }, 3.9);
+  // STAGE 4 (6.6 – 9s): everything gathers into one organised CRM, every problem turns into a solved one
+  const T4 = 6.6;
+  tl.to(flags, { opacity: 0, scale: .6, duration: .3 }, T4 - .1)
+    .to('.p-h1', { autoAlpha: 0, y: -22, duration: .5 }, T4)
+    .to('.p-h2', { autoAlpha: 1, duration: .1 }, T4 + .3)
+    .fromTo('.p-h2', { y: 22 }, { y: 0, duration: .6 }, T4 + .3)
+    .to('.p-h2 .mk', { '--mk': 1, duration: .7, ease: 'power3.inOut' }, T4 + .9);
   others.forEach((a, i) => {
     tl.to(a.el, {
       x: () => gsap.getProperty(a.el, 'x') + dTo(a.el, win).x,
       y: () => gsap.getProperty(a.el, 'y') + dTo(a.el, win).y,
-      scale: .25, rotation: 0, opacity: 0, duration: 1.5, ease: 'power3.in'
-    }, T2 + .5 + i * .12);
+      scale: .25, rotation: 0, opacity: 0, duration: 1.1, ease: 'power3.in'
+    }, T4 + .1 + i * .08);
   });
-  tl.to(enq, { opacity: 0, duration: .8 }, T2 + .6); // the card stays exactly where it is and simply gives way to the CRM
-
-  // Phase 3: the CRM fills in and each problem turns into a solved one
-  const T3 = T2 + 2.1;
-  tl.to(rows, { opacity: 1, y: 0, stagger: .14, duration: .5 }, T3);
+  tl.to(enq, { opacity: 0, duration: .6 }, T4 + .2)
+    .fromTo(rows, { opacity: .55, y: 8 }, { opacity: 1, y: 0, stagger: .08, duration: .4 }, T4 + 1.1);
   items.forEach((li, k) => {
-    const t = T3 + .15 + k * .22;
+    const t = T4 + .9 + k * .16;
     tl.to(li, { backgroundColor: '#f0fdf4', borderColor: '#bbf7d0', duration: .3 }, t)
-      .to($('i', li), { backgroundColor: '#16a34a', boxShadow: '0 0 0 4px rgba(22,163,74,.15)', duration: .3 }, t);
+      .to(dots[k], { backgroundColor: '#16a34a', boxShadow: '0 0 0 4px rgba(22,163,74,.15)', duration: .3 }, t);
   });
-  tl.to({}, { duration: .9 }, T3 + 1.7);
+  // hold the finished state, then fade out and loop
+  tl.to([crmMount, '.p-h2', items], { opacity: 0, duration: .5, ease: 'power1.inOut' }, T4 + 3.3)
+    .add(reset, T4 + 3.85)
+    .to({}, { duration: .15 }, T4 + 3.85);
 
-  // bridge #2 (problem → workflow) is created in workflow.js once the token exists
+  // plays only while the section is on screen; leaving it pauses the loop (nothing here moves or pins the page)
+  let started = false;
+  ScrollTrigger.create({
+    trigger: stage, start: 'top 85%', end: 'bottom 10%',
+    onToggle: s => {
+      if (s.isActive) { if (!started) { started = true; tl.restart(); } else tl.play(); }
+      else tl.pause();
+    }
+  });
+  // the page was loaded already scrolled to / past this section: pause until it is visible
   RS.problemEnq = enq;
 })();
