@@ -211,9 +211,4 @@
   });
   ui(0);
 
-  /* shared element #2: the enquiry card from the Problem scene hops into this scene's first position */
-  RS.bridge({
-    from: RS.problemEnq, to: tok, trigger: '#workflow', start: 'top bottom', end: 'top top',
-    ease: p => p * p * (3 - 2 * p)
-  });
 })();

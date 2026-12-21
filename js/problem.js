@@ -111,11 +111,6 @@
   });
   tl.to({}, { duration: .9 }, T3 + 1.7);
 
-  // shared element: the hero's "New enquiry" card travels into the scattered field
-  RS.bridge({
-    from: $('.fnode[data-n="0"]'), to: enq, trigger: '#home', start: 'top top', end: () => RS.pins.problem.start,
-    ease: p => { const q = RS.clamp((p - .3) / .7, 0, 1); return q * q * (3 - 2 * q); }
-  });
   // bridge #2 (problem → workflow) is created in workflow.js once the token exists
   RS.problemEnq = enq;
 })();
