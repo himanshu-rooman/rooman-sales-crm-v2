@@ -1,6 +1,4 @@
-/* Who it's for — a pinned, sequential, scroll-gated experience.
-   While the section is locked to the viewport every downward/upward gesture advances exactly one
-   scene; each transition lasts 3 seconds and further input is ignored until it has finished. */
+/* Who it's for — pinned and scroll-driven like Features: the scroll position picks the role, each change is a quick animated transition. */
 (function () {
   const RS = window.RS, $ = RS.$, $$ = RS.$$;
   const sec = $('#teams');
@@ -8,7 +6,7 @@
   const countB = $('.tm-count b', sec), orbit = $('.orbit', sec), bgw = $('.tm-bgw span', sec);
   const title = $('.tm-title', sec), swoosh = $('.tm-title svg path', sec), glints = $('.glint', sec);
   const BG = ['REPS', 'MANAGERS', 'ADMISSIONS'];
-  const N = 3, DUR = 3.0;
+  const N = 3, DUR = 3.0, FAST = .85;
   RS.observeFit(sec);
 
   const words = copies.map(c => RS.splitWords($('.tm-h', c)));
@@ -23,7 +21,7 @@
   const mk = i => $('.rt span', roles[i]);
   const free = () => RS.reduce || innerHeight < 560;
 
-  let idx = 0, busy = false, locked = false, released = false, navigating = false, aligned = false, introDone = false, lastWheel = 0, tlCur = null, releasing = false, touching = false, armAt = 0;
+  let idx = 0, busy = false, locked = false, released = false, navigating = false, aligned = false, introDone = false, lastWheel = 0, tlCur = null, releasing = false, touching = false, armAt = 0, guardUntil = 0, busyEnd = 0;
 
   /* ---------- initial state ---------- */
   gsap.set(roles.map((r, i) => mk(i)), { '--m': 0 });
@@ -81,7 +79,6 @@
   /* ---------- the 3-second transition ---------- */
   function go(to, opts = {}) {
     if (to === idx || to < 0 || to >= N) return;
-    if (busy && !opts.instant) return;
     const from = idx, dir = to > from ? 1 : -1;
     const oc = copies[from], nc = copies[to], od = dms[from], nd = dms[to];
     idx = to; busy = true; sec.dataset.busy = '1';
@@ -89,7 +86,7 @@
 
     const tl = gsap.timeline({
       defaults: { ease: 'power3.inOut' },
-      onComplete() { busy = false; delete sec.dataset.busy; gsap.set(oc, { visibility: 'hidden' }); gsap.set(od, { visibility: 'hidden' }); }
+      onComplete() { busy = false; busyEnd = performance.now(); delete sec.dataset.busy; gsap.set(oc, { visibility: 'hidden' }); gsap.set(od, { visibility: 'hidden' }); }
     });
     tlCur = tl;
     // 0.0 – 0.9   outgoing scene leaves
@@ -122,7 +119,7 @@
       .fromTo(countB, { yPercent: 110 }, { yPercent: 0, duration: .35, ease: 'power3.out' }, 1.0);
     // pad to exactly 3 seconds
     tl.to({}, { duration: .001 }, DUR - .001);
-    if (tl.duration() > DUR + .001) tl.timeScale(tl.duration() / DUR); // a long stagger must never stretch the transition past 3 seconds
+    tl.timeScale(Math.max(tl.duration(), DUR) / FAST); // quick, scroll-driven transitions
     if (opts.instant) tl.progress(1);
     return tl;
   }
@@ -137,7 +134,7 @@
   }
   function capture(from) {
     if (locked || free() || navigating || released) return;
-    locked = true; RS.navLock(true); armAt = performance.now() + 1100; // let the visitor's incoming momentum die out before the first step counts
+    locked = true; RS.navLock(true); armAt = performance.now() + 700; guardUntil = performance.now() + 2200; // let the visitor's incoming momentum die out before the first step counts
     if (from === 'top' && idx !== 0) go(0, { instant: true });
     align(intro);
   }
@@ -157,67 +154,30 @@
     go(to);
   }
 
+  /* scroll-driven, like Features: the section pins and the scroll position picks the role */
+  const pinOn = !free();
   const st = ScrollTrigger.create({
-    trigger: sec, start: 'top 62%', end: 'bottom 38%',
-    onEnter: () => capture('top'), onEnterBack: () => capture('bottom'),
-    onLeave: () => { unlock(); released = false; }, onLeaveBack: () => { unlock(); released = false; }
+    trigger: sec, start: 'top top', end: () => '+=' + Math.round(innerHeight * N * .6),
+    pin: pinOn, anticipatePin: 1, invalidateOnRefresh: true,
+    onUpdate: self => { if (!pinOn) return; const i = Math.min(N - 1, Math.floor(self.progress * N)); if (i !== idx) go(i); }
   });
+  RS.pins.teams = st;
   // first reveal also happens for visitors who are not locked (reduced motion / short screens)
   ScrollTrigger.create({ trigger: sec, start: 'top 75%', once: true, onEnter: () => { if (free()) return; if (!locked) intro(); } });
 
-  addEventListener('wheel', e => {
-    const now = performance.now(), gap = now - lastWheel; lastWheel = now; // tracked even before the section is captured, so momentum that carried the visitor in is not read as a new gesture
-    if (releasing) { e.preventDefault(); return; }
-    if (!locked) return;
-    e.preventDefault();
-    if (busy || !aligned) return;
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || Math.abs(e.deltaY) < 3) return;
-    if (gap < 130) return; // still the tail of the previous gesture (trackpad momentum)
-    step(e.deltaY > 0 ? 1 : -1);
-  }, { passive: false });
-
-  let ty0 = null, tdone = false;
-  addEventListener('touchstart', e => { touching = locked || releasing; if (!locked) return; ty0 = e.touches[0].clientY; tdone = false; }, { passive: true });
-  addEventListener('touchmove', e => {
-    if (!locked && !touching && !releasing) return;
-    e.preventDefault();
-    if (!locked) return;
-    if (tdone || busy || !aligned || ty0 == null) return;
-    const dy = ty0 - e.touches[0].clientY;
-    if (Math.abs(dy) > 46) { tdone = true; step(dy > 0 ? 1 : -1); }
-  }, { passive: false });
-  addEventListener('touchend', () => { ty0 = null; touching = false; }, { passive: true });
-
-  addEventListener('keydown', e => {
-    if (!locked) return;
-    const k = e.key; let d = 0;
-    if (k === 'ArrowDown' || k === 'PageDown') d = 1;
-    else if (k === 'ArrowUp' || k === 'PageUp') d = -1;
-    else if (k === ' ' && !e.target.closest('button,a,input,select,textarea')) d = e.shiftKey ? -1 : 1;
-    else return;
-    e.preventDefault(); step(d);
-  });
-
-  roles.forEach((r, i) => {
-    r.addEventListener('click', () => {
-      if (free()) { go(i, { instant: true }); return; }
-      if (busy) return;
-      if (!locked) { capture('top'); }
-      go(i);
-    });
-    r.addEventListener('keydown', e => {
-      if (!['ArrowDown', 'ArrowUp'].includes(e.key) || locked) return;
-      e.preventDefault(); const n = RS.clamp(i + (e.key === 'ArrowDown' ? 1 : -1), 0, N - 1); go(n, { instant: free() }); roles[n].focus();
-    });
-  });
-
-  addEventListener('resize', () => { if (locked) aligned = false, align(); });
-
-  RS.teams = {
-    unlock, step,
-    get locked() { return locked; },
-    setNavigating(v) { navigating = v; },
-    captureHere() { released = false; navigating = false; if (st.isActive) capture('top'); }
+  const goRole = i => {
+    if (!pinOn) { go(i, { instant: free() }); return; }
+    const y = st.start + ((i + .5) / N) * (st.end - st.start);
+    gsap.to(window, { scrollTo: { y, autoKill: true }, duration: .8, ease: 'power2.inOut', overwrite: true });
   };
+  roles.forEach((r, i) => {
+    r.addEventListener('click', () => goRole(i));
+    r.addEventListener('keydown', e => {
+      if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+      e.preventDefault(); const n = RS.clamp(i + (/Down|Right/.test(e.key) ? 1 : -1), 0, N - 1); goRole(n); roles[n].focus();
+    });
+  });
+
+  RS.teams = { unlock() {}, step() {}, locked: false, setNavigating() {}, captureHere() {} };
   setSelected(0);
 })();
