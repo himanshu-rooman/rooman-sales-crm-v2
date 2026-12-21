@@ -11,21 +11,6 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/app.css">
 <script>document.documentElement.classList.add('js')</script>
-<style>
-  .brand-film { position:relative; margin:0; height:min(56.25vw, 100svh); background:#191919; overflow:hidden }
-  .brand-film video { display:block; width:100%; height:100%; object-fit:cover; object-position:center bottom }
-  .brand-film button {
-    position:absolute; bottom:16px; right:16px; width:44px; height:44px;
-    border:1px solid #ffffff75; border-radius:50%; color:white; background:#151515aa;
-    display:grid; place-items:center; cursor:pointer; font:18px system-ui;
-  }
-  .brand-film button:focus-visible { outline:3px solid #ff9924; outline-offset:3px }
-  .brand-film button:hover { background:#151515ed }
-  @media (max-width:760px) {
-    .brand-film { margin:12px 4vw; height:auto; aspect-ratio:16/9; border-radius:20px }
-    .brand-film button { bottom:10px; right:10px }
-  }
-</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -97,57 +82,6 @@
   <button id="pause" type="button" aria-label="Pause animation">Ⅱ</button>
   <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
 </section>
-
-<figure class="brand-film" aria-label="Rooman brand film">
-  <video muted loop playsinline preload="none" aria-label="Rooman brand film"
-    poster="https://rooman.com/assets/rooman-brand-poster-BmXiP968.webp"
-    src="https://rooman.com/assets/rooman-brand-C8FRhsLK.mp4"></video>
-  <button type="button" aria-label="Play the Rooman film">▶</button>
-</figure>
-<script>
-(() => {
-  const frame = document.querySelector('.brand-film')
-  const film = frame.querySelector('video')
-  const control = frame.querySelector('button')
-  const motion = matchMedia('(prefers-reduced-motion: reduce)')
-  let enabled = !motion.matches
-  let visible = false
-
-  function render() {
-    control.textContent = film.paused ? '▶' : 'Ⅱ'
-    control.setAttribute('aria-label', film.paused ? 'Play the Rooman film' : 'Pause the Rooman film')
-  }
-
-  function sync() {
-    if (enabled && visible && !document.hidden) {
-      film.play().catch(render)
-    } else {
-      film.pause()
-    }
-  }
-
-  film.addEventListener('play', render)
-  film.addEventListener('pause', render)
-  film.addEventListener('error', () => {
-    frame.hidden = true
-    window.ScrollTrigger?.refresh()
-  })
-  control.addEventListener('click', () => {
-    enabled = film.paused
-    visible = true
-    sync()
-  })
-  motion.addEventListener('change', () => {
-    enabled = !motion.matches
-    sync()
-  })
-  document.addEventListener('visibilitychange', sync)
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
-    sync()
-  }).observe(frame)
-})()
-</script>
 
 <!-- ============ 2. THE PROBLEM ============ -->
 <section id="problem" class="problem" aria-labelledby="prob-h">
