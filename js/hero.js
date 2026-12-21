@@ -68,7 +68,6 @@
     gsap.set('.hero .ul svg path', { '--o': 1 });
     const tl = gsap.timeline({ delay: .15, defaults: { ease: 'power3.out' } });
     tl.to('.nav', { yPercent: 0, duration: .9 }, .1)
-      .to('.hero-eyebrow', { opacity: 1, duration: .6 }, .1)
       .to('.ln-i', { yPercent: 0, autoAlpha: 1, duration: 1.15, stagger: .13, ease: 'power4.out' }, .2)
       .to('.hero .mk', { '--mk': 1, duration: .85, ease: 'power3.inOut' }, 1.0)
       .to('.hero .ul svg path', { '--o': 0, duration: 1.0, ease: 'power2.inOut' }, 1.15)
