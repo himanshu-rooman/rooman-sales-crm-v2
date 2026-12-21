@@ -12,7 +12,7 @@
 :root{--ink:#1c1d20;--char:#1a1c1e;--char2:#232629;--bg:#fafafa;--or:#f79923;--or-d:#da7000;--or-t:#e9690a;--line:#e4e4e4;--mut:#4d4d52;
   --fr:fr,'Arial Narrow',sans-serif;--dm:dm,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
-html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+html{overflow-y:scroll;scroll-behavior:auto;-webkit-text-size-adjust:100%}
 body{margin:0;font:16px/1.5 var(--dm);color:var(--ink);background:var(--bg);overflow-x:hidden}
 img,svg{display:block;max-width:100%}
 a,button{font:inherit;color:inherit;text-decoration:none;border:0;background:none;cursor:pointer;padding:0}
@@ -132,6 +132,7 @@ h2{font-size:clamp(44px,5.6vw,84px)}
 
 /* ---------- workflow ---------- */
 .workflow{position:relative;background:var(--bg)}
+.wf-pin{width:100%}
 .wf-stage{height:100svh;min-height:640px;width:min(92%,1280px);margin-inline:auto;display:grid;grid-template-columns:minmax(300px,34%) minmax(0,1fr);gap:clamp(20px,3.4vw,60px);align-items:center;padding:clamp(84px,11svh,104px) 0 clamp(16px,2.5svh,28px)}
 .wf-l h2{font-size:clamp(34px,min(4.2vw,6.6svh),64px);margin:8px 0 clamp(12px,2.4svh,24px)}
 .wf-steps{list-style:none;padding:0}

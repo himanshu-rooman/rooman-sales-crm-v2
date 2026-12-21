@@ -86,10 +86,21 @@
     tl.to(o, { n: text.length, duration: dur, ease: 'none', onUpdate() { el.textContent = text.slice(0, Math.round(o.n)); } }, at);
   };
   /** number counter driven by a tween (scrub-safe) */
+  // Counters are written from a ticker, not from tween callbacks: scrubbed timelines that jump (page reload mid-scroll,
+  // scrollbar drag) render without firing callbacks, which used to leave the numbers at 0.
+  const counters = [];
+  gsap.ticker.add(() => {
+    for (let i = counters.length - 1; i >= 0; i--) if (!counters[i].el.isConnected) counters.splice(i, 1);
+    for (const c of counters) {
+      const v = Math.round(c.o.n);
+      if (v !== c.last) { c.last = v; c.el.textContent = c.fmt ? c.fmt(v) : v; }
+    }
+  });
   RS.countTo = (tl, el, from, to, at, dur, fmt) => {
     const o = { n: from };
     el.textContent = fmt ? fmt(from) : Math.round(from);
-    tl.to(o, { n: to, duration: dur, ease: 'power1.out', onUpdate() { const v = Math.round(o.n); el.textContent = fmt ? fmt(v) : v; } }, at);
+    counters.push({ o, el, fmt, last: Math.round(from) });
+    tl.to(o, { n: to, duration: dur, ease: 'power1.out' }, at);
   };
 
   /** Shared-element bridge: a clone of `from` glides to `to` while the page scrolls. */

@@ -12,7 +12,7 @@
   const q = s => $(s, ct), qa = s => $$(s, ct);
   const steps = $$('#wfSteps li'), capNo = $('.wf-no'), capT = $('.wf-ct'), bar = $('.wf-prog i');
   const NAMES = ['Capture the enquiry', 'Understand interest', 'Start the conversation', 'Plan the next action', 'Manage the opportunity', 'Complete the conversion'];
-  const stage = $('.wf-stage');
+  const stage = $('.wf-pin');
 
   /* ---- build calendar chips (task / meeting / call land in these cells) ---- */
   const chip = (cls, txt) => { const c = document.createElement('span'); c.className = 'chip ' + cls; c.textContent = txt; return c; };
