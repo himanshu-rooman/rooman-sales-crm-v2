@@ -111,7 +111,7 @@
     const xl = Math.min(...xs), xr = Math.max(...xs);
     [mk(`M${hc.x} ${hc.y}H${xl}`), mk(`M${hc.x} ${hc.y}H${xr}`)].forEach(p => { p.setAttribute('class', 'vis'); svg.appendChild(p); });
     geo.forEach(g => {
-      if (Math.abs(g.cx - hc.x) > 30) { const v = mk(`M${g.cx} ${hc.y}V${g.ty}`); v.setAttribute('class', 'vis'); svg.appendChild(v); }
+      const v = mk(`M${g.cx} ${hc.y}V${g.ty}`); v.setAttribute('class', 'vis'); svg.appendChild(v);
       const p = mk(`M${hc.x} ${hc.y}H${g.cx}V${g.ty}`);   // the signal path (not drawn)
       svg.appendChild(p); lines.push(p);
       const d = document.createElementNS(NS, 'circle'); d.setAttribute('r', 4); d.setAttribute('opacity', 0); svg.appendChild(d); dots.push(d);

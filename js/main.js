@@ -51,11 +51,15 @@
   ScrollTrigger.create({ trigger: '#cta', start: 'top 70%', onToggle: s => s.isActive && setActive(null) });
   addEventListener('resize', () => moveInd(links.find(l => l.dataset.s === active)));
 
+  // the floating "Built by Rooman" badge steps aside over the footer (it would cover "Back to top" and the footer links on phones)
+  const badge = document.querySelector('.built-by');
+  if (badge) ScrollTrigger.create({ trigger: '#footer', start: 'top bottom-=60', onToggle: s => badge.classList.toggle('away', s.isActive) });
+
   /* ---------- animated section navigation ---------- */
   function targetY(id) {
     if (id === 'home') return 0;
     const pin = RS.pins[id];
-    if (pin) return pin.start;
+    if (pin && pin.end > pin.start) return pin.start;   // only a real (active) pin; the stacked Who-it's-for layout has none
     const el = document.getElementById(id);
     return el.getBoundingClientRect().top + scrollY;
   }

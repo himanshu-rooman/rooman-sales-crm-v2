@@ -290,3 +290,13 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
 .brand-sep{width:2px;height:1.7rem;background:#f39926;border-radius:0}
 .brand-crm{background:none;padding:0;border-radius:0;font:800 clamp(1.25rem,1.1rem + .5vw,1.6rem)/1 var(--font);font-stretch:100%;letter-spacing:.02em;color:var(--ink)}
 @media(max-width:420px){.brand{gap:.6rem}.brand-sep{height:1.4rem}.brand-crm{font-size:1.1rem;padding:0}}
+
+/* comfortable touch targets; badge steps aside over the footer */
+.brand{min-height:2.75rem}
+.built-by{transition:opacity .3s,transform .3s}
+.built-by.away{opacity:0;pointer-events:none;transform:translateY(10px)}
+@media(pointer:coarse){
+  .st-m{min-height:2.5rem;padding-top:.5rem;padding-bottom:.5rem}
+  .tr-b{min-width:2.75rem;min-height:2.75rem;justify-content:center}
+  .tm-roles button,.fq-i button{min-height:2.75rem}
+}
