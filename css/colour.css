@@ -300,3 +300,46 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
   .tr-b{min-width:2.75rem;min-height:2.75rem;justify-content:center}
   .tm-roles button,.fq-i button{min-height:2.75rem}
 }
+
+/* FAQ heading stays put while the questions scroll (sticky needs body not to be a scroll container) */
+@supports (overflow:clip){body{overflow-x:clip}}
+.faq-t{top:7rem}
+@media(max-width:900px){.faq-t{position:relative;top:auto}}
+
+/* TOUR: prev / next buttons, no floating call-outs */
+.ft-call{display:none!important}
+.ft-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1rem}
+.ft-arr{width:2.9rem;height:2.9rem;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+.ft-arr:hover:not(:disabled){background:var(--c-orange);border-color:var(--c-orange);color:#fff}
+.ft-arr:active:not(:disabled){transform:scale(.94)}
+.ft-arr:disabled{opacity:.3;cursor:default}
+.ft-cnt{font:700 .95rem/1 var(--font);min-width:3.4rem;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+.btn-a.ghost{text-decoration:none}
+
+/* NAV + FOOTER "CRM" mark: same height as the Rooman wordmark, in the logo's navy (footer: white on charcoal) */
+.brand-crm{font:800 1.7rem/1 var(--font);font-stretch:84%;letter-spacing:.01em;color:#2a2d6e}
+.brand-sep{height:1.9rem}
+@media(max-width:420px){.brand-crm{font-size:1.7rem}.brand-sep{height:1.8rem}}
+.foot-brand b{font-size:clamp(40px,3.65vw,56px);font-stretch:84%;font-weight:800;line-height:1;letter-spacing:.01em}
+
+/* flat backgrounds after the FAQ: no gradients */
+.faq,.teams{background:#fafafa}
+.closing-panel{background:var(--c-gold);background-image:none}
+.footer{background-image:none}
+.closing-panel:before,.closing-panel:after{display:none}
+
+/* TOUR call-outs: visible again, each tied to its target with a ring and a line */
+.ft-call{display:flex!important;opacity:0;white-space:nowrap}
+.ft-link{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.ft-link path{fill:none;stroke:var(--c-orange);stroke-width:2;stroke-linecap:round;opacity:0}
+.ft-link circle{fill:var(--c-orange);opacity:0}
+.ft-ring{position:absolute;z-index:3;pointer-events:none;border:2px solid var(--c-orange);border-radius:10px;opacity:0;box-shadow:0 0 0 0 rgba(244,148,38,.45)}
+@media(max-width:700px){.ft-call,.ft-link,.ft-ring{display:none!important}}
+
+/* FOOTER: four columns like rooman.com (Sales CRM, ecosystem, navigation, contact) + legal links */
+.foot-cols{grid-template-columns:1fr 1fr 1fr 1.25fr}
+.foot-legal{display:flex;gap:1.4rem}
+.foot-legal a{color:#a9aaa7;text-decoration:none;transition:color .2s}.foot-legal a:hover{color:var(--c-gold)}
+@media(max-width:1100px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-contact{grid-column:auto}}
+@media(max-width:700px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-contact{grid-column:1/-1}}
+.foot-bottom{justify-content:flex-start;gap:.5rem 2rem}

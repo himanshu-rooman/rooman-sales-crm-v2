@@ -4,15 +4,15 @@
   const tabsEl = $('#trk'), box = $('#ftWin'), stage = $('#ftStage');
 
   const MODS = [
-    { key: 'home', nav: 'home', name: 'Home', h: 'Start every day knowing where to look.', p: 'Buying signals, hottest leads, pipeline and recent activity, all on one screen.', call: ['Hottest lead', 'Priya Sharma · score 72', 'bolt'] },
-    { key: 'leads', nav: 'leads', name: 'Leads', h: 'Capture it, qualify it, convert it.', p: 'Search, filter, import and prioritise every enquiry from the first hello.', call: ['Import leads', 'Bring your list in', 'upload'] },
-    { key: 'contacts', nav: 'contacts', name: 'Contacts & Accounts', h: 'Every customer and organisation, connected.', p: 'See the person, their organisation and the owner together.', call: ['Record owner', 'Arjun N.', 'user'] },
-    { key: 'deals', nav: 'deals', name: 'Deals', h: 'See which deals need you today.', p: 'Stages, health scores and risk flags show where to step in.', call: ['Health 27', '4 risks flagged', 'warn'] },
-    { key: 'tasks', nav: 'tasks', name: 'Tasks', h: 'Never let a follow-up slip.', p: 'Owners, due dates, priorities and overdue counts keep promises visible.', call: ['Overdue', 'Cleared one just now', 'clock'] },
-    { key: 'calendar', nav: 'calendar', name: 'Calendar & Meetings', h: 'Your whole day in one calendar.', p: 'Tasks, meetings and calls land on the day they are due.', call: ['Meeting added', 'Online · 11:00 AM', 'meetings'] },
-    { key: 'calls', nav: 'calls', name: 'Calls & Recordings', h: 'Every call on the record.', p: 'Type, duration, result and status, with recordings alongside.', call: ['Outbound · 03:00', 'Result: interested', 'calls'] },
-    { key: 'live', nav: 'live', name: 'Live AI Calls', h: 'Listen in while the AI is on the line.', p: 'Watch the live transcript of any AI call across your organisation.', call: ['Listening in', 'Live transcript', 'headset'] },
-    { key: 'cockpit', nav: 'cockpit', name: 'Cockpit & Reports', h: 'See what is working, as it happens.', p: 'Funnel, speed to first contact and results by source, course and rep.', call: ['First contact', 'Target 60 min', 'target'] }
+    { key: 'home', nav: 'home', name: 'Home', h: 'Start every day knowing where to look.', p: 'Buying signals, hottest leads, pipeline and recent activity, all on one screen.', call: ['Hottest lead', 'Priya Sharma · score 72', 'bolt'], at: '.hm-s .sn' },
+    { key: 'leads', nav: 'leads', name: 'Leads', h: 'Capture it, qualify it, convert it.', p: 'Search, filter, import and prioritise every enquiry from the first hello.', call: ['Import leads', 'Bring your list in', 'upload'], at: '.ls-btn .btn-a.ghost' },
+    { key: 'contacts', nav: 'contacts', name: 'Contacts & Accounts', h: 'Every customer and organisation, connected.', p: 'See the person, their organisation and the owner together.', call: ['Record owner', 'Arjun N.', 'user'], at: '.ca-c dl dd:last-of-type' },
+    { key: 'deals', nav: 'deals', name: 'Deals', h: 'See which deals need you today.', p: 'Stages, health scores and risk flags show where to step in.', call: ['Health 27', '4 risks flagged', 'warn'], at: '.dl-r .hp-bad' },
+    { key: 'tasks', nav: 'tasks', name: 'Tasks', h: 'Never let a follow-up slip.', p: 'Owners, due dates, priorities and overdue counts keep promises visible.', call: ['Overdue', 'Cleared one just now', 'clock'], at: '.rl.od' },
+    { key: 'calendar', nav: 'calendar', name: 'Calendar & Meetings', h: 'Your whole day in one calendar.', p: 'Tasks, meetings and calls land on the day they are due.', call: ['Meeting added', 'Online · 11:00 AM', 'meetings'], at: '.di.m' },
+    { key: 'calls', nav: 'calls', name: 'Calls & Recordings', h: 'Every call on the record.', p: 'Type, duration, result and status, with recordings alongside.', call: ['Outbound · 03:00', 'Result: interested', 'calls'], at: '.cl-r[data-i="0"]' },
+    { key: 'live', nav: 'live', name: 'Live AI Calls', h: 'Listen in while the AI is on the line.', p: 'Watch the live transcript of any AI call across your organisation.', call: ['Listening in', 'Live transcript', 'headset'], at: '.lv-h .btn-a.li' },
+    { key: 'cockpit', nav: 'cockpit', name: 'Cockpit & Reports', h: 'See what is working, as it happens.', p: 'Funnel, speed to first contact and results by source, course and rep.', call: ['First contact', 'Target 60 min', 'target'], at: '.kp-i:last-child' }
   ];
 
   /* ---- ONE storyline: six stages, each demonstrating one or two CRM modules (single source of truth) ----
@@ -211,14 +211,67 @@
     return tl;
   };
 
+  /* Floating call-out that is visibly tied to the thing it describes: the target is ringed, a line draws from it, and the card grows out of the line's end. */
+  const NS = 'http://www.w3.org/2000/svg';
+  const link = document.createElementNS(NS, 'svg'); link.setAttribute('class', 'ft-link'); link.setAttribute('aria-hidden', 'true');
+  const lpath = document.createElementNS(NS, 'path'), ldot = document.createElementNS(NS, 'circle');
+  ldot.setAttribute('r', 4.5); link.append(lpath, ldot); stage.appendChild(link);
+  const ring = document.createElement('div'); ring.className = 'ft-ring'; ring.setAttribute('aria-hidden', 'true'); stage.appendChild(ring);
+  let linkTl = null, linkTimer = null;
+  function hideLink() {
+    linkTimer && linkTimer.kill(); linkTl && linkTl.kill();
+    gsap.killTweensOf([callEl, ring, lpath, ldot]);
+    gsap.to([callEl, ring, lpath, ldot], { opacity: 0, duration: .2, overwrite: true });
+  }
+  function linkCall(m, el) {
+    hideLink();
+    const c = m.call;
+    callEl.className = 'ft-call'; callEl.removeAttribute('style');
+    callEl.innerHTML = `<span class="dot"></span><div>${c[0]}<small>${c[1]}</small></div>`;
+    linkTimer = gsap.delayedCall(1.3, () => {
+      const t = m.at && $(m.at, el); if (!t || !callEl.isConnected) return;
+      const sr = stage.getBoundingClientRect(), tr = t.getBoundingClientRect();
+      if (!tr.width || !sr.width || getComputedStyle(callEl).display === 'none') return;
+      const tx = tr.left - sr.left, ty = tr.top - sr.top, tw = tr.width, th = tr.height;
+      // card goes to the nearer side edge of the stage, level with the target (kept inside the stage)
+      callEl.style.cssText = 'left:0;top:0;opacity:0'; callEl.style.display = 'flex';
+      const cw = callEl.offsetWidth, ch = callEl.offsetHeight;
+      const right = tx + tw / 2 > sr.width / 2;
+      let cx = right ? sr.width - cw - 6 : 6, cy = RS.clamp(ty + th / 2 - ch / 2 + (ty + th / 2 > sr.height / 2 ? -ch * .9 : ch * .9), 6, sr.height - ch - 6);
+      // never sit on top of the target itself
+      if (cy < ty + th && cy + ch > ty && cx < tx + tw && cx + cw > tx) cy = ty + th / 2 > sr.height / 2 ? ty - ch - 14 : ty + th + 14;
+      cy = RS.clamp(cy, 6, sr.height - ch - 6);
+      callEl.style.left = cx + 'px'; callEl.style.top = cy + 'px';
+      // line from the card's edge to the target's edge
+      const sx = right ? cx : cx + cw, sy = cy + ch / 2;
+      const ex = right ? tx + tw : tx, ey = ty + th / 2;
+      const dx = (ex - sx) * .5;
+      lpath.setAttribute('d', `M${sx} ${sy} C${sx + dx} ${sy} ${ex - dx} ${ey} ${ex} ${ey}`);
+      ldot.setAttribute('cx', ex); ldot.setAttribute('cy', ey);
+      Object.assign(ring.style, { left: tx - 4 + 'px', top: ty - 4 + 'px', width: tw + 8 + 'px', height: th + 8 + 'px' });
+      const len = lpath.getTotalLength();
+      lpath.style.strokeDasharray = len;
+      linkTl = gsap.timeline();
+      linkTl.fromTo(ring, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: .45, ease: 'back.out(2)' }, 0)
+        .fromTo(ldot, { opacity: 0, scale: 0, transformOrigin: ex + 'px ' + ey + 'px' }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(3)' }, .2)
+        .fromTo(lpath, { opacity: 1, strokeDashoffset: len }, { strokeDashoffset: 0, duration: .55, ease: 'power2.inOut' }, .3)
+        .fromTo(callEl, { opacity: 0, scale: .6, transformOrigin: (right ? 'left' : 'right') + ' center' }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(1.8)' }, .75)
+        .to(ring, { boxShadow: '0 0 0 8px rgba(244,148,38,0)', duration: 1.1, repeat: -1, ease: 'power1.out' }, 1.1);
+    });
+  }
+
   function select(k, manual) {                          // k = step in SLOTS (stage + module)
     if (k === cur) return;
     cur = k;
+    const cnt = document.getElementById('ftCnt'); if (cnt) cnt.textContent = (k + 1) + ' / ' + SLOTS.length;
+    const pv = document.getElementById('ftPrev'), nx = document.getElementById('ftNext');
+    if (pv) pv.disabled = k === 0; if (nx) nx.disabled = k === SLOTS.length - 1;
     const i = SLOTS[k].m, m = MODS[i];
     paintStage(SLOTS[k].s, i, true);
     paintLine(k, 0);
     $$('.sb-i', win).forEach(n => n.classList.toggle('on', n.dataset.nav === m.nav));
     anim && anim.kill();
+    hideLink();
     clearTimeout(timer);
     extra.forEach(t => t.kill()); extra = [];
     // swap content
@@ -233,12 +286,7 @@
     gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: .3 });
     if (RS.reduce) { progressTab(); return; }
     anim = A[m.key](el);
-    // floating call-out (depth layer)
-    const c = m.call, pos = callPos[i];
-    callEl.style.cssText = ''; callEl.className = 'ft-call';
-    Object.assign(callEl.style, { left: 'auto', right: 'auto', top: 'auto', bottom: 'auto' }, pos);
-    callEl.innerHTML = `<span class="dot"></span><div>${c[0]}<small>${c[1]}</small></div>`;
-    gsap.fromTo(callEl, { opacity: 0, y: 20, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .6, delay: .9, ease: 'back.out(2)' });
+    linkCall(m, el);
     progressTab();
   }
 
@@ -259,9 +307,9 @@
      (nine module steps), then plays the closing transition inside the same pin and releases it.
      Phones, short screens and reduced motion: no pin. Stage buttons work, and a gentle timer advances the tour,
      pausing while the visitor interacts (resumes after RESUME ms of inactivity). */
-  const STEP = 2500, RESUME = 2000;
-  const PIN = !RS.reduce && innerHeight >= 520 && !RS.narrow();     // desktop: the closing fade-out is scroll-driven inside a short pin
-  const OUT = 1.25, PER = .5;                                       // closing outro length / scroll per module step, in viewports
+  const STEP = 5000, RESUME = 5000;
+  const PIN = false;   // the tour plays by itself, nothing is scroll-driven or pinned     // desktop: the closing fade-out is scroll-driven inside a short pin
+  const OUT = 1, PER = .3;                                       // closing outro length / scroll per module step, in viewports
   const STEPS_VH = SLOTS.length * PER, UNIT = STEPS_VH + OUT, SPLIT = STEPS_VH / UNIT;   // pin = module steps, then the outro
   RS.tourSplit = SPLIT;
   let ftST = null, scrollSlot = -1;
@@ -301,20 +349,21 @@
 
   /* timer-based tour for the unpinned layouts */
   let tick = null, resumeT = null, hidden = false;
-  const scrollTour = !PIN && !RS.reduce && innerHeight >= 520;     // phones: the page scroll steps through the modules (no timer)
+  const scrollTour = false;     // phones: the page scroll steps through the modules (no timer)
   const auto = !RS.reduce && !scrollTour;
+  const dwell = k => STEP / STAGES[SLOTS[k].s].mods.length;     // a stage gets STEP in total: two modules share it, so 5 s becomes 2.5 s + 2.5 s
   function advance() {
     tick = null;
     if (hidden) return;
-    const ns = (curStage + 1) % STAGES.length;
-    select(slotOf(ns, STAGES[ns].mods[0]));
-    schedule(STEP);
+    const k = (cur + 1) % SLOTS.length;
+    select(k); syncScroll(k);
+    schedule(dwell(k));
   }
   function schedule(ms) { clearTimeout(tick); tick = auto ? setTimeout(advance, ms) : null; }
   function touch() {
     if (!auto) return;
     clearTimeout(tick); tick = null; clearTimeout(resumeT);
-    resumeT = setTimeout(() => { resumeT = null; schedule(STEP); }, RESUME);
+    resumeT = setTimeout(() => { resumeT = null; advance(); }, RESUME);   // idle for RESUME ms: the tour moves on, then every STEP ms
   }
   ['pointerdown', 'keydown', 'focusin', 'touchstart'].forEach(ev => tourEl.addEventListener(ev, touch, { passive: true }));
   win.addEventListener('click', e => {                   // CRM sidebar tabs open the matching module
@@ -327,7 +376,21 @@
   document.addEventListener('visibilitychange', () => { hidden = document.hidden; if (!hidden && auto && !resumeT) schedule(STEP); });
 
   select(0);
-  schedule(STEP);
+  schedule(dwell(0));
+  // previous / next buttons: the same walkthrough without scrolling (pinned layouts scroll to the step so the page and the buttons stay in step)
+  // while the tour is pinned the scroll position is invisible (the content stays put), so it can be moved straight to a step without any flicker
+  function syncScroll(k, select_) {
+    if (!ftST || !ftST.isActive) return;
+    const y = ftST.start + (k + .5) / SLOTS.length * SPLIT * (ftST.end - ftST.start);
+    scrollSlot = k; if (select_) go(k);
+    window.scrollTo(0, y);
+  }
+  function stepTo(k) {
+    if (k < 0 || k >= SLOTS.length) return;
+    if (ftST && ftST.isActive) syncScroll(k, true); else go(k);
+  }
+  document.getElementById('ftPrev').addEventListener('click', () => stepTo(cur - 1));
+  document.getElementById('ftNext').addEventListener('click', () => stepTo(cur + 1));
   if (scrollTour) {
     ScrollTrigger.create({
       id: 'tourScroll', trigger: '#tour', start: 'top 45%', end: 'bottom 70%',
@@ -340,7 +403,7 @@
   // content animations only start while the section is on screen
   ScrollTrigger.create({
     trigger: '#tour', start: 'top 70%', end: 'bottom 20%',
-    onToggle: s => { inView = s.isActive; sync(); anim && (inView ? anim.play() : anim.pause()); }
+    onToggle: s => { inView = s.isActive; if (s.isActive && auto && !resumeT) schedule(dwell(cur)); else if (!s.isActive) { clearTimeout(tick); tick = null; } sync(); anim && (inView ? anim.play() : anim.pause()); }
   });
   if (!inView) anim && anim.pause(0);   // only hold the first module back if the section is not already on screen
 
