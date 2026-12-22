@@ -308,8 +308,8 @@
      Phones, short screens and reduced motion: no pin. Stage buttons work, and a gentle timer advances the tour,
      pausing while the visitor interacts (resumes after RESUME ms of inactivity). */
   const STEP = 5000, RESUME = 5000;
-  const PIN = false;   // the tour plays by itself, nothing is scroll-driven or pinned     // desktop: the closing fade-out is scroll-driven inside a short pin
-  const OUT = 1, PER = .3;                                       // closing outro length / scroll per module step, in viewports
+  const PIN = !RS.reduce && innerHeight >= 520 && !RS.narrow();   // desktop: only the closing hand-over to Intelligence is scroll-driven (the modules play by themselves)     // desktop: the closing fade-out is scroll-driven inside a short pin
+  const OUT = 1.25, PER = 0;                                       // closing outro length / scroll per module step, in viewports
   const STEPS_VH = SLOTS.length * PER, UNIT = STEPS_VH + OUT, SPLIT = STEPS_VH / UNIT;   // pin = module steps, then the outro
   RS.tourSplit = SPLIT;
   let ftST = null, scrollSlot = -1;
@@ -380,6 +380,8 @@
   // previous / next buttons: the same walkthrough without scrolling (pinned layouts scroll to the step so the page and the buttons stay in step)
   // while the tour is pinned the scroll position is invisible (the content stays put), so it can be moved straight to a step without any flicker
   function syncScroll(k, select_) {
+    if (select_) go(k);
+    return;                                   // the tour never moves the page: it plays by itself
     if (!ftST || !ftST.isActive) return;
     const y = ftST.start + (k + .5) / SLOTS.length * SPLIT * (ftST.end - ftST.start);
     scrollSlot = k; if (select_) go(k);
