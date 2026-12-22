@@ -1,6 +1,7 @@
 /* Core helpers shared by every section. */
 (function () {
   const RS = (window.RS = window.RS || {});
+  RS.pins = RS.pins || {};
   gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
   gsap.ticker.lagSmoothing(0); // wall-clock time: the 3-second Teams transitions must last 3 seconds even on a busy frame
   // we refresh ScrollTrigger ourselves after our own layout work (see RS.refresh)

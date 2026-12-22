@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rooman Sales CRM | The Intelligent OS for Modern Sales Teams.</title>
+<title>Rooman Sales CRM | The AI-native CRM that comes with a dream team</title>
 <meta name="description" content="Rooman Sales CRM connects customer enquiries, conversations, AI-powered sales insights, follow-ups and opportunities in one intelligent workspace.">
-<meta name="theme-color" content="#fafafa">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="assets/logos/Rooman_Shield_Icon_192px.png">
-<link rel="preload" href="assets/fonts/BarlowCondensed_700Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/app.css">
+<link rel="preload" href="assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=20270149">
+<link rel="stylesheet" href="css/app.css?v=20270149">
+<link rel="stylesheet" href="css/aicso.css?v=20270149">
+<link rel="stylesheet" href="css/colour.css?v=20270149">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -17,7 +19,7 @@
 
 <!-- ============ NAVIGATION ============ -->
 <header id="nav" class="nav">
-  <a class="brand" href="#home" aria-label="Rooman Sales CRM, back to top"><img src="assets/logo.webp" width="132" height="34" alt="Rooman"></a>
+  <a class="brand" href="#home" aria-label="Rooman Sales CRM, back to top"><img src="assets/logo.webp" width="132" height="34" alt="Rooman"><span class="brand-sep" aria-hidden="true"></span><span class="brand-crm" aria-hidden="true">CRM</span></a>
   <nav id="navlinks" aria-label="Main">
     <span class="nav-ind" aria-hidden="true"></span>
     <a href="#tour" data-s="tour">Product Tour</a>
@@ -25,41 +27,25 @@
     <a href="#teams" data-s="teams">Who it’s for</a>
     <a href="#faq" data-s="faq">FAQ</a>
   </nav>
-  <a class="btn btn-nav" href="https://crm.rooman.net/" target="_blank" rel="noopener">Login<span class="sr"> (opens in a new tab)</span></a>
-  <button id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>
+  <div class="nav-r">
+    <a class="btn btn-nav" href="https://crm.rooman.net/" target="_blank" rel="noopener">Login<span class="sr"> (opens in a new tab)</span></a>
+    <button id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>
+  </div>
+  <span class="nav-prog" aria-hidden="true"></span>
 </header>
 
 <main id="main">
 
 <!-- ============ 1. HERO ============ -->
 <section id="home" class="hero" aria-labelledby="hero-h">
-  <div class="hero-bg" aria-hidden="true">
-    <svg class="scenery" viewBox="0 0 1440 520" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="hfar" x2="0" y2="1"><stop stop-color="#eeeeee"/><stop offset="1" stop-color="#fafafa"/></linearGradient>
-        <linearGradient id="hmid" x2=".2" y2="1"><stop stop-color="#e4e4e4"/><stop offset="1" stop-color="#f2f2f2"/></linearGradient>
-        <linearGradient id="hnear" x2=".1" y2="1"><stop stop-color="#d9d9d9"/><stop offset="1" stop-color="#ececec"/></linearGradient>
-      </defs>
-      <g class="px" data-depth=".5"><path fill="url(#hfar)" d="M0 120 Q170 150 300 250T722 310Q910 272 1070 230T1440 90V620H0Z"/></g>
-      <g class="px" data-depth="1"><path fill="url(#hmid)" d="M0 220 C200 205 358 395 660 362S1080 370 1440 168V620H0Z"/></g>
-      <g class="px" data-depth="1.8"><path fill="url(#hnear)" d="M0 330C230 340 315 470 700 446S1160 318 1440 300V620H0Z"/></g>
-    </svg>
-    <div class="amb">
-      <i class="px am1" data-depth="2.2"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></i>
-      <i class="px am2" data-depth="1.4"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></i>
-      <i class="px am3" data-depth="2.8"><svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM8 3v5M16 3v5M4 11h16"/></svg></i>
-      <i class="px am4" data-depth="1.8"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM8 12l3 3 5-6"/></svg></i>
-      <i class="px am5" data-depth="3.2"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i>
-      <i class="px am6" data-depth="1"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i>
-    </div>
-  </div>
+  <div class="hero-bg" aria-hidden="true"><div class="waves"></div><div class="hero-chips"><i class="hchip hc1"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></i><i class="hchip hc2"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><i class="hchip hc3"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><i class="hchip hc4"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></i><i class="hchip hc5"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg></i><i class="hchip hc6"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i></div></div>
 
   <div class="hero-copy">
-    <h1 id="hero-h" aria-label="The Intelligent OS for Modern Sales Teams.">
-      <span class="ln" aria-hidden="true"><span class="ln-i">THE <span class="mk"><span class="mk-t">INTELLIGENT OS</span></span> FOR</span></span>
-      <span class="ln" aria-hidden="true"><span class="ln-i">MODERN SALES <span class="op">TEAMS.<svg class="sp s1" viewBox="0 0 24 24"><path d="M12 0Q13 10 24 12Q13 14 12 24Q11 14 0 12Q11 10 12 0"/></svg><svg class="sp s2" viewBox="0 0 24 24"><path d="M12 0Q13 10 24 12Q13 14 12 24Q11 14 0 12Q11 10 12 0"/></svg></span></span></span>
+    <h1 id="hero-h" aria-label="The AI-native CRM that comes with a dream team.">
+      <span class="ln l-light" aria-hidden="true"><span class="w"><span class="wi">THE</span></span> <span class="w"><span class="wi">AI-NATIVE</span></span> <span class="w"><span class="wi">CRM</span></span> <span class="w"><span class="wi">THAT</span></span></span>
+      <span class="ln l-bold" aria-hidden="true"><span class="w"><span class="wi">COMES</span></span> <span class="w"><span class="wi">WITH</span></span> <span class="w"><span class="wi">A</span></span> <span class="w"><span class="wi">DREAM</span></span> <span class="w"><span class="wi">TEAM.</span></span></span>
     </h1>
-    <p class="hero-p">From capturing leads to closing deals, bring AI, customer intelligence and sales execution together in one connected workspace.</p>
+    <p class="hero-p">Rooman Sales CRM brings leads, conversations and follow-ups together. Know who needs your attention and what to do next.</p>
     <div class="cta-row">
       <a class="btn btn-solid" href="https://crm.rooman.net/" target="_blank" rel="noopener">Login<span class="sr"> (opens in a new tab)</span></a>
       <a class="btn btn-line" href="#tour" data-go="tour">Explore CRM</a>
@@ -69,36 +55,34 @@
   <div class="flow" id="heroFlow" role="img" aria-label="Illustration: a new enquiry arrives, is prioritised, contacted and converted.">
     <svg class="flow-svg" viewBox="0 0 1100 230" preserveAspectRatio="none" aria-hidden="true">
       <path class="flow-base" id="flowPath" d="M8 150C140 30 250 214 380 138S590 22 700 116S940 206 1092 70" vector-effect="non-scaling-stroke"/>
-      <path class="flow-done" id="flowDone" pathLength="1" d="M8 150C140 30 250 214 380 138S590 22 700 116S940 206 1092 70"/>
     </svg>
-    <div class="fnode" data-n="0"><i></i><div><b>New enquiry</b><small>Priya S. · Website form</small></div></div>
-    <div class="fnode" data-n="1"><i></i><div><b>Prioritised</b><small>Hot · score 72</small></div></div>
-    <div class="fnode" data-n="2"><i></i><div><b>Contacted</b><small>Call · 03:00 · interested</small></div></div>
-    <div class="fnode" data-n="3"><i></i><div><b>Converted</b><small>Enrolled · Data Science</small></div></div>
+    <div class="fnode" data-n="0"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i><div><b>New enquiry</b><small>Priya S. · Website form</small></div></div>
+    <div class="fnode" data-n="1"><i><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><div><b>Prioritised</b><small>Hot · Score 72</small></div></div>
+    <div class="fnode" data-n="2"><i><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><div><b>Contacted</b><small>Call · 03:00 · Interested</small></div></div>
+    <div class="fnode" data-n="3"><i><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Converted</b><small>Enrolled Data Science</small></div></div>
     <div class="plane" aria-hidden="true"><svg viewBox="0 0 134 102"><path fill="#fc7b11" d="M1 38L132 2 44 62Z"/><path fill="#bb470b" d="M44 62L132 2 52 94Z"/><path fill="#ec6807" d="M52 94L61 68 112 23Z"/><path fill="#ffa42f" d="M132 2L99 99 58 65Z"/><path fill="#ffd184" d="M132 2L58 65 99 99 61 65Z"/></svg></div>
   </div>
 </section>
 
 <!-- ============ 2. THE PROBLEM ============ -->
 <section id="problem" class="problem" aria-labelledby="prob-h">
-  <div class="p-stage">
-    <div class="p-head">
-      <h2 id="prob-h" class="p-h1">HOW MANY OPPORTUNITIES ARE <span class="mk"><span class="mk-t">SLIPPING</span></span> THROUGH THE CRACKS?</h2>
-      <h2 class="p-h2" aria-hidden="true">EVERY LEAD, CONVERSATION AND FOLLOW-UP, <span class="mk"><span class="mk-t">IN ONE PLACE.</span></span></h2>
-    </div>
-    <div class="p-field" id="pField">
-      <div class="p-crm" id="pCrm"></div>
-    </div>
-    <ul class="p-list" id="pList" aria-label="Common sales problems">
-      <li data-p="0"><i></i>Missed customer enquiries</li>
-      <li data-p="1"><i></i>Scattered customer information</li>
-      <li data-p="2"><i></i>Delayed responses</li>
-      <li data-p="3"><i></i>Forgotten follow-ups</li>
-      <li data-p="4"><i></i>Unorganised conversations</li>
-      <li data-p="5"><i></i>Stalled deals</li>
-      <li data-p="6"><i></i>Limited visibility into sales performance</li>
-    </ul>
-  </div>
+  <h2 id="prob-h" class="sr-only">How many opportunities are slipping through the cracks? Every lead. Every conversation. One connected workspace.</h2>
+  <video id="probVid" class="p-video" autoplay muted loop playsinline preload="auto"
+    poster="assets/video/problem-desktop-poster.jpg?v=2"
+    data-src-d="assets/video/problem-desktop.mp4?v=2" data-src-m="assets/video/problem-mobile.mp4?v=2"
+    data-poster-m="assets/video/problem-mobile-poster.jpg?v=2"
+    aria-label="Animation: scattered enquiries, messages and spreadsheets are pulled into one connected Rooman Sales CRM workspace"></video>
+  <ul class="sr-only" aria-label="Common sales problems">
+    <li>Missed customer enquiries</li><li>Scattered customer information</li><li>Delayed responses</li><li>Forgotten follow-ups</li><li>Unorganised conversations</li><li>Stalled deals</li><li>Limited performance visibility</li>
+  </ul>
+  <script>
+  (function(){var v=document.getElementById('probVid');if(!v)return;
+    var mq=window.matchMedia('(max-width:700px)'),cur='';
+    function pick(){var m=mq.matches,k=m?'m':'d';if(k===cur)return;cur=k;
+      v.setAttribute('poster',m?v.dataset.posterM:'assets/video/problem-desktop-poster.jpg?v=2');
+      v.src=m?v.dataset.srcM:v.dataset.srcD;v.muted=true;v.defaultPlaybackRate=1.35;v.load();v.playbackRate=1.35;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    v.addEventListener('loadedmetadata',function(){v.playbackRate=1.35;});pick();(mq.addEventListener?mq.addEventListener('change',pick):mq.addListener(pick));})();
+  </script>
 </section>
 
 <!-- ============ 3. PRODUCT TOUR (one customer, six stages, one CRM window) ============ -->
@@ -107,8 +91,8 @@
   <div class="ft-pin">
     <div class="ft-grid">
       <div class="ft-l">
-        <h2 id="ft-h">EVERY STAGE OF SALES. <span class="mk"><span class="mk-t">ONE CONNECTED WORKSPACE.</span></span></h2>
-        <p class="tour-p">From the first customer enquiry to the final conversion, discover how every part of Rooman Sales CRM works together.</p>
+        <h2 id="ft-h">EVERY STAGE OF SALES. <b><span class="mk"><span class="mk-t">ONE CONNECTED WORKSPACE.</span></span></b></h2>
+        <p class="tour-p">Follow Priya's enquiry from first contact to enrolment.</p>
         <ol class="tr" id="trk" aria-label="Sales journey"></ol>
         <div class="st-card" id="stCard" aria-live="polite">
           <div class="st-top"><em class="st-n"></em><h3 class="st-h"></h3></div>
@@ -116,7 +100,6 @@
           <div class="st-mods" id="stMods" role="tablist" aria-label="CRM modules in this stage"></div>
           <p class="st-ag"></p>
         </div>
-        <a class="tour-skip" href="#intelligence" data-go="intelligence">Skip walkthrough <span aria-hidden="true">↓</span></a>
       </div>
       <div class="ft-r">
         <div class="ft-stage" id="ftStage">
@@ -125,19 +108,21 @@
           <div class="ft-winbox" id="ftWin" role="region" aria-label="Rooman Sales CRM, demonstration with sample data" aria-live="polite"></div>
         </div>
         <div class="wf-prog ft-prog" aria-hidden="true"><i></i></div>
-        <p class="tour-note">Demonstration data. Nothing here is sent to the CRM.</p>
       </div>
     </div>
+    <div class="ft-out" id="tourBridge">
+      <p class="fo-h"><span class="fo-l">EVERY SMARTER SALE.</span> <b class="fo-b">POWERED BY <span class="mk"><span class="mk-t">INTELLIGENCE.</span></span></b></p>
+      <p class="fo-p">Give your sales team AI agents that prioritise leads, understand conversations and guide the next action.</p>
+    </div>
   </div>
-  <p class="tour-bridge" id="tourBridge">Behind every smarter sales decision is an intelligent system working with your team.</p>
 </section>
 
 <!-- ============ 5. INTELLIGENCE ============ -->
 <section id="intelligence" class="intel" aria-labelledby="in-h">
   <div class="wrap">
     <header class="sec-head dark">
-      <h2 id="in-h">INTELLIGENCE AT EVERY STEP OF THE <span class="mk"><span class="mk-t">SALE.</span></span></h2>
-      <p class="sec-p">Ten named AI agents work alongside your salesperson at every step.</p>
+      <h2 id="in-h">INTELLIGENCE BEHIND <b><span class="mk"><span class="mk-t">EVERY SALES DECISION.</span></span></b></h2>
+      <p class="sec-p">Ten named AI agents work alongside your salesperson from the first enquiry to the final conversion, and Ask CRM answers questions from inside the CRM.</p>
     </header>
     <div class="in-grid" id="inGrid">
       <svg class="in-lines" id="inLines" aria-hidden="true"></svg>
@@ -146,7 +131,7 @@
         <div class="mv m-shruti" aria-hidden="true"><div class="m-wave" aria-hidden="true"></div><div class="m-chips"><span class="chip">Summary</span><span class="chip">Positive</span><span class="chip">Next task</span></div></div>
       </article>
       <article class="in-card a-disha" data-k="1">
-        <div class="ag-top"><span class="ag-av" aria-hidden="true">D</span><div><h3>DISHA</h3><b>Lead agent</b></div></div>
+        <div class="ag-top"><span class="ag-av" aria-hidden="true">D</span><div><h3>DISHA</h3><b>Lead intelligence</b></div></div>
         <div class="mv m-disha" aria-hidden="true"><div class="m-row"><b class="m-big" data-n="72">0</b><span>lead score</span><span class="chip hot">Hot</span></div><div class="m-bar"><i></i></div><small class="m-why">Form submitted · link clicked</small></div>
       </article>
       <article class="in-card a-anu" data-k="2">
@@ -158,7 +143,7 @@
         <div class="mv m-vani" aria-hidden="true"><div class="m-row"><span class="m-ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><b class="m-time">00:00</b><span class="chip m-r">Interested</span></div><small class="m-why">Hand-off brief ready</small></div>
       </article>
       <article class="in-card a-lakshya" data-k="4">
-        <div class="ag-top"><span class="ag-av" aria-hidden="true">L</span><div><h3>LAKSHYA</h3><b>Deal agent</b></div></div>
+        <div class="ag-top"><span class="ag-av" aria-hidden="true">L</span><div><h3>LAKSHYA</h3><b>Deal intelligence</b></div></div>
         <div class="mv m-lakshya" aria-hidden="true"><div class="m-row"><span>Deal health</span><b class="m-big" data-n="78">0</b></div><div class="m-bar"><i></i></div><small class="m-why">Next step: send proposal</small></div>
       </article>
       <article class="in-card a-gyan" data-k="5">
@@ -170,7 +155,7 @@
         <div class="mv m-mitra" aria-hidden="true"><p class="m-b cu">Is the weekend batch open?</p><p class="m-b ai m-type"></p><span class="chip m-r">Call booked</span></div>
       </article>
       <article class="in-card a-vidhi" data-k="7">
-        <div class="ag-top"><span class="ag-av" aria-hidden="true">V</span><div><h3>VIDHI</h3><b>Admin agent</b></div></div>
+        <div class="ag-top"><span class="ag-av" aria-hidden="true">V</span><div><h3>VIDHI</h3><b>Administration</b></div></div>
         <div class="mv m-vidhi" aria-hidden="true"><p class="m-prompt"><span class="m-type"></span></p><span class="chip m-r">✓ Status added</span></div>
       </article>
       <article class="in-card a-shuchi" data-k="8">
@@ -178,10 +163,10 @@
         <div class="mv m-shuchi" aria-hidden="true"><div class="m-two"><div><b data-n="3">0</b><small>Duplicates</small></div><div><b data-n="5">0</b><small>Stale leads</small></div></div><span class="chip m-r">Waiting for approval</span></div>
       </article>
       <article class="in-card a-guru" data-k="9">
-        <div class="ag-top"><span class="ag-av" aria-hidden="true">G</span><div><h3>GURU</h3><b>Sales coach</b></div></div>
+        <div class="ag-top"><span class="ag-av" aria-hidden="true">G</span><div><h3>GURU</h3><b>Sales coaching</b></div></div>
         <div class="mv m-guru" aria-hidden="true"><div class="m-two"><div><b data-n="12">0</b><small>Touches</small></div><div><b data-n="5">0</b><small>Calls</small></div><div><b data-n="1">0</b><small>Not contacted</small></div></div><span class="chip m-r">Practice a call</span></div>
       </article>
-      <div class="in-hub" id="inHub" aria-hidden="true"><div class="hub-c"><span class="hub-av">AN</span><small>Arjun · sales rep</small></div></div>
+      <div class="in-hub" id="inHub" aria-hidden="true"><div class="hub-c"><span class="hub-av">Arjun</span><small>Website Chat</small></div></div>
     </div>
     <div class="in-ask ask" id="inAsk">
       <div class="ask-l"><h3>ASK CRM</h3><p>An assistant built into the CRM, one click from the header on every screen.</p></div>
@@ -199,7 +184,8 @@
   <div class="tm-bgw" aria-hidden="true"><span>TEAMS</span></div>
   <div class="tm-in">
     <div class="tm-l">
-      <h2 class="tm-title" id="tm-h">WHO IT’S <em>FOR<svg viewBox="0 0 160 32" aria-hidden="true"><path pathLength="1" d="M5 22 Q76 1 154 11 Q101 12 45 27"/></svg></em></h2>
+      <h2 class="tm-title" id="tm-h">DIFFERENT ROLES.<br><b>ONE CONNECTED CRM.</b></h2>
+      <p class="tm-sub">Give every team the intelligence and visibility to move opportunities forward.</p>
       <div class="tm-roles" role="tablist" aria-label="Choose a team">
         <button role="tab" id="tab-0" aria-controls="pn-0" aria-selected="true" data-i="0"><span class="num">01</span><span class="rt"><span>Sales Representatives</span></span></button>
         <button role="tab" id="tab-1" aria-controls="pn-1" aria-selected="false" data-i="1" tabindex="-1"><span class="num">02</span><span class="rt"><span>Sales Managers</span></span></button>
@@ -208,11 +194,11 @@
       <div class="tm-copy" aria-live="polite">
         <div class="tm-c" id="pn-0" role="tabpanel" aria-labelledby="tab-0" data-i="0">
           <h3 class="tm-h">Know who to <mark>contact.</mark> Know what to do <mark>next.</mark></h3>
-          <p>Start the day with your hottest leads, the buying signals behind them and the follow-ups due today, with Guru coaching you on what to do next.</p>
+          <p>Prioritised leads, the buying signals behind them, AI-assisted conversations and the follow-ups due today, with Guru’s coaching insights on what to do next.</p>
         </div>
         <div class="tm-c" id="pn-1" role="tabpanel" aria-labelledby="tab-1" data-i="1" hidden>
-          <h3 class="tm-h">See your <mark>entire team</mark> moving towards its <mark>goals.</mark></h3>
-          <p>Track pipeline performance, deal health and team activity in one cockpit, spot leads still waiting for a first contact and coach with Guru’s weekly summaries.</p>
+          <h3 class="tm-h">See where your team <mark>needs support.</mark></h3>
+          <p>Track team performance, the deal pipeline, deal health and conversion analytics in one cockpit, spot opportunities nobody has contacted yet and coach with Guru’s weekly summaries.</p>
         </div>
         <div class="tm-c" id="pn-2" role="tabpanel" aria-labelledby="tab-2" data-i="2" hidden>
           <h3 class="tm-h">Turn <mark>student interest</mark> into <mark>enrolments.</mark></h3>
@@ -254,7 +240,7 @@
             </div>
             <!-- MANAGERS -->
             <div class="dm" data-i="1">
-              <div class="tmc m1 i"><h5>Team pipeline</h5>
+              <div class="tmc m1 i"><h5>Team pipeline · 21% enrolled</h5>
                 <div class="bars"><div><i style="--h:34%"></i><small>Qualify</small></div><div><i style="--h:62%"></i><small>Demo</small></div><div><i style="--h:48%"></i><small>Proposal</small></div><div class="w"><i style="--h:84%"></i><small>Won</small></div></div>
               </div>
               <div class="tmc m2 i"><h5>Deal health</h5>
@@ -266,8 +252,9 @@
                 <div class="tt th"><span>Rep</span><span>Touches</span><span>Not contacted</span><span>Score</span></div>
                 <div class="tt"><span>Arjun N.</span><span>38</span><span class="r">0</span><span>8</span></div>
                 <div class="tt"><span>Meera K.</span><span>24</span><span class="r">1</span><span>6</span></div>
+                <div class="tt coach"><span>★ Guru: weekly coaching summary ready</span></div>
               </div>
-              <div class="tmc m4 i tag"><span class="dot"></span><b>First contact</b><small>Target 60 min</small></div>
+              <div class="tmc m4 i tag"><span class="dot"></span><b>3 unattended</b><small>No contact in 60 min</small></div>
             </div>
             <!-- ADMISSIONS -->
             <div class="dm" data-i="2">
@@ -300,8 +287,7 @@
 <section id="faq" class="faq" aria-labelledby="faq-h">
   <div class="faq-in">
     <div class="faq-t">
-      <span class="q q1" aria-hidden="true">?</span><span class="q q2" aria-hidden="true">?</span><span class="q q3" aria-hidden="true">?</span>
-      <h2 id="faq-h">FREQUENTLY<br>ASKED<br>QUESTIONS</h2>
+      <h2 id="faq-h">FREQUENTLY<br>ASKED<br><b>QUESTIONS.</b></h2>
     </div>
     <div class="fq" id="fq">
       <div class="fq-i"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">What is Rooman Sales CRM?<span class="pm" aria-hidden="true"></span></button></h3><div class="fq-a" id="a1" role="region" aria-labelledby="q1"><div><p>Rooman Sales CRM is the sales workspace in Rooman One. It shows which leads are showing interest, what happened on the last call and which follow-up is due next, with leads, contacts, accounts, deals, tasks, meetings, calls and reports connected in one place.</p></div></div></div>
@@ -320,10 +306,10 @@
 <section class="closing" id="cta" aria-labelledby="cta-h">
   <div class="closing-panel">
     <div class="cl-copy">
-      <h2 id="cta-h">YOUR NEXT OPPORTUNITY IS ALREADY <span class="mk"><span class="mk-t">WAITING.</span></span></h2>
+      <h2 id="cta-h">YOUR NEXT OPPORTUNITY<br><b>IS ALREADY <span class="mk"><span class="mk-t">WAITING.</span></span></b></h2>
       <p>Bring your leads, conversations, follow-ups and sales intelligence together with Rooman Sales CRM.</p>
     </div>
-    <a class="btn btn-solid btn-dark" href="https://crm.rooman.net/" target="_blank" rel="noopener">Open CRM<span class="sr"> (opens in a new tab)</span></a>
+    <div class="cl-btns"><a class="btn btn-solid" href="https://crm.rooman.net/" target="_blank" rel="noopener">Open CRM<span class="sr"> (opens in a new tab)</span></a></div>
   </div>
 </section>
 </main>
@@ -341,7 +327,7 @@
       <div class="fc"><h3>Sales CRM</h3><ul><li><a href="#tour">Product Tour</a></li><li><a href="#intelligence">Intelligence</a></li><li><a href="#teams">Who it’s for</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://crm.rooman.net/">Login</a></li></ul></div>
       <div class="fc"><h3>Inside the CRM</h3><ul><li><a href="#tour" data-mod="home">Home</a></li><li><a href="#tour" data-mod="leads">Leads</a></li><li><a href="#tour" data-mod="contacts">Contacts &amp; Accounts</a></li><li><a href="#tour" data-mod="deals">Deals</a></li><li><a href="#tour" data-mod="tasks">Tasks</a></li><li><a href="#tour" data-mod="calendar">Calendar &amp; Meetings</a></li><li><a href="#tour" data-mod="calls">Calls &amp; Recordings</a></li><li><a href="#tour" data-mod="live">Live AI Calls</a></li><li><a href="#tour" data-mod="cockpit">Cockpit &amp; Reports</a></li></ul></div>
       <div class="fc"><h3>AI agents</h3><ul><li><a href="#intelligence">Shruti</a></li><li><a href="#intelligence">Disha</a></li><li><a href="#intelligence">Anu</a></li><li><a href="#intelligence">Vani</a></li><li><a href="#intelligence">Lakshya</a></li><li><a href="#intelligence">Gyan</a></li><li><a href="#intelligence">Mitra</a></li><li><a href="#intelligence">Vidhi</a></li><li><a href="#intelligence">Shuchi</a></li><li><a href="#intelligence">Guru</a></li><li><a href="#intelligence">Ask CRM</a></li></ul></div>
-      <div class="fc"><h3>Rooman</h3><ul><li><a href="https://rooman.com">Rooman</a></li><li><a href="https://rooman.com/build/aicxo">AICXO</a></li><li><a href="https://rooman-ai-cso.pages.dev">AI CSO</a></li><li><a href="https://rooman-voice-landing-site.vercel.app/">Voice</a></li><li><a href="https://rooman.com/contact">Contact us</a></li></ul></div>
+      <div class="fc"><h3>Rooman ecosystem</h3><ul><li><a href="https://rooman.com">Rooman</a></li><li><a href="https://rooman.com/build/aicxo">AICXO</a></li><li><a href="https://rooman-ai-cso.pages.dev">AI CSO</a></li><li><a href="https://rooman-voice-landing-site.vercel.app/">Rooman Voice</a></li><li><a href="#home">Sales CRM</a></li><li><a href="https://rooman.com/contact">Contact us</a></li></ul></div>
       <div class="fc fc-contact">
         <h3>Reach out to us</h3>
         <address>
@@ -362,16 +348,15 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/ScrollToPlugin.min.js"></script>
-<script src="js/mocks.js"></script>
-<script src="js/core.js"></script>
-<script src="js/auto.js"></script>
-<script src="js/hero.js"></script>
-<script src="js/problem.js"></script>
-<script src="js/features.js"></script>
-<script src="js/intel.js"></script>
-<script src="js/teams.js"></script>
-<script src="js/smooth.js"></script>
-<script src="js/main.js"></script>
+<script src="js/mocks.js?v=20270149"></script>
+<script src="js/core.js?v=20270149"></script>
+<script src="js/auto.js?v=20270149"></script>
+<script src="js/hero.js?v=20270149"></script>
+<script src="js/features.js?v=20270149"></script>
+<script src="js/intel.js?v=20270149"></script>
+<script src="js/teams.js?v=20270149"></script>
+<script src="js/smooth.js?v=20270149"></script>
+<script src="js/main.js?v=20270149"></script>
 <a class="built-by" href="https://rooman.com/" target="_blank" rel="noopener" aria-label="Built by Rooman (opens in a new tab)"><span>Built by</span><img src="assets/logo.webp" width="96" height="25" alt="Rooman"></a>
 </body>
 </html>

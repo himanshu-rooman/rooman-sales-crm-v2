@@ -130,11 +130,9 @@
     A.forEach(a => a.pause(0));
     if (!wide.matches) return;
     master = gsap.timeline({ repeat: -1, repeatDelay: 1.4, paused: true });
-    const sm = $('.hub-c small');
     cards.forEach((card, k) => {
       const at = k * SLOT, path = lines[k], len = path.getTotalLength(), o = { p: 0 }, dot = dots[k];
-      master.call(() => (sm.textContent = 'Arjun · ' + labels[k]), null, at)
-        .set(dot, { opacity: 1 }, at)
+      master.set(dot, { opacity: 1 }, at)
         .to(o, { p: 1, duration: .8, ease: 'power2.inOut', onUpdate() { const pt = path.getPointAtLength(len * o.p); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); } }, at)
         .set(dot, { opacity: 0 }, at + .85)
         .to(card, { borderColor: '#f79923', duration: .2 }, at + .7)

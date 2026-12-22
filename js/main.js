@@ -4,21 +4,27 @@
   const nav = $('#nav'), links = $$('#navlinks a'), ind = $('.nav-ind'), menu = $('#menu'), navLinks = $('#navlinks');
 
   /* ---------- navbar: hides on the way down, returns on the way up ---------- */
-  let hidden = false, lock = false, menuOpen = false;
+  let hidden = false, lock = false, menuOpen = false, lastY = 0, lastD = 0;
   function showNav(v) {
     if (v === !hidden) return;
     hidden = !v;
-    gsap.to(nav, { yPercent: v ? 0 : -170, duration: .5, ease: v ? 'power3.out' : 'power3.in', overwrite: 'auto' });
+    gsap.to(nav, { yPercent: v ? 0 : -110, duration: .45, ease: v ? 'power3.out' : 'power3.in', overwrite: 'auto' });
   }
+  const prog = $('.nav-prog');
   RS.navLock = v => { lock = v; if (v) showNav(true); };
   ScrollTrigger.create({
     start: 0, end: 'max',
     onUpdate: self => {
-      if (lock || menuOpen) return;
       const y = self.scroll();
-      if (y < 90) showNav(true);
-      else if (self.direction === 1 && y > 140) showNav(false);
-      else if (self.direction === -1) showNav(true);
+      if (prog) prog.style.transform = 'scaleX(' + (self.progress || 0) + ')';
+      if (lock || menuOpen) { lastY = y; return; }
+      const d = y - lastY;
+      if (y < 90) { showNav(true); lastY = y; return; }
+      // ignore jitter: only a deliberate 8px move in one direction toggles the bar
+      if (d > 8 && y > 140) { showNav(false); lastY = y; }
+      else if (d < -8) { showNav(true); lastY = y; }
+      else if (Math.sign(d) !== Math.sign(lastD)) lastY = y;
+      lastD = d || lastD;
     }
   });
 
@@ -98,7 +104,7 @@
   });
 
   /* ---------- section entrances ---------- */
-  RS.marks($$('.mk').filter(m => !m.closest('.hero, .problem')));
+  RS.marks($$('.mk').filter(m => !m.closest('.hero, .problem, .teams, .ft-out')));
   if (!RS.reduce) {
     
     RS.reveal('.fq-i', { y: 30, stagger: .06 });

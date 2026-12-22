@@ -40,6 +40,7 @@
   function paintStage(si, mi, animate) {
     const st = STAGES[si], newStage = si !== curStage;
     curStage = si;
+    document.getElementById('tour').dataset.stage = si;
     trBtns.forEach((b, i) => { b.classList.toggle('on', i === si); b.classList.toggle('done', i < si); b.setAttribute('aria-current', i === si ? 'step' : 'false'); });
     if (newStage) {
       $('.st-n', card).textContent = `Stage ${si + 1} of 6`;
@@ -242,7 +243,7 @@
   }
 
   const prog = $('.ft-prog i');
-  function progressTab() { if (!(ftST && ftST.isActive)) gsap.to(prog, { scaleX: (cur + 1) / SLOTS.length, duration: .5, overwrite: true }); } // the automatic cycle (RS.autoCycle, below) replaces the old per-tab timer
+  function progressTab() { gsap.to(prog, { scaleX: (cur + 1) / SLOTS.length, duration: .5, overwrite: true }); } // the automatic cycle (RS.autoCycle, below) replaces the old per-tab timer
   const sync = () => {};
 
   // keyboard: arrow keys move between stages when the tracker has focus
@@ -253,29 +254,79 @@
     else if (k === 'Home') n = 0; else if (k === 'End') n = STAGES.length - 1;
     if (n !== null) { e.preventDefault(); go(slotOf(n, STAGES[n].mods[0])); trBtns[n].focus(); }
   });
-  /* scroll-driven tour: the grid pins and the page scroll steps through all nine modules */
-  const SCROLL = !RS.reduce && innerHeight >= 520 && !RS.narrow();   // tablet / phone: a compact step-by-step walkthrough, no pinned scroll
-  let ftST = null;
-  function go(k) {
-    if (!ftST) { select(k, true); return; }
-    const y = ftST.start + ((k + .5) / SLOTS.length) * (ftST.end - ftST.start);
-    gsap.to(window, { scrollTo: { y, autoKill: true }, duration: .9, ease: 'power2.inOut', overwrite: true });
+  /* Product tour playback.
+     Desktop / laptop: the whole section is pinned in one viewport; scrolling steps through the six stages
+     (nine module steps), then plays the closing transition inside the same pin and releases it.
+     Phones, short screens and reduced motion: no pin. Stage buttons work, and a gentle timer advances the tour,
+     pausing while the visitor interacts (resumes after RESUME ms of inactivity). */
+  const STEP = 2500, RESUME = 2000;
+  const PIN = !RS.reduce && innerHeight >= 520 && !RS.narrow();     // desktop: the closing fade-out is scroll-driven inside a short pin
+  const OUT = 1.25, PER = .5;                                       // closing outro length / scroll per module step, in viewports
+  const STEPS_VH = SLOTS.length * PER, UNIT = STEPS_VH + OUT, SPLIT = STEPS_VH / UNIT;   // pin = module steps, then the outro
+  RS.tourSplit = SPLIT;
+  let ftST = null, scrollSlot = -1;
+  const tourEl = document.getElementById('tour');
+  const outEl = $('#tourBridge'), grid = $('.ft-grid');
+  const seg = (t, a, b) => RS.clamp((t - a) / (b - a), 0, 1);
+  function applyOut(t) {                                  // t: 0..1 through the pin. The tour fades out, then the closing line appears.
+    const g = seg(t, 0, .35);
+    gsap.set(grid, { opacity: 1 - g, pointerEvents: g > .6 ? 'none' : 'auto' });
+    gsap.set(win, { scale: 1 - .04 * g });
+    const l = seg(t, .35, .55), b = seg(t, .45, .65), m = seg(t, .6, .78), p = seg(t, .7, .88);
+    gsap.set('.fo-l', { opacity: l, y: (1 - l) * 18 });
+    gsap.set('.fo-b', { opacity: b, y: (1 - b) * 18 });
+    $('.fo-b .mk').style.setProperty('--mk', m);
+    gsap.set('.fo-p', { opacity: p, y: (1 - p) * 14 });
+    outEl.style.visibility = t > 0 ? 'visible' : 'hidden';
   }
-  if (SCROLL) {
+  function go(k) { select(k, true); touch(); }       // stage clicks never move the page
+  if (PIN) {
+    tourEl.classList.add('ft-pinned');
+    applyOut(0);
     ftST = ScrollTrigger.create({
-      id: 'tour', trigger: '.ft-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * SLOTS.length * .32),
+      id: 'tour', trigger: '.ft-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * UNIT),
       pin: true, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: self => {
-        const p = self.progress * SLOTS.length, k = Math.min(SLOTS.length - 1, Math.floor(p));
-        if (k !== cur) select(k);
-        paintLine(k, Math.min(1, p - k));
-        gsap.killTweensOf(prog); gsap.set(prog, { scaleX: self.progress });
+        const p = self.progress;
+        if (p < SPLIT) {                                  // scrolling steps through the nine modules (the timer still runs when idle)
+          applyOut(0);
+          const k = Math.min(SLOTS.length - 1, Math.floor(p / SPLIT * SLOTS.length));
+          if (k !== scrollSlot && !(p === 0 && scrollSlot === -1)) { select(k, true); touch(); }
+          scrollSlot = k;
+        } else { scrollSlot = SLOTS.length - 1; applyOut((p - SPLIT) / (1 - SPLIT)); }
       }
     });
     RS.pins.tour = RS.pins.workflow = RS.pins.features = ftST;
   }
 
+  /* timer-based tour for the unpinned layouts */
+  let tick = null, resumeT = null, hidden = false;
+  const auto = !RS.reduce;
+  function advance() {
+    tick = null;
+    if (hidden) return;
+    const ns = (curStage + 1) % STAGES.length;
+    select(slotOf(ns, STAGES[ns].mods[0]));
+    schedule(STEP);
+  }
+  function schedule(ms) { clearTimeout(tick); tick = auto ? setTimeout(advance, ms) : null; }
+  function touch() {
+    if (!auto) return;
+    clearTimeout(tick); tick = null; clearTimeout(resumeT);
+    resumeT = setTimeout(() => { resumeT = null; schedule(STEP); }, RESUME);
+  }
+  ['pointerdown', 'keydown', 'focusin', 'touchstart'].forEach(ev => tourEl.addEventListener(ev, touch, { passive: true }));
+  win.addEventListener('click', e => {                   // CRM sidebar tabs open the matching module
+    const n = e.target.closest('.sb-i'); if (!n) return;
+    const mi = MODS.findIndex(m => m.nav === n.dataset.nav); if (mi < 0) return;
+    const si = STAGES.findIndex(st => st.mods.includes(mi));
+    go(slotOf(si, mi));
+  });
+  win.classList.add('ft-interactive');
+  document.addEventListener('visibilitychange', () => { hidden = document.hidden; if (!hidden && auto && !resumeT) schedule(STEP); });
+
   select(0);
+  schedule(STEP);
   // content animations only start while the section is on screen
   ScrollTrigger.create({
     trigger: '#tour', start: 'top 70%', end: 'bottom 20%',
@@ -283,31 +334,32 @@
   });
   if (!inView) anim && anim.pause(0);   // only hold the first module back if the section is not already on screen
 
-  // narrow screens: a clear "next stage" control instead of a pinned scroll
-  if (!SCROLL) {
-    const nx = document.createElement('button');
-    nx.type = 'button'; nx.className = 'tr-next'; nx.innerHTML = 'Next stage <span aria-hidden="true">→</span>';
-    nx.addEventListener('click', () => { const ns = (curStage + 1) % STAGES.length; go(slotOf(ns, STAGES[ns].mods[0])); });
-    card.appendChild(nx);
-  }
   // module links elsewhere on the page (footer) open the matching stage and module
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-mod]'); if (!a) return;
     const mi = MODS.findIndex(m => m.key === a.dataset.mod); if (mi < 0) return;
     e.preventDefault(); e.stopImmediatePropagation();
     const k = SLOTS.findIndex(x => x.m === mi);
-    if (ftST) { const y = ftST.start + ((k + .5) / SLOTS.length) * (ftST.end - ftST.start); gsap.to(window, { scrollTo: { y, autoKill: true }, duration: 1, ease: 'power2.inOut', overwrite: true }); }
-    else { select(k, true); document.getElementById('tour').scrollIntoView({ behavior: RS.reduce ? 'auto' : 'smooth' }); }
+    select(k, true); touch(); tourEl.scrollIntoView({ behavior: RS.reduce ? 'auto' : 'smooth' });
   }, true);
   // exit line: the walkthrough hands over to the Intelligence section
-  if (!RS.reduce) gsap.from('#tourBridge', { opacity: 0, y: 30, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '#tourBridge', start: 'top 88%', once: true } });
 
-  // parallax depth + reveal
-  if (!RS.reduce) {
-    gsap.to('.ft-fl1', { y: -40, ease: 'none', scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.to('.ft-fl2', { y: -90, ease: 'none', scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.to(callEl, { yPercent: -35, ease: 'none', scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.from(win, { y: 70, opacity: 0, scale: .96, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: stage, start: 'top 85%', once: true } });
-    gsap.from('.tr-b', { opacity: 0, y: 14, stagger: .06, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: tabsEl, start: 'top 85%', once: true } });
+  // closing line after the tour: reveals once when it scrolls into view, then the Intelligence section follows
+  if (!PIN) {
+    const mkEl = $('.fo-b .mk');
+    if (RS.reduce) mkEl.style.setProperty('--mk', 1);
+    else {
+      gsap.set(['.fo-l', '.fo-b', '.fo-p'], { opacity: 0, y: 18 });
+      const o = { m: 0 };
+      gsap.timeline({ scrollTrigger: { trigger: outEl, start: 'top 80%', once: true } })
+        .to('.fo-l', { opacity: 1, y: 0, duration: .7, ease: 'power3.out' })
+        .to('.fo-b', { opacity: 1, y: 0, duration: .7, ease: 'power3.out' }, .2)
+        .to(o, { m: 1, duration: .8, ease: 'power3.inOut', onUpdate: () => mkEl.style.setProperty('--mk', o.m) }, .6)
+        .to('.fo-p', { opacity: 1, y: 0, duration: .7, ease: 'power3.out' }, .8);
+    }
+  }
+  // reveal (unpinned layouts only: when pinned, the section is already in place and nothing should move)
+  if (!RS.reduce && !PIN) {
+    gsap.from(win, { y: 40, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: stage, start: 'top 90%', once: true } });
   }
 })();

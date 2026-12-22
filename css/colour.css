@@ -1,0 +1,292 @@
+/* =====================================================================
+   Colour layer (colour only: no copy, layout or animation changes).
+   Palette = the AI CSO brand colours. Loaded last.
+   ===================================================================== */
+:root{
+  --c-charcoal:#1a1c1e;--c-orange:#f49426;--c-gold:#f9d460;--c-blue:#518dca;--c-red:#e55b3c;--c-green:#318344;--c-purple:#7375c5;--c-navy:#292963;
+  --s-blue:#eff6ff;--s-peach:#fff3e8;--s-green:#edf8f0;--s-lav:#f3f1fc;--s-yellow:#fff8dc;--s-warm:#faf9f6;--s-red:#fdeeea;
+  --bg:var(--s-warm);
+}
+body{background:#fafafa}
+
+/* ---------- hero: unchanged (plain grey with the waves) ---------- */
+
+/* ---------- problem: plain #fafafa so the pre-rendered video shows exactly as rendered (no blend, no tint) ---------- */
+.problem{background:#fafafa}
+.p-video{mix-blend-mode:normal}
+
+/* ---------- product tour: cool background, stage colour drives the accents ---------- */
+.tour{--sc:var(--c-blue);--st:var(--s-blue);background:#fafafa}
+.tour[data-stage="0"]{--sc:var(--c-blue);--st:#dcebfb}
+.tour[data-stage="1"]{--sc:var(--c-orange);--st:#ffe7cf}
+.tour[data-stage="2"]{--sc:var(--c-purple);--st:#e6e5f8}
+.tour[data-stage="3"]{--sc:#e0b020;--st:#fff0b8}
+.tour[data-stage="4"]{--sc:var(--c-red);--st:#fbdcd3}
+.tour[data-stage="5"]{--sc:var(--c-green);--st:#d3eedb}
+.tour .ft-l h2 b{color:var(--c-navy)}
+.tour .ft-fl1{background:radial-gradient(circle at 30% 20%,var(--st),transparent 70%),linear-gradient(150deg,#ffffffb0,var(--st))}
+.tr-b[data-s="0"]{--c:var(--c-blue)}.tr-b[data-s="1"]{--c:var(--c-orange)}.tr-b[data-s="2"]{--c:var(--c-purple)}
+.tr-b[data-s="3"]{--c:#e0b020}.tr-b[data-s="4"]{--c:var(--c-red)}.tr-b[data-s="5"]{--c:var(--c-green)}
+.tr-b.done .tr-d{background:var(--c);border-color:var(--c)}
+.tr-b.on .tr-d{background:var(--c-charcoal);border-color:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent)}
+.tr-b.on{color:var(--c-charcoal)}
+.tr-b:hover .tr-d{border-color:var(--c)}
+.tr-line i,.ft-prog i{background:var(--sc)}
+.tour .st-card{border-top:4px solid var(--sc);background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 7%,#fff),#fff 45%)}
+.tour .st-n{color:color-mix(in srgb,var(--sc) 70%,#1a1c1e)}
+.tour .st-m.on{background:var(--sc);border-color:var(--sc);color:#fff}
+.tour[data-stage="1"] .st-m.on,.tour[data-stage="3"] .st-m.on{color:var(--c-charcoal)}
+.tour .st-m:hover{border-color:var(--sc)}
+.ft-call .dot{background:var(--sc)}
+.ft-interactive .sb-i:hover:not(.on){background:#ffffff14}
+
+/* ---------- intelligence: light, Rooman-style. White cards, orange accent, one colour hint per agent ---------- */
+.intel{background:#f4f3ef;color:var(--ink)}
+.intel:before,.intel:after{display:none}
+.intel h2{color:var(--ink)}
+.intel h2 b,.intel h2 .mk-t{color:var(--ink)}
+.intel .sec-p,.sec-head.dark .sec-p{color:var(--body)}
+.in-card{--ac:var(--c-orange);--ai:#fff;border:1px solid #e4e4e0;border-top:3px solid var(--ac);box-shadow:0 14px 30px -22px #1a1c1e55}
+.in-card .ag-av{background:var(--ac);color:var(--ai)}
+.in-card:hover,.in-card:focus-within{box-shadow:0 20px 36px -22px #1a1c1e66;transform:translateY(-3px)}
+.a-shruti{--ac:var(--c-purple)}.a-disha{--ac:var(--c-orange)}.a-anu{--ac:var(--c-green)}.a-vani{--ac:var(--c-blue)}
+.a-lakshya{--ac:var(--c-gold);--ai:var(--c-charcoal)}.a-gyan{--ac:var(--c-navy)}.a-mitra{--ac:#3f9a54}.a-vidhi{--ac:#3a79bd}
+.a-shuchi{--ac:var(--c-red)}.a-guru{--ac:#e07f10}
+.in-lines path.vis{stroke:var(--c-orange);stroke-opacity:.45;stroke-width:1.5}.in-lines circle{fill:var(--c-orange)}
+.hub-c{background:#fff;color:var(--ink);border:2px solid var(--c-orange);box-shadow:0 0 0 8px #f9d46038,0 14px 30px -16px #1a1c1e66}
+.hub-av{background:var(--c-gold);color:var(--ink);font-size:.78rem;letter-spacing:.02em;line-height:1;text-align:center}
+.hub-c small{color:var(--body)}
+.in-ask{background:#fff;border:1px solid #e4e4e0;box-shadow:0 14px 30px -22px #1a1c1e55}
+.in-ask .av-ask{background:var(--c-orange);border-color:var(--c-orange);color:var(--c-charcoal)}
+
+/* ---------- who it's for: back on the Rooman theme (charcoal + orange + gold), same for every role ---------- */
+.teams{background:#fafafa}
+.tm-roles button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tm-roles button[aria-selected=true] .num{color:var(--gold)}
+.tm-roles button:hover{border-color:var(--ink)}
+.tm-seg i:after{background:var(--orange)}
+.tm-title b{color:var(--ink)}
+.tm-h mark{color:var(--ink)}
+
+/* ---------- FAQ: warm white with quiet colour ---------- */
+.faq{background:#fafafa}
+/* FAQ laid out like rooman.com: heavy heading with faint "?" marks, white rounded cards, solid green open card with a close icon */
+.faq h2,.faq h2 b{font-weight:800;color:var(--ink)}
+.faq h2{line-height:1.2}
+.faq-t{position:sticky}
+.faq-t:before,.faq-t:after,.faq h2:after{content:'?';position:absolute;z-index:-1;color:#1a1c1e12;font:300 clamp(4.5rem,8vw,7rem)/1 var(--font);pointer-events:none}
+.faq-t:before{left:-2.8rem;top:-1.2rem}
+.faq-t:after{left:78%;top:32%}
+.faq h2:after{left:14%;top:128%;font-size:clamp(3.5rem,6vw,5.5rem)}
+.fq{gap:.875rem}
+.fq-i{border-radius:1.25rem;box-shadow:none;border:0;background:#fff}
+.fq-i:hover{box-shadow:0 10px 24px -18px #1a1c1e55}
+.fq-i button{min-height:4.5rem;padding:1.1rem 1.6rem 1.1rem 1.75rem;border-radius:1.25rem;font-weight:600;font-size:1.05rem;color:var(--ink)}
+.fq-i.open{background:var(--card-green);box-shadow:none}
+.fq-i.open button{color:#fff}
+.fq-i .pm{color:var(--ink)}
+.fq-i.open .pm{color:#fff}
+.fq-a p{padding:0 1.75rem 1.5rem}
+@media(max-width:900px){.faq-t:before{left:auto;right:0;top:-.5rem}.faq-t:after{display:none}.faq h2:after{display:none}}
+
+/* ---------- closing: golden panel, charcoal type ---------- */
+.closing-panel{background:linear-gradient(135deg,var(--c-gold),#fbc94a 55%,#f7b23b);color:var(--c-charcoal);overflow:hidden}
+.closing-panel:before{background:none;inset:auto;right:-6rem;top:-6rem;width:22rem;height:22rem;border-radius:50%;background:#ffffff40;height:22rem}
+.closing-panel:after{content:'';position:absolute;z-index:-1;left:-4rem;bottom:-7rem;width:20rem;height:20rem;border-radius:50%;background:#f4942633}
+.closing h2,.closing h2 .mk-t{color:var(--c-charcoal)}
+.closing p{color:#3a3410}
+.closing .btn-solid{background:var(--c-charcoal);color:#fff}.closing .btn-solid:hover{background:#000}
+.closing .btn-ghost{border-color:var(--c-charcoal);color:var(--c-charcoal)}.closing .btn-ghost:hover{background:var(--c-charcoal);color:#fff}
+
+/* ---------- footer: dark, with small colour accents and hover states (logo untouched) ---------- */
+.fc h3:before{content:'';display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.55rem;background:var(--c-orange)}
+.fc:nth-child(2) h3:before{background:var(--c-blue)}.fc:nth-child(3) h3:before{background:var(--c-purple)}
+.fc:nth-child(4) h3:before{background:var(--c-green)}.fc:nth-child(5) h3:before{background:var(--c-red)}
+.fc:nth-child(1) a:hover{color:var(--c-orange)}.fc:nth-child(2) a:hover{color:#8fb9e6}.fc:nth-child(3) a:hover{color:#a9aae0}
+.fc:nth-child(4) a:hover{color:#6fc08a}.fc:nth-child(5) a:hover{color:#f08a6f}
+
+
+/* key phrases sit in a yellow box instead of an underline (tour heading, intelligence heading, closing line) */
+.tour .mk,.intel .mk,.ft-out .mk{display:inline;white-space:normal;padding:.02em .16em .06em;border-radius:.14em;
+  background:linear-gradient(var(--c-gold),var(--c-gold)) no-repeat 0 0/calc(var(--mk,1)*100%) 100%!important;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tour .mk-t,.intel .mk-t,.ft-out .mk-t,.intel h2 b .mk-t{color:var(--ink)}
+/* give wrapped headings enough line height that the yellow box never covers the line above */
+.tour .ft-l h2{line-height:1.22}
+.tour .mk,.intel .mk,.ft-out .mk{padding:0 .14em}
+.fo-h{line-height:1.25}
+.intel h2{line-height:1.2}
+.ft-out .mk,.intel .mk{padding:0 .14em}
+
+/* =====================================================================
+   POLISH LAYER (visual depth only, no content / layout / animation changes).
+   To revert: delete from here to the end of the file, or restore
+   /Users/hinanshu-sharma/Movies/project1/_crm_backup_before_polish_2026-12-22
+   ===================================================================== */
+::selection{background:var(--c-gold);color:var(--c-charcoal)}
+html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#fafafa}
+::-webkit-scrollbar-thumb{background:#c4c3bd;border-radius:99px;border:3px solid #fafafa}
+::-webkit-scrollbar-thumb:hover{background:#a9a8a1}
+
+/* faint dot texture, used inside the soft grey panels */
+.tour .ft-grid:before,.intel:before,.tm-orbit:before{background-image:radial-gradient(#1a1c1e14 1px,transparent 1.4px);background-size:22px 22px}
+
+/* Product Tour: sits on a soft warm-grey rounded panel (same family as the Intelligence panel) */
+.tour .ft-grid{position:relative;isolation:isolate;padding-inline:clamp(14px,2vw,32px)}
+.tour .ft-grid:before{content:'';position:absolute;z-index:-1;inset:clamp(50px,7svh,72px) 0 clamp(8px,1.6svh,18px) 0;border-radius:var(--r-panel);background-color:#f4f3ef;
+  -webkit-mask-image:none;box-shadow:inset 0 0 0 1px #1a1c1e0d}
+.tour .st-card{box-shadow:0 18px 36px -24px #1a1c1e50,0 0 0 1px #1a1c1e0a}
+.tour .ft-fl1{opacity:.85}
+@media(max-width:900px){.tour .ft-grid:before{inset:76px -2% 8px -2%}}
+
+/* Intelligence: dot texture on the panel, quiet rings around the AI CSO hub */
+.intel:before{display:block!important;content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 75%)}
+.in-card{background:linear-gradient(180deg,#fff,#fffdf8)}
+
+/* Who it's for: dotted panel behind the illustrations */
+.tm-orbit:before{background-color:var(--hero-grey);box-shadow:inset 0 0 0 1px #1a1c1e0d}
+
+/* FAQ: cards lift gently, open card gets a soft green glow */
+.fq-i{box-shadow:0 1px 0 #1a1c1e0a,0 0 0 1px #1a1c1e08}
+.fq-i.open{box-shadow:0 22px 40px -24px #2d7a3eaa}
+
+/* closing: fine dot texture on the golden panel */
+.closing-panel{background-image:radial-gradient(#1a1c1e12 1px,transparent 1.4px),linear-gradient(135deg,var(--c-gold),#fbc94a 55%,#f7b23b);background-size:22px 22px,auto}
+
+/* footer: a soft warm glow at the top edge */
+.footer{background-image:radial-gradient(40rem 12rem at 50% 0,#f494261f,transparent 70%)}
+
+
+/* ---------- phones: Who it's for is a compact stacked block (no pin), Ask CRM never overflows ---------- */
+@media(max-width:900px){
+  .teams{height:auto!important;min-height:0!important;overflow:visible}
+  .tm-in{height:auto!important;padding-bottom:clamp(40px,8vw,64px)}
+  .in-ask{grid-template-columns:minmax(0,1fr)}
+  .in-ask>*,.ask-l,.ask-r{min-width:0}
+  .ask-l p{max-width:none}
+  .built-by{transform:scale(.88);transform-origin:right bottom}
+}
+@media(max-width:380px){
+  .in-ask{padding:18px 16px}
+  .av-bar{gap:6px;padding:6px}
+  .av-s{font-size:11px;padding:6px 8px}
+  .av-ask{white-space:nowrap}
+  .av-q{font-size:13px;padding:10px 12px}
+}
+
+/* Intelligence: the whole section (heading, hub, ten agents, Ask CRM) fits one laptop screen */
+@media(min-width:1101px) and (max-height:820px){
+  .intel{padding-top:62px!important;padding-bottom:14px!important}
+  .intel h2{font-size:clamp(1.5rem,2.8vw,2.3rem)!important}
+  .intel .sec-p{font-size:13px!important;line-height:1.4!important;max-width:44rem!important}
+  .intel .sec-head{margin-bottom:10px!important}
+  .in-grid{gap:106px 12px!important}
+  .in-card h3{font-size:21px!important}
+  .ag-av{width:28px!important;height:28px!important;font-size:16px!important}
+  .in-ask{margin-top:8px!important;padding:8px 22px!important}
+  .in-ask h3{font-size:26px!important}
+  .in-ask p{font-size:12.5px!important}
+  .av-q{margin-top:6px!important;padding:6px 12px!important;min-height:34px!important;font-size:13px!important}
+}
+@media(min-width:1101px) and (max-height:720px){
+  .intel{padding-top:56px!important}
+  .intel .sec-p{display:none}
+  .in-grid{gap:98px 12px!important}
+  .mv{min-height:38px!important}
+}
+
+
+/* ---------- HERO JOURNEY (enquiry -> converted, with the plane) ---------- */
+.hero .flow{position:relative;width:min(78rem,94%);height:clamp(11rem,30svh,18rem);margin:clamp(.6rem,2.5svh,2.2rem) auto 0;z-index:3;flex:none}
+.flow-svg{position:absolute;top:0;left:9%;width:82%;height:100%;overflow:visible}
+.flow-base{fill:none;stroke:#e88b19;stroke-opacity:.6;stroke-width:1.6;stroke-dasharray:6 7}
+.fnode{position:absolute;display:flex;align-items:center;gap:.7rem;padding:.6rem 1.1rem .6rem .6rem;background:#fff;border:2px solid #fff;border-radius:1rem;text-align:left;white-space:nowrap;box-shadow:0 14px 30px -14px #1a1c1e55,0 2px 6px #1a1c1e0d;transform:translate(-50%,-50%);transition:box-shadow .4s,transform .4s var(--ease-out),border-color .4s}
+.fnode i{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:.8rem;background:#fff0d9;color:#df6807;flex:none;transition:background .4s,color .4s}
+.fnode i svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fnode b{display:block;font:700 .95rem/1.2 var(--font);color:var(--ink)}
+.fnode small{display:block;font:500 .75rem/1.3 var(--font);color:#61616a;margin-top:2px}
+.fnode.lit{border-color:#f79923;box-shadow:0 0 0 3px #f7992333,0 14px 30px -14px #1a1c1e55;transform:translate(-50%,-50%) scale(1.04)}
+.fnode.lit i{background:#f79923;color:#fff}
+.plane{position:absolute;left:0;top:0;width:3.4rem;margin:-1.7rem 0 0 -1.7rem;z-index:4;pointer-events:none;filter:drop-shadow(0 10px 9px #a6491540);will-change:transform;opacity:0}
+.plane svg{display:block;width:100%;height:auto}
+.js:not(.reduce) .hero .flow{visibility:hidden}
+@media(max-width:900px){
+  .hero .flow{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.6rem;width:min(100% - 2rem,34rem)}
+  .flow-svg,.plane{display:none}
+  .fnode{position:relative;left:auto!important;top:auto!important;transform:none!important;padding:.55rem;gap:.5rem;white-space:normal;min-width:0}
+  .fnode.lit{transform:none!important}
+  .fnode i{width:2.1rem;height:2.1rem;border-radius:.6rem}.fnode i svg{width:1.05rem;height:1.05rem}
+  .fnode b{font-size:.8rem}.fnode small{font-size:.65rem}
+}
+@media(min-width:901px) and (max-height:760px){.fnode{padding:.45rem .9rem .45rem .45rem}.fnode i{width:2.2rem;height:2.2rem}}
+
+/* ---------- TABLET: Intelligence in one screen (769-1100px) + compact phone badge ---------- */
+@media(min-width:700px) and (max-width:1100px){
+  .intel{padding:clamp(64px,8svh,84px) 0 clamp(14px,2svh,24px)}
+  .intel h2{font-size:clamp(1.5rem,3.4vw,2rem)}
+  .intel .sec-p{font-size:.85rem;margin-bottom:.6rem}
+  .in-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
+  .in-grid .in-card:nth-of-type(n+9){grid-column:auto!important}
+  .in-card{padding:9px!important;gap:6px!important;border-radius:14px!important}
+  .in-card h3{font-size:15px!important}.ag-av{width:24px!important;height:24px!important;font-size:14px!important}
+  .ag-top{gap:6px!important}.ag-top b{font-size:9px!important}
+  .in-card>p{font-size:10px!important;line-height:1.3!important}
+  .mv{padding:6px!important;min-height:44px!important;font-size:9.5px!important}.m-big{font-size:18px!important}
+  .in-ask{margin-top:10px!important;padding:10px 14px!important;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)!important;gap:10px!important}
+}
+@media(max-width:760px){
+  .built-by{transform:none!important;padding:6px 10px!important;gap:0!important;opacity:.94}
+  .built-by span{display:none}.built-by img{height:17px!important}
+  .built-by{right:8px;bottom:8px}
+}
+
+/* hub: smaller, no outer rings, just the active agent */
+.in-hub{margin:-40px 0 0 -40px!important}
+.hub-c{width:80px!important;height:80px!important;gap:1px!important;box-shadow:0 0 0 5px #f9d46038,0 10px 22px -14px #1a1c1e66!important}
+.hub-av{background:none!important;width:auto!important;height:auto!important;font-size:.95rem!important;color:var(--ink)}
+.hub-c small{font:600 .6rem/1.15 var(--font)!important;max-width:64px!important}
+.hub-c{background:var(--c-gold)!important;border-color:#f4a62a!important}
+
+/* nav: "CRM" beside the Rooman logo, in the gold highlight style */
+.brand{gap:.7rem}
+.brand-sep{width:1.5px;height:1.5rem;border-radius:2px;background:linear-gradient(var(--c-orange),var(--c-gold));flex:none}
+.brand-crm{font:800 1rem/1 var(--font);font-stretch:89%;letter-spacing:.06em;color:var(--ink);background:var(--c-gold);padding:.38rem .6rem .34rem;border-radius:.55rem;flex:none}
+@media(max-width:420px){.brand{gap:.5rem}.brand-crm{font-size:.85rem;padding:.32rem .5rem .28rem}.brand img{width:96px!important}}
+
+/* ================= EYE-APPEAL LAYER 2 (theme-safe; delete this block to remove) ================= */
+/* hero: a few small icon tiles drifting at the edges, like the first CRM site */
+.hero-chips{position:absolute;inset:0;pointer-events:none}
+.hchip{position:absolute;display:grid;place-items:center;width:3.1rem;height:3.1rem;border-radius:1rem;background:#fff;box-shadow:0 14px 28px -14px #1a1c1e55,0 2px 6px #1a1c1e0d;animation:pfloat var(--fd,8s) ease-in-out var(--fl,0s) infinite}
+.hchip svg{width:1.35rem;height:1.35rem;fill:none;stroke:var(--tc,#df6807);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hchip.hc1{left:4%;top:25%;--tc:#df6807;--fd:9s;--fl:-1s;--fx:-6px;--fu:-10px;--fd2:9px}
+.hchip.hc2{right:4.5%;top:23%;--tc:#518dca;--fd:8s;--fl:-3s;--fx:6px;--fu:-9px;--fd2:10px}
+.hchip.hc3{left:9%;top:57%;--tc:#7375c5;--fd:10s;--fl:-2s;--fx:5px;--fu:-8px;--fd2:11px}
+.hchip.hc4{right:5%;top:52%;--tc:#df6807;--fd:8.5s;--fl:-4s;--fx:-7px;--fu:-11px;--fd2:8px}
+.hchip.hc5{left:15%;top:11%;--tc:#318344;width:2.6rem;height:2.6rem;border-radius:.85rem;--fd:7.5s;--fl:-5s;--fx:6px;--fu:-9px;--fd2:9px}
+.hchip.hc6{right:15%;top:12%;--tc:#e55b3c;width:2.6rem;height:2.6rem;border-radius:.85rem;--fd:9.5s;--fl:-2.5s;--fx:-5px;--fu:-10px;--fd2:10px}
+.js:not(.reduce) .hchip{visibility:hidden}
+@media(max-width:900px){.hchip.hc3,.hchip.hc4,.hchip.hc5,.hchip.hc6{display:none}.hchip{width:2.5rem;height:2.5rem;border-radius:.8rem}.hchip.hc1{left:5%;top:calc(var(--bar) + 1rem)}.hchip.hc2{right:5%;top:calc(var(--bar) + 1.6rem)}}
+@media(prefers-reduced-motion:reduce){.hchip{animation:none}}
+
+/* tour: a warm slab behind the product window, in the colour of the current stage */
+.ft-winbox{position:relative}
+.ft-winbox:before{content:'';position:absolute;z-index:0;right:-3.2%;top:-7%;width:86%;height:92%;border-radius:2rem;background:linear-gradient(140deg,color-mix(in srgb,var(--sc,#f49426) 38%,#fff),color-mix(in srgb,var(--sc,#f49426) 10%,#fff));transform:rotate(1.6deg);transition:background .8s}
+.ft-winbox>*{position:relative;z-index:1}
+@media(max-width:900px){.ft-winbox:before{right:-2%;top:-4%;width:92%;height:90%;border-radius:1.4rem}}
+
+/* soft colour glows on the plain sections */
+.teams{background:radial-gradient(60rem 30rem at 92% 4%,#f9d46038,transparent 60%),radial-gradient(46rem 26rem at 2% 96%,#518dca1f,transparent 62%),#fafafa}
+.faq{background:radial-gradient(48rem 26rem at 96% 8%,#f9d4604d,transparent 62%),radial-gradient(40rem 24rem at 0% 92%,#f4942626,transparent 62%),#fafafa}
+
+/* gentle life on hover */
+.in-card,.fq-i{transition:transform .35s var(--ease-out),box-shadow .35s}
+@media(hover:hover){.in-card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px #1a1c1e55}.fq-i:not(.open):hover{transform:translateY(-2px);box-shadow:0 16px 30px -20px #1a1c1e4d}}
+
+/* nav "CRM": plain bold text beside an orange divider, same look as the footer (no yellow box) */
+.brand{gap:.9rem}
+.brand-sep{width:2px;height:1.7rem;background:#f39926;border-radius:0}
+.brand-crm{background:none;padding:0;border-radius:0;font:800 clamp(1.25rem,1.1rem + .5vw,1.6rem)/1 var(--font);font-stretch:100%;letter-spacing:.02em;color:var(--ink)}
+@media(max-width:420px){.brand{gap:.6rem}.brand-sep{height:1.4rem}.brand-crm{font-size:1.1rem;padding:0}}
