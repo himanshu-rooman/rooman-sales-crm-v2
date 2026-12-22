@@ -301,7 +301,8 @@
 
   /* timer-based tour for the unpinned layouts */
   let tick = null, resumeT = null, hidden = false;
-  const auto = !RS.reduce;
+  const scrollTour = !PIN && !RS.reduce && innerHeight >= 520;     // phones: the page scroll steps through the modules (no timer)
+  const auto = !RS.reduce && !scrollTour;
   function advance() {
     tick = null;
     if (hidden) return;
@@ -327,6 +328,15 @@
 
   select(0);
   schedule(STEP);
+  if (scrollTour) {
+    ScrollTrigger.create({
+      id: 'tourScroll', trigger: '#tour', start: 'top 45%', end: 'bottom 70%',
+      onUpdate: self => {
+        const k = Math.min(SLOTS.length - 1, Math.floor(self.progress * SLOTS.length));
+        if (k !== scrollSlot) { scrollSlot = k; select(k, true); }
+      }
+    });
+  }
   // content animations only start while the section is on screen
   ScrollTrigger.create({
     trigger: '#tour', start: 'top 70%', end: 'bottom 20%',

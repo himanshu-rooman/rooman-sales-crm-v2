@@ -157,12 +157,13 @@
 
   /* The section pins and the scroll position scrubs ONE master timeline made of the role-to-role transitions, so the content
      visibly changes as you scroll, forwards and backwards. The page scrolls natively (no wheel interception). */
-  const pinOn = !free() && !stacked();
+  const scrubOn = !free() && !RS.reduce;                    // scroll drives the transitions (pinned on desktop, free-flowing on phones)
+  const pinOn = scrubOn && !stacked();
   const PAD = .5, TOTAL = PAD + (N - 1) * DUR + PAD;
   let st = { start: 0, end: 0, isActive: false };
   let master = null, curSel = 0;
   const pOf = i => (PAD + i * DUR) / TOTAL;                       // scroll progress at which role i is fully shown
-  if (pinOn) {
+  if (scrubOn) {
     master = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
     master.to({}, { duration: PAD }, 0);
     for (let i = 0; i < N - 1; i++) master.add(buildSeg(i, i + 1, false), PAD + i * DUR);
@@ -173,11 +174,10 @@
       if (sel !== curSel) { curSel = sel; idx = sel; setSelected(sel); bgw.textContent = BG[sel]; }
     });
     st = ScrollTrigger.create({
-      trigger: sec, start: 'top top', end: () => '+=' + Math.round(innerHeight * (TOTAL / DUR) * .95),
-      pin: true, anticipatePin: 1, invalidateOnRefresh: true,
-      animation: master, scrub: .6,
+      trigger: sec, invalidateOnRefresh: true, animation: master, scrub: .6,
+      ...(pinOn ? { start: 'top top', end: () => '+=' + Math.round(innerHeight * (TOTAL / DUR) * .95), pin: true, anticipatePin: 1 } : { start: 'top 60%', end: 'bottom 35%' }),
       // never rest between two roles: when scrolling stops, glide on to the next role (scrolling down) or settle on the previous one (scrolling up)
-      snap: {
+      snap: !pinOn ? false : {
         snapTo: (v, self) => {
           const pts = Array.from({ length: N }, (_, i) => pOf(i)), d = self.direction;
           const gap = pts[1] - pts[0];
@@ -194,12 +194,12 @@
       onUpdate: self => { if (self.progress > 0) finishIntro(); }
     });
   }
-  RS.pins.teams = st; RS.teamsMaster = master;
+  if (pinOn) RS.pins.teams = st; RS.teamsMaster = master;
   // first reveal also happens before the pin is reached
   ScrollTrigger.create({ trigger: sec, start: 'top 75%', once: true, onEnter: () => { if (free()) return; intro(); } });
 
   const goRole = i => {
-    if (!pinOn) { go(i, { instant: free() }); return; }
+    if (!scrubOn) { go(i, { instant: free() }); return; }
     const y = st.start + pOf(i) * (st.end - st.start);
     gsap.to(window, { scrollTo: { y, autoKill: true }, duration: 1.2, ease: 'power2.inOut', overwrite: true });
   };
@@ -213,7 +213,7 @@
 
   /* Stacked layout (phones): the three roles advance by themselves every few seconds while the section is on screen,
      tapping a role shows it straight away and pauses the cycle briefly. */
-  if (!pinOn && !RS.reduce && !free()) {
+  if (!scrubOn && !RS.reduce && !free()) {
     let onScreen = false, timer = null;
     const STEP_MS = 7000, PAUSE_MS = 9000;
     const next = () => { if (onScreen && !busy && !document.hidden) go((idx + 1) % N); };
