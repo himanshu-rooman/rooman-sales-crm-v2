@@ -55,6 +55,8 @@
     copies.forEach((c, j) => { c.hidden = j !== i; });
     sec.dataset.scene = i;
     countB.textContent = '0' + (i + 1);
+    const pv = $('#tmPrev', sec), nx = $('#tmNext', sec);
+    if (pv) pv.disabled = i === 0; if (nx) nx.disabled = i === N - 1;      // like the product tour: no arrow past the first / last team
   };
 
   /* ---------- first reveal ---------- */
@@ -119,7 +121,7 @@
     const from = idx;
     idx = to; busy = true; sec.dataset.busy = '1';
     tlCur && tlCur.progress(1);
-    const tl = buildSeg(from, to, true);
+    const tl = buildSeg(from, to, true); tl.timeScale(free() ? 1 : 1.9);   // the 3 s scrub-length transition plays in about 1.6 s when it is not driven by scroll
     tl.eventCallback('onComplete', () => { busy = false; busyEnd = performance.now(); delete sec.dataset.busy; segs.forEach((s, k) => gsap.set(s, { '--p': k <= to ? 1 : 0 })); });
     tlCur = tl;
     if (opts.instant) tl.progress(1);
@@ -157,7 +159,7 @@
 
   /* The section pins and the scroll position scrubs ONE master timeline made of the role-to-role transitions, so the content
      visibly changes as you scroll, forwards and backwards. The page scrolls natively (no wheel interception). */
-  const scrubOn = !free() && !RS.reduce;                    // scroll drives the transitions (pinned on desktop, free-flowing on phones)
+  const scrubOn = false;                                   // no scroll-driven transitions: the roles change with the arrows, the role buttons and a gentle timer                    // scroll drives the transitions (pinned on desktop, free-flowing on phones)
   const pinOn = scrubOn && !stacked();
   const PAD = .5, TOTAL = PAD + (N - 1) * DUR + PAD;
   let st = { start: 0, end: 0, isActive: false };
@@ -203,6 +205,9 @@
     const y = st.start + pOf(i) * (st.end - st.start);
     gsap.to(window, { scrollTo: { y, autoKill: true }, duration: 1.2, ease: 'power2.inOut', overwrite: true });
   };
+  const arrow = d => { const n = idx + d; if (n < 0 || n >= N) return; goRole(n); };
+  $('#tmPrev', sec).addEventListener('click', () => arrow(-1));
+  $('#tmNext', sec).addEventListener('click', () => arrow(1));
   roles.forEach((r, i) => {
     r.addEventListener('click', () => goRole(i));
     r.addEventListener('keydown', e => {
@@ -215,11 +220,12 @@
      tapping a role shows it straight away and pauses the cycle briefly. */
   if (!scrubOn && !RS.reduce && !free()) {
     let onScreen = false, timer = null;
-    const STEP_MS = 7000, PAUSE_MS = 9000;
+    const STEP_MS = 6500, PAUSE_MS = 9000;
     const next = () => { if (onScreen && !busy && !document.hidden) go((idx + 1) % N); };
     const start = ms => { clearTimeout(timer); timer = setTimeout(function loop() { next(); timer = setTimeout(loop, STEP_MS); }, ms); };
     ScrollTrigger.create({ trigger: sec, start: 'top 70%', end: 'bottom 30%', onToggle: s => { onScreen = s.isActive; if (s.isActive) start(STEP_MS); else clearTimeout(timer); } });
     roles.forEach(r => r.addEventListener('click', () => { if (onScreen) start(PAUSE_MS); }));
+    ['#tmPrev', '#tmNext'].forEach(s => $(s, sec).addEventListener('click', () => { if (onScreen) start(PAUSE_MS); }));
     sec.addEventListener('touchstart', () => { if (onScreen) start(PAUSE_MS); }, { passive: true });
   }
 
