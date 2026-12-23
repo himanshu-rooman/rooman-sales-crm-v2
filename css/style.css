@@ -305,29 +305,56 @@ h2{font-size:clamp(44px,5.6vw,84px)}
 .closing .mk-t{color:var(--ink)}.closing .mk:before{background:#fff}
 .closing p{font-size:clamp(16px,1.4vw,19px);color:#3d3a2a;max-width:520px;margin-inline:auto}
 .closing .btn{position:relative;z-index:2;flex:none;padding:19px 40px;font-size:15px}
-.footer{background:#1a1c1e;color:#fbf8e9;border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;padding:clamp(42px,5.3vw,88px) 3.2% clamp(32px,2.7vw,46px)}
-.foot-row,.foot-brand,.foot-links{display:flex;align-items:center;justify-content:space-between}
-.foot-brand{gap:17px}.foot-brand img{width:clamp(154px,14vw,215px);height:auto;aspect-ratio:215/56;object-fit:contain}
-.foot-brand b{border-left:2px solid #f39926;padding-left:17px;font:700 clamp(23px,2vw,32px)/1 var(--dm);letter-spacing:.02em}
-.foot-links{gap:clamp(18px,2.2vw,36px);font-size:clamp(15px,1.15vw,18px);-webkit-text-stroke:.35px}
-.foot-links a{display:inline-flex;align-items:center;min-height:44px;transition:color .2s}.foot-links a:hover{color:#f79923}
-.wordmark{width:100%;margin:clamp(28px,2.5vw,42px) 0 clamp(26px,2.8vw,47px);fill:#2e3030;stroke:#2e3030;stroke-width:16;paint-order:stroke}
-.footer p{color:#a9aaa7;font:14px/22px var(--dm)}
-.foot-cta{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-bottom:clamp(26px,3vw,44px);margin-bottom:clamp(26px,3vw,44px);border-bottom:1px solid #ffffff1c}
-.footer .foot-cta p{font:700 clamp(24px,3vw,42px)/1.1 var(--fr);text-transform:uppercase;color:#fbf8e9;letter-spacing:.005em}.foot-cta p span{color:#f79923}
-.foot-top{font:700 14px var(--dm);color:#c8c8c2;letter-spacing:.04em}.foot-top:hover{color:#f79923}
-.foot-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(24px,3vw,48px) clamp(20px,2.4vw,40px);margin-top:clamp(30px,3.4vw,52px)}
-.fc h3{font:700 13px var(--dm);letter-spacing:.14em;text-transform:uppercase;color:#f79923;margin:0 0 14px}
-.fc ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.fc a{display:inline-flex;align-items:center;min-height:30px;font-size:15px;color:#e6e3d3;transition:color .2s}.fc a:hover{color:#f79923}
-.fc address{font-style:normal;display:grid;gap:14px}
-.footer .fc address p{font:14px/1.55 var(--dm);color:#c8c8c2}.fc address b{display:block;font:700 11px var(--dm);letter-spacing:.12em;text-transform:uppercase;color:#8e8f92;margin-bottom:2px}
-.fc address a{min-height:0;font-size:14px}
-.foot-soc{display:flex;gap:10px;margin-top:16px}
-.foot-soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff2e;color:#e6e3d3;transition:background .2s,color .2s,border-color .2s}.foot-soc a:hover{background:#f79923;border-color:#f79923;color:#1a1c1e}
-.foot-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:1100px){.foot-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-contact{grid-column:1/-1}.foot-cta .btn{width:100%;justify-content:center}}
+/* footer: top section follows the rooman.com footer */
+.footer{position:relative;background:#fafafa;color:#fff;padding:15px 8px 20px;font-family:var(--font)}
+.foot-tab{position:absolute;left:50%;top:15px;transform:translateX(-50%);width:293.5px;height:34px;fill:#1a1c1e}
+.foot-top{position:absolute;left:50%;top:15px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;width:236px;height:40px;font-size:15px;line-height:22.5px;color:#fff;white-space:nowrap}
+.foot-panel{position:relative;z-index:1;margin-top:33px;padding:48px 48px 16px;background:#1a1c1e;border-radius:30px;overflow:hidden}
+.foot-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;min-height:280px}
+.foot-reach{display:flex;justify-content:center}
+.foot-nav{display:flex;justify-content:flex-end}.foot-nav>div{min-width:194px}
+.foot-logo{display:block;max-width:330px}.foot-logo img{display:block;width:100%;height:auto}
+.footer .foot-say{margin:23px 0 0;font:400 28px/33.6px var(--font);font-stretch:88.5%;letter-spacing:-.02em;text-transform:uppercase;color:#fbf8e9}
+.foot-git{display:inline-block;margin-top:24px;padding:2px 0 4px;border-bottom:1px solid #fff;font:400 17px/17px var(--font);letter-spacing:-.01em;text-transform:uppercase;color:#fff;transition:opacity .2s}
+.foot-soc{display:flex;flex-wrap:wrap;gap:20px;list-style:none;margin:32px 0 0;padding:0}
+.foot-soc a{display:flex;transition:opacity .2s}.foot-soc img{display:block;width:24px;height:24px}
+.footer .foot-reach h2,.footer .foot-nav h2{margin:0;font:300 24px/34px var(--font);font-stretch:98%;letter-spacing:.01em;text-transform:uppercase;color:#fff}
+.footer .foot-hq{margin:24px 0 0;font:600 15px/21px var(--font);color:#fff}
+.foot-reach address{margin-top:8px;font:400 14px/18px var(--font);font-style:normal;color:#ffffffbf}
+.foot-contact{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:16px;font-size:15px;line-height:22.5px}
+.foot-contact li{display:flex;align-items:center;gap:12px}.foot-contact img{width:16px;height:16px}
+.foot-contact a{color:#fff;padding:3px 0;margin:-3px 0;transition:opacity .2s}
+.foot-git:hover,.foot-soc a:hover,.foot-contact a:hover,.foot-top:hover{opacity:.7}
+.foot-nav ul{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:15px;line-height:22.5px}
+.foot-nav ul{text-transform:uppercase}
+.foot-nav a{display:inline-block;padding:3px 0;margin:-3px 0;color:#ffffffcc;transition:color .2s}.foot-nav a:hover{color:#fff}
+/* lower section: the rooman.com link columns, then the wordmark */
+.foot-cols{margin-top:48px;padding-top:40px;border-top:1px solid #ffffff26}
+.foot-cols ul{list-style:none;margin:0;padding:0}
+.foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.footer .foot-cols h3{margin:0;font:600 15px/21px var(--font);letter-spacing:normal;text-transform:none;color:#fff}
+.footer .foot-cols h4{margin:16px 0 0;font:400 12px/12px var(--font);letter-spacing:.06em;text-transform:uppercase;color:#ffffff8c}
+.foot-cols li ul{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:14px;font-size:16px;line-height:24px}
+.foot-cols li h4+ul{margin-top:10px}
+.foot-cols a{display:inline-block;padding:3px 0;margin:-3px 0;font-size:14px;line-height:18px;color:#ffffffbf;transition:color .2s}.foot-cols a:hover{color:#fff}
+@media(min-width:768px){
+  .foot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .foot-build{grid-column:span 3;display:grid;grid-template-columns:subgrid;align-content:start}
+  .foot-build h3{grid-column:1/-1}
+}
+@media(min-width:1280px){.foot-grid{grid-template-columns:repeat(10,auto);column-gap:20px}}
+@media(max-width:359px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
+.wordmark{width:100%;margin:48px 0 24px;fill:#2e3030;stroke:#2e3030;stroke-width:16;paint-order:stroke}
+.foot-bottom{display:flex;flex-wrap:wrap}
+.footer .foot-bottom p{font:14px/22px var(--font);color:#a9aaa7}
+@media(max-width:1023px){
+  .footer{padding:15px 30px 31px}
+  .foot-tab{width:min(280px,calc(100% - 160px))}.foot-top{width:180px;height:34px}
+  .foot-panel{padding:48px 24px 24px;border-radius:40px}
+  .foot-main{grid-template-columns:minmax(0,1fr);gap:48px;min-height:0}
+  .foot-reach,.foot-nav{justify-content:flex-start}
+  .foot-logo{width:240px;max-width:100%}
+}
 
 /* ---------- hero entrance initial state ---------- */
 .js:not(.reduce) .hero-p,.js:not(.reduce) .cta-row .btn,.js:not(.reduce) .flow,.js:not(.reduce) .amb i,.js:not(.reduce) .js:not(.reduce) .ln-i,.js:not(.reduce) .nav{visibility:hidden}
@@ -368,7 +395,6 @@ h2{font-size:clamp(44px,5.6vw,84px)}
   .faq-in{grid-template-columns:1fr;gap:28px}.faq-t{position:relative;top:auto}.faq h2{font-size:clamp(40px,10vw,56px)}
   .faq-t .q1{left:60%;top:-6%;font-size:64px}.faq-t .q2{left:84%;top:30%;font-size:76px}.faq-t .q3{left:70%;top:62%;font-size:48px}
   .closing-panel{border-radius:30px}
-  .foot-row{flex-direction:column;align-items:flex-start;gap:20px}.foot-links{flex-wrap:wrap;gap:6px 22px}
 }
 @media(max-width:760px){
   .nav{top:12px;padding:8px 8px 8px 18px;width:94%}
@@ -387,7 +413,6 @@ h2{font-size:clamp(44px,5.6vw,84px)}
   .fq-i button{font-size:15.5px;padding:13px 14px 13px 20px}.fq-a p{padding:0 20px 20px;font-size:15px}
   .ft-stage{padding:20px 0}.ft-fl2{display:none}
   .ft-call{display:none}
-  .footer p{font-size:13px}
 }
 @media(max-height:640px) and (min-width:901px){
   .wf-stage,.teams{min-height:560px}

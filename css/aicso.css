@@ -32,7 +32,7 @@ h1,h2{font-family:var(--font);font-weight:300;font-stretch:89%;text-transform:up
 h1 b,h2 b{font-weight:800}
 h2{font-size:var(--h-section)}
 h1 .mk-t,h2 .mk-t{font-weight:inherit}
-.st-h,.in-card h3,.in-ask h3,.tm-h,.foot-cta p,.footer .foot-cta p,.tour-bridge,.tm-title,.ag-av,.hub-av,.m-big,.m-two b,.wf-ct{font-family:var(--font);font-stretch:89%;font-weight:800;letter-spacing:-.005em}
+.st-h,.in-card h3,.in-ask h3,.tm-h,.tour-bridge,.tm-title,.ag-av,.hub-av,.m-big,.m-two b,.wf-ct{font-family:var(--font);font-stretch:89%;font-weight:800;letter-spacing:-.005em}
 .tour-bridge{font-weight:300}
 .tour-bridge b{font-weight:800}
 .sec-p,.tour-p,.tm-sub{font-size:var(--text-body);color:var(--body);line-height:1.5}
@@ -220,13 +220,6 @@ h1 .mk-t,h2 .mk-t{font-weight:inherit}
 .cl-btns{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;position:relative;z-index:2}
 .closing .btn{padding:0 1.75rem}
 .closing .btn-ghost{padding:0 calc(1.75rem - 2px)}
-.footer{background:var(--ink);border-radius:var(--r-panel) var(--r-panel) 0 0}
-.foot-brand b{font-family:var(--font);font-weight:800}
-.foot-cta p{font-size:clamp(1.6rem,3vw,2.6rem);font-weight:300;text-transform:uppercase}
-.foot-cta p span{font-weight:800;color:var(--gold)}
-.fc h3{font-family:var(--font);color:var(--orange);letter-spacing:.14em}
-.fc a:hover,.foot-top:hover{color:var(--gold)}
-.foot-soc a:hover{background:var(--orange);border-color:var(--orange)}
 .built-by{font-family:var(--font)}
 
 /* ---------- hero entrance initial state (replaces the old per-line mask) ---------- */
