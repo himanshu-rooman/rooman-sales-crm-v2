@@ -318,24 +318,32 @@ h2{font-size:clamp(44px,5.6vw,84px)}
 .foot-git{display:inline-block;margin-top:24px;padding:2px 0 4px;border-bottom:1px solid #fff;font:400 17px/17px var(--font);letter-spacing:-.01em;text-transform:uppercase;color:#fff;transition:opacity .2s}
 .foot-soc{display:flex;flex-wrap:wrap;gap:20px;list-style:none;margin:32px 0 0;padding:0}
 .foot-soc a{display:flex;transition:opacity .2s}.foot-soc img{display:block;width:24px;height:24px}
-.footer .foot-reach h2,.footer .foot-nav h2,.footer .foot-eco h2,.footer .fc h2{margin:0;font:300 24px/34px var(--font);font-stretch:98%;letter-spacing:.01em;text-transform:uppercase;color:#fff}
+.footer .foot-reach h2,.footer .foot-nav h2{margin:0;font:300 24px/34px var(--font);font-stretch:98%;letter-spacing:.01em;text-transform:uppercase;color:#fff}
 .footer .foot-hq{margin:24px 0 0;font:600 15px/21px var(--font);color:#fff}
 .foot-reach address{margin-top:8px;font:400 14px/18px var(--font);font-style:normal;color:#ffffffbf}
 .foot-contact{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:16px;font-size:15px;line-height:22.5px}
 .foot-contact li{display:flex;align-items:center;gap:12px}.foot-contact img{width:16px;height:16px}
 .foot-contact a{color:#fff;padding:3px 0;margin:-3px 0;transition:opacity .2s}
 .foot-git:hover,.foot-soc a:hover,.foot-contact a:hover,.foot-top:hover{opacity:.7}
-.foot-nav ul,.foot-eco ul{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:15px;line-height:22.5px}
+.foot-nav ul{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:15px;line-height:22.5px}
 .foot-nav ul{text-transform:uppercase}
-.foot-nav a,.foot-eco a{display:inline-block;padding:3px 0;margin:-3px 0;color:#ffffffcc;transition:color .2s}.foot-nav a:hover,.foot-eco a:hover{color:#fff}
-.foot-eco li{color:#ffffffcc}
-/* CRM link columns and wordmark under the top section */
-.foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:48px;padding-top:40px;border-top:1px solid #ffffff26}
-/* wide screens: lower columns sit under the three upper ones (logo, Reach out, Navigation) */
-@media(min-width:1024px){.foot-who{display:flex;justify-content:center}.foot-who>div{width:216px}.foot-who li{white-space:nowrap}.foot-cols .fc{justify-self:end;min-width:194px}}
-.footer .fc h2{margin-bottom:20px}
-.fc ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.fc a{display:inline-flex;align-items:center;min-height:30px;font-size:15px;color:#e6e3d3;transition:color .2s}
+.foot-nav a{display:inline-block;padding:3px 0;margin:-3px 0;color:#ffffffcc;transition:color .2s}.foot-nav a:hover{color:#fff}
+/* lower section: the rooman.com link columns, then the wordmark */
+.foot-cols{margin-top:48px;padding-top:40px;border-top:1px solid #ffffff26}
+.foot-cols ul{list-style:none;margin:0;padding:0}
+.foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.footer .foot-cols h3{margin:0;font:600 15px/21px var(--font);letter-spacing:normal;text-transform:none;color:#fff}
+.footer .foot-cols h4{margin:16px 0 0;font:400 12px/12px var(--font);letter-spacing:.06em;text-transform:uppercase;color:#ffffff8c}
+.foot-cols li ul{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:14px;font-size:16px;line-height:24px}
+.foot-cols li h4+ul{margin-top:10px}
+.foot-cols a{display:inline-block;padding:3px 0;margin:-3px 0;font-size:14px;line-height:18px;color:#ffffffbf;transition:color .2s}.foot-cols a:hover{color:#fff}
+@media(min-width:768px){
+  .foot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .foot-build{grid-column:span 3;display:grid;grid-template-columns:subgrid;align-content:start}
+  .foot-build h3{grid-column:1/-1}
+}
+@media(min-width:1280px){.foot-grid{grid-template-columns:repeat(10,auto);column-gap:20px}}
+@media(max-width:359px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
 .wordmark{width:100%;margin:48px 0 24px;fill:#2e3030;stroke:#2e3030;stroke-width:16;paint-order:stroke}
 .foot-bottom{display:flex;flex-wrap:wrap}
 .footer .foot-bottom p{font:14px/22px var(--font);color:#a9aaa7}
@@ -346,9 +354,7 @@ h2{font-size:clamp(44px,5.6vw,84px)}
   .foot-main{grid-template-columns:minmax(0,1fr);gap:48px;min-height:0}
   .foot-reach,.foot-nav{justify-content:flex-start}
   .foot-logo{width:240px}
-  .foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:560px){.foot-cols{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- hero entrance initial state ---------- */
 .js:not(.reduce) .hero-p,.js:not(.reduce) .cta-row .btn,.js:not(.reduce) .flow,.js:not(.reduce) .amb i,.js:not(.reduce) .js:not(.reduce) .ln-i,.js:not(.reduce) .nav{visibility:hidden}

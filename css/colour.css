@@ -98,8 +98,6 @@ body{background:#fafafa}
 .closing .btn-solid{background:var(--c-charcoal);color:#fff}.closing .btn-solid:hover{background:#000}
 .closing .btn-ghost{border-color:var(--c-charcoal);color:var(--c-charcoal)}.closing .btn-ghost:hover{background:var(--c-charcoal);color:#fff}
 
-/* ---------- footer: dark, with small colour accents and hover states (logo untouched) ---------- */
-.fc a:hover{color:var(--c-orange)}
 
 
 /* key phrases sit in a yellow box instead of an underline (tour heading, intelligence heading, closing line) */
