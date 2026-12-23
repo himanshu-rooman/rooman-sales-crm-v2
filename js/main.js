@@ -72,6 +72,7 @@
     const dist = Math.abs(y - scrollY);
     navTween && navTween.kill();
     closeMenu();
+    id === 'tour' && RS.tourPrime && RS.tourPrime();
     if (RS.reduce || dist < 4) { scrollTo(0, y); RS.teams && RS.teams.setNavigating(false); id === 'teams' && RS.teams.captureHere(); return; }
     navTween = gsap.to(window, {
       scrollTo: { y, autoKill: true }, duration: RS.clamp(.5 + dist / 6000, .6, 1.2), ease: 'power3.inOut', overwrite: true,

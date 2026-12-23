@@ -367,3 +367,83 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
 .closing .cl-mail a{color:var(--c-charcoal);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#1a1c1e55;transition:text-decoration-color .2s}
 .closing .cl-mail a:hover{text-decoration-color:var(--c-charcoal)}
 @media(max-width:480px){.closing .cl-mail{font-size:.95rem}.closing .cl-mail a{display:inline-block;margin-top:.15rem}}
+
+/* ---------- NAV + FOOTER "CRM": same typeface, colour and letter height as the ROOMAN wordmark ---------- */
+@font-face{font-family:"Rooman Wordmark";src:url(../assets/fonts/anton-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+/* nav: logo image 112px wide → ROOMAN letters 19.7px tall; Anton capitals are .867em, so 22.7px; raised so both letter tops and bottoms line up */
+.brand-crm{font:400 22.7px/1 "Rooman Wordmark",var(--font);font-stretch:normal;letter-spacing:.012em;color:#2a2d6e;top:-3.6px}
+@media(max-width:420px){.brand-crm{font-size:19.4px;top:-3.1px}}
+/* footer: logo is clamp(154px,14vw,215px) wide → letters .19 of that */
+.foot-brand b{font:400 clamp(33.7px,3.066vw,47.1px)/1 "Rooman Wordmark",var(--font);font-stretch:normal;letter-spacing:.012em;top:clamp(-7.2px,-.469vw,-5.2px)}
+
+/* ---------- hero button arrow ---------- */
+.btn-go{display:inline-flex;align-items:center;gap:.55rem}
+.btn-ar{flex:none;transition:transform .35s var(--ease-out,cubic-bezier(.2,.8,.2,1))}
+.btn-go:hover .btn-ar,.btn-go:focus-visible .btn-ar{transform:translateX(5px)}
+
+/* ---------- arrow buttons (tour + who it's for): hover / press ---------- */
+.ft-arr{transition:background-color .25s,color .25s,border-color .25s,box-shadow .3s,scale .25s}
+.ft-arr svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ft-arr:hover:not(:disabled){background:var(--c-orange);border-color:var(--c-orange);color:#fff;scale:1.08;box-shadow:0 10px 22px -10px #f49426cc}
+.ft-arr:active:not(:disabled){transform:none;scale:.95}
+.ft-edge:active:not(:disabled){transform:translateY(-50%)}
+.tm-edge:active:not(:disabled){transform:translateY(-50%)}
+@media(max-width:900px){.ft-edge:active:not(:disabled),.tm-edge:active:not(:disabled){transform:none}}
+.ft-edge-l:hover:not(:disabled) svg,.tm-edge-l:hover:not(:disabled) svg{transform:translateX(-3px)}
+.ft-edge-r:hover:not(:disabled) svg,.tm-edge-r:hover:not(:disabled) svg{transform:translateX(3px)}
+.ft-arr:focus-visible{outline:3px solid var(--c-orange);outline-offset:3px}
+
+
+/* ---------- "Every smarter sale" hand-over: the hero's own grey waves behind it, the ten AI agents as floating pills (as on rooman.com) ---------- */
+.fo-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background:#f4f3ef}
+.tour:not(.ft-pinned) .ft-out{position:relative;overflow:hidden}
+.ft-out .fo-h,.ft-out .fo-p{position:relative;z-index:2}
+.fo-cs{position:absolute;inset:0;z-index:1;pointer-events:none}
+.fo-c{position:absolute;opacity:0;border-radius:999px;padding:.5em 1.15em .55em;font:600 clamp(.8rem,.5rem + .5vw,.98rem)/1.2 var(--font);text-transform:uppercase;letter-spacing:.01em;color:var(--ink);white-space:nowrap;text-align:left;box-shadow:0 6px 16px -8px #1a1c1e55}
+.fo-c b{display:block;font-weight:800}.fo-c small{display:block;font:500 .72em/1.2 var(--font);text-transform:none;letter-spacing:0;opacity:.82;margin-top:.1em}
+.fo-c.fk-pv{background:#6d73c2;color:#fff}.fo-c.fk-po{background:#f79e33}.fo-c.fk-pgd{background:#2d7a3e;color:#fff}.fo-c.fk-pb{background:#508ccc}
+.fo-c.fk-py{background:var(--c-gold)}.fo-c.fk-pn{background:#272b69;color:#fff}.fo-c.fk-pg{background:#4ebf5b}.fo-c.fk-pb2{background:#508ccc}
+.fo-c.fk-pr{background:#e85338}.fo-c.fk-po2{background:#f79e33}
+/* drift: each pill wanders on its own slow loop */
+@keyframes foPill{0%,100%{translate:0 0}25%{translate:calc(var(--fx) * .55) var(--fu)}50%{translate:var(--fx) calc(var(--fu) * .3)}75%{translate:calc(var(--fx) * .3) var(--fd)}}
+.fo-c{animation:foPill var(--fdur,9.5s) ease-in-out var(--fdel,0s) infinite}
+.fo-p1{left:30%;top:16%;--fx:6px;--fu:-12px;--fd:8px;--fdur:9.5s;--fdel:-1.2s}
+.fo-p2{left:12%;top:27%;--fx:-8px;--fu:-10px;--fd:10px;--fdur:8.2s;--fdel:-3.4s}
+.fo-p3{left:6%;top:50%;--fx:7px;--fu:-13px;--fd:13px;--fdur:10.7s;--fdel:-.5s}
+.fo-p4{left:55%;top:13%;--fx:5px;--fu:-13px;--fd:2px;--fdur:9s;--fdel:-2.2s}
+.fo-p5{right:7%;top:47%;--fx:-6px;--fu:-11px;--fd:11px;--fdur:10.2s;--fdel:-4.1s}
+.fo-p6{right:13%;top:23%;--fx:7px;--fu:-10px;--fd:10px;--fdur:8.8s;--fdel:-1.8s}
+.fo-p7{left:14%;top:73%;--fx:8px;--fu:-3px;--fd:13px;--fdur:9.9s;--fdel:-2.9s}
+.fo-p8{left:37%;top:81%;--fx:-5px;--fu:-13px;--fd:13px;--fdur:11s;--fdel:-.9s}
+.fo-p9{right:30%;top:77%;--fx:5px;--fu:-2px;--fd:13px;--fdur:8.6s;--fdel:-3.8s}
+.fo-p10{right:11%;top:69%;--fx:6px;--fu:-12px;--fd:8px;--fdur:10.4s;--fdel:-2.4s}
+@media(prefers-reduced-motion:reduce){.fo-c{animation:none}}
+/* phones / tablets (not pinned): the pills wrap in a loose cluster under the line */
+@media(max-width:900px){
+  .tour:not(.ft-pinned) .ft-out{display:flex;flex-direction:column;align-items:center;padding-top:clamp(40px,8vw,64px);padding-bottom:clamp(40px,8vw,64px)}
+  .fo-cs{position:relative;inset:auto;order:3;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem .55rem;margin-top:clamp(20px,5vw,30px);max-width:32rem;z-index:2}
+  .fo-c{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;font-size:.8rem;animation:none}
+}
+
+/* closing bridge: doodles */
+.fo-dd{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0}
+.dd{position:absolute;width:clamp(30px,3.6vw,56px);height:auto;fill:none;stroke:#f49426;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:ddF 7s ease-in-out infinite}
+.dd.d1,.dd.d9{fill:#f4942633}.dd.d2,.dd.d4,.dd.d7{stroke:#272b69}.dd.d3,.dd.d8{stroke:#508ccc}.dd.d6{stroke:#e0a21a;fill:#ffd18466}
+.d1{left:23%;top:36%;rotate:-8deg}.d2{left:3%;top:10%}.d3{left:44%;top:6%;width:clamp(36px,4vw,62px)}
+.d4{right:3%;top:8%}.d5{right:22%;top:57%}.d6{left:26%;top:62%}.d7{right:3%;top:80%}
+.d8{left:60%;top:88%;width:clamp(60px,7vw,110px)}.d9{right:33%;top:12%;width:clamp(20px,2.4vw,34px)}
+.d2{animation-delay:-1s}.d3{animation-delay:-2.5s}.d4{animation-delay:-4s}.d5{animation-delay:-5.5s}.d6{animation-delay:-3s}.d7{animation-delay:-6s}
+@keyframes ddF{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@media(prefers-reduced-motion:reduce){.dd{animation:none}}
+@media(max-width:900px){.fo-dd .d1,.fo-dd .d5,.fo-dd .d6,.fo-dd .d9,.fo-dd .d8{display:none}.fo-c{text-align:center}.fo-dd{opacity:1!important}}
+@media(max-width:900px){.fo-dd .d2,.fo-dd .d3,.fo-dd .d4{display:none}.fo-dd .d7{top:auto;bottom:6%}}
+
+/* bridge pills: hover / tap stops that pill's float and a deeper shade of its colour grows in from the centre */
+.fo-c{pointer-events:auto;cursor:pointer;isolation:isolate;overflow:hidden;--fill:#e07f10;--fc:var(--ink);transition:color .35s ease,box-shadow .3s ease,scale .3s ease}
+.fo-c:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--fill);clip-path:circle(0% at 50% 50%);transition:clip-path .55s cubic-bezier(.2,.7,.2,1)}
+.fo-c.fk-pv{--fill:#474da0;--fc:#fff}.fo-c.fk-po,.fo-c.fk-po2{--fill:#e07f10;--fc:#fff}.fo-c.fk-pgd{--fill:#1c5429;--fc:#fff}
+.fo-c.fk-pb,.fo-c.fk-pb2{--fill:#2f6db3;--fc:#fff}.fo-c.fk-py{--fill:#eab000;--fc:var(--ink)}.fo-c.fk-pn{--fill:#12154a;--fc:#fff}
+.fo-c.fk-pg{--fill:#2f9a3c;--fc:#fff}.fo-c.fk-pr{--fill:#c43a21;--fc:#fff}
+.fo-c:hover,.fo-c.on{animation-play-state:paused;scale:1.06;color:var(--fc);box-shadow:0 12px 22px -10px #1a1c1e77}
+.fo-c:hover:before,.fo-c.on:before{clip-path:circle(75% at 50% 50%)}
+@media(prefers-reduced-motion:reduce){.fo-c:before{transition:none}}
