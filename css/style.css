@@ -353,7 +353,7 @@ h2{font-size:clamp(44px,5.6vw,84px)}
   .foot-panel{padding:48px 24px 24px;border-radius:40px}
   .foot-main{grid-template-columns:minmax(0,1fr);gap:48px;min-height:0}
   .foot-reach,.foot-nav{justify-content:flex-start}
-  .foot-logo{width:240px}
+  .foot-logo{width:240px;max-width:100%}
 }
 
 /* ---------- hero entrance initial state ---------- */
