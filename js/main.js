@@ -51,9 +51,19 @@
   ScrollTrigger.create({ trigger: '#cta', start: 'top 70%', onToggle: s => s.isActive && setActive(null) });
   addEventListener('resize', () => moveInd(links.find(l => l.dataset.s === active)));
 
-  // the floating "Built by Rooman" badge steps aside over the footer (it would cover "Back to top" and the footer links on phones)
-  const badge = document.querySelector('.built-by');
-  if (badge) ScrollTrigger.create({ trigger: '#footer', start: 'top bottom-=60', onToggle: s => badge.classList.toggle('away', s.isActive) });
+  // the floating "Built by Rooman" badge rides up at the end of the page to stay 14px inside the dark footer panel,
+  // clear of the legal links (the badge comes after the scripts in the page, so wait for it)
+  addEventListener('DOMContentLoaded', () => {
+    const badge = $('.built-by'), panel = $('.foot-panel');
+    if (!badge || !panel) return;
+    const place = () => {
+      badge.style.bottom = '';
+      const base = parseFloat(getComputedStyle(badge).bottom);
+      badge.style.bottom = Math.max(base, innerHeight - panel.getBoundingClientRect().bottom + 14) + 'px';
+    };
+    ['scroll', 'resize', 'load'].forEach(e => addEventListener(e, place, { passive: true }));
+    place();
+  });
 
   /* ---------- animated section navigation ---------- */
   function targetY(id) {

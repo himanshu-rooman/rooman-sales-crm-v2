@@ -345,8 +345,26 @@ h2{font-size:clamp(44px,5.6vw,84px)}
 @media(min-width:1280px){.foot-grid{grid-template-columns:repeat(10,auto);column-gap:20px}}
 @media(max-width:359px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
 .wordmark{width:100%;margin:48px 0 24px;fill:#2e3030;stroke:#2e3030;stroke-width:16;paint-order:stroke}
-.foot-bottom{display:flex;flex-wrap:wrap}
-.footer .foot-bottom p{font:14px/22px var(--font);color:#a9aaa7}
+/* light strip under the panel: copyright left, legal links right, with a notched tab between them on wide screens */
+.foot-strip{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 16px;margin:20px 0 0;font-size:16px;line-height:19.2px;color:#1a1c1e}
+.footer .foot-strip p{margin:0;color:#1a1c1e}
+.foot-copy span{font-weight:600}
+.foot-notch{display:none}
+.foot-legal{display:flex;gap:24px;justify-self:end;text-transform:uppercase}
+.foot-legal a{display:inline-block;padding:3px 0;margin:-3px 0;color:#1a1c1e;white-space:nowrap;text-decoration:none;transition:opacity .2s}.foot-legal a:hover{opacity:.7}
+@media(max-width:599px){
+  .foot-strip{font-size:13px;line-height:18px}
+  .foot-copy span{display:block}
+  .foot-legal{flex-direction:column;align-items:flex-end;gap:8px}
+}
+@media(min-width:1024px){
+  .foot-strip{grid-template-columns:minmax(18.5em,1fr) minmax(0,844px) minmax(18.5em,1fr);gap:0;margin-top:12px;padding:0 16px}
+  .foot-copy{white-space:nowrap}
+  .foot-notch{display:block;position:relative;align-self:stretch;pointer-events:none}
+  .foot-notch>div{position:absolute;left:0;right:0;bottom:.5px;display:flex;height:39px;color:#1a1c1e}
+  .foot-notch svg{display:block;flex:none}.foot-notch svg:last-child{transform:scaleX(-1)}
+  .foot-notch i{flex:1;margin:0 -1px;background:currentColor}
+}
 @media(max-width:1023px){
   .footer{padding:15px 30px 31px}
   .foot-tab{width:min(280px,calc(100% - 160px))}.foot-top{width:180px;height:34px}
