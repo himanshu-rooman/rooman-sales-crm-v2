@@ -101,9 +101,7 @@ body{background:#fafafa}
 /* ---------- footer: dark, with small colour accents and hover states (logo untouched) ---------- */
 .fc h3:before{content:'';display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.55rem;background:var(--c-orange)}
 .fc:nth-child(2) h3:before{background:var(--c-blue)}.fc:nth-child(3) h3:before{background:var(--c-purple)}
-.fc:nth-child(4) h3:before{background:var(--c-green)}.fc:nth-child(5) h3:before{background:var(--c-red)}
 .fc:nth-child(1) a:hover{color:var(--c-orange)}.fc:nth-child(2) a:hover{color:#8fb9e6}.fc:nth-child(3) a:hover{color:#a9aae0}
-.fc:nth-child(4) a:hover{color:#6fc08a}.fc:nth-child(5) a:hover{color:#f08a6f}
 
 
 /* key phrases sit in a yellow box instead of an underline (tour heading, intelligence heading, closing line) */
@@ -156,8 +154,6 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
 /* closing: fine dot texture on the golden panel */
 .closing-panel{background-image:radial-gradient(#1a1c1e12 1px,transparent 1.4px),linear-gradient(135deg,var(--c-gold),#fbc94a 55%,#f7b23b);background-size:22px 22px,auto}
 
-/* footer: a soft warm glow at the top edge */
-.footer{background-image:radial-gradient(40rem 12rem at 50% 0,#f494261f,transparent 70%)}
 
 
 /* ---------- phones: Who it's for is a compact stacked block (no pin), Ask CRM never overflows ---------- */
@@ -316,16 +312,14 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
 .ft-cnt{font:700 .95rem/1 var(--font);min-width:3.4rem;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
 .btn-a.ghost{text-decoration:none}
 
-/* NAV + FOOTER "CRM" mark: same height as the Rooman wordmark, in the logo's navy (footer: white on charcoal) */
+/* NAV "CRM" mark: same height as the Rooman wordmark, in the logo's navy */
 .brand-crm{font:800 1.7rem/1 var(--font);font-stretch:84%;letter-spacing:.01em;color:#2a2d6e}
 .brand-sep{height:1.9rem}
 @media(max-width:420px){.brand-crm{font-size:1.7rem}.brand-sep{height:1.8rem}}
-.foot-brand b{font-size:clamp(40px,3.65vw,56px);font-stretch:84%;font-weight:800;line-height:1;letter-spacing:.01em}
 
 /* flat backgrounds after the FAQ: no gradients */
 .faq,.teams{background:#fafafa}
 .closing-panel{background:var(--c-gold);background-image:none}
-.footer{background-image:none}
 .closing-panel:before,.closing-panel:after{display:none}
 
 /* TOUR call-outs: visible again, each tied to its target with a ring and a line */
@@ -336,17 +330,12 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
 .ft-ring{position:absolute;z-index:3;pointer-events:none;border:2px solid var(--c-orange);border-radius:10px;opacity:0;box-shadow:0 0 0 0 rgba(244,148,38,.45)}
 @media(max-width:700px){.ft-call,.ft-link,.ft-ring{display:none!important}}
 
-/* FOOTER: four columns like rooman.com (Sales CRM, ecosystem, navigation, contact) + legal links */
-.foot-cols{grid-template-columns:1fr 1fr 1fr 1.25fr}
 .foot-legal{display:flex;gap:1.4rem}
 .foot-legal a{color:#a9aaa7;text-decoration:none;transition:color .2s}.foot-legal a:hover{color:var(--c-gold)}
-@media(max-width:860px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-contact{grid-column:auto}}
-@media(max-width:700px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-contact{grid-column:1/-1}}
 .foot-bottom{justify-content:flex-start;gap:.5rem 2rem}
 
 /* "CRM" sits level with the ROOMAN letters (the logo image has the tagline underneath, so its centre is lower than the wordmark's centre) */
 .brand-crm,.brand-sep{position:relative;top:-4px}
-.foot-brand b{position:relative;top:clamp(-7.4px,-.473vw,-5.2px)}
 .brand-crm{font-size:1.52rem}
 @media(max-width:420px){.brand-crm{font-size:1.4rem}}
 .brand-crm{top:-6px}
