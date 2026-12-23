@@ -447,3 +447,7 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
 .fo-c:hover,.fo-c.on{animation-play-state:paused;scale:1.06;color:var(--fc);box-shadow:0 12px 22px -10px #1a1c1e77}
 .fo-c:hover:before,.fo-c.on:before{clip-path:circle(75% at 50% 50%)}
 @media(prefers-reduced-motion:reduce){.fo-c:before{transition:none}}
+
+/* nav CRM: same weight as the ROOMAN wordmark (the logo's strokes are heavier than plain Anton) */
+.brand-crm{-webkit-text-stroke:.5px #2a2d6e;paint-order:stroke fill;letter-spacing:.03em;font-size:22.2px}
+@media(max-width:420px){.brand-crm{-webkit-text-stroke:.4px #2a2d6e;font-size:19px}}
