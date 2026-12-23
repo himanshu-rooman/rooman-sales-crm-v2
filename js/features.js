@@ -314,7 +314,8 @@
   RS.tourSplit = SPLIT;
   let ftST = null, scrollSlot = -1;
   const tourEl = document.getElementById('tour');
-  const outEl = $('#tourBridge'), grid = $('.ft-grid');
+  const outEl = $('#tourBridge'), grid = $('.ft-grid'), chips = $$('.fo-c', outEl);
+  chips.forEach(c => c.addEventListener('click', () => { const on = c.classList.contains('on'); chips.forEach(x => x.classList.remove('on')); c.classList.toggle('on', !on); }));   // touch: tap holds a pill still and fills it
   const seg = (t, a, b) => RS.clamp((t - a) / (b - a), 0, 1);
   function applyOut(t) {                                  // t: 0..1 through the pin. The tour fades out, then the closing line appears.
     const g = seg(t, 0, .35);
@@ -325,6 +326,11 @@
     gsap.set('.fo-b', { opacity: b, y: (1 - b) * 18 });
     $('.fo-b .mk').style.setProperty('--mk', m);
     gsap.set('.fo-p', { opacity: p, y: (1 - p) * 14 });
+    gsap.set('.fo-bg', { opacity: seg(t, .15, .4) }); gsap.set('.fo-dd', { opacity: seg(t, .35, .6) });         // the hero's grey waves come up behind the closing line
+    chips.forEach((c, i) => {                             // the ten AI agents pop in one after another around it
+      const k = seg(t, .42 + i * .03, .56 + i * .03);
+      gsap.set(c, { opacity: k, scale: .6 + k * .4 });
+    });
     outEl.style.visibility = t > 0 ? 'visible' : 'hidden';
   }
   function go(k) { select(k, true); touch(); }       // stage clicks never move the page
@@ -404,10 +410,12 @@
   }
   // content animations only start while the section is on screen
   ScrollTrigger.create({
-    trigger: '#tour', start: 'top 70%', end: 'bottom 20%',
+    trigger: '#tour', start: 'top 85%', end: 'bottom 20%',
     onToggle: s => { inView = s.isActive; if (s.isActive && auto && !resumeT) schedule(dwell(cur)); else if (!s.isActive) { clearTimeout(tick); tick = null; } sync(); anim && (inView ? anim.play() : anim.pause()); }
   });
   if (!inView) anim && anim.pause(0);   // only hold the first module back if the section is not already on screen
+  // jumping here from a link (Explore CRM, nav): start the screen now and skip its empty first frames, so it is already filled in when the glide lands
+  RS.tourPrime = () => { if (!anim || RS.reduce) return; if (anim.time() < .9) anim.time(.9); anim.play(); };
 
   // module links elsewhere on the page (footer) open the matching stage and module
   document.addEventListener('click', e => {
@@ -425,12 +433,15 @@
     if (RS.reduce) mkEl.style.setProperty('--mk', 1);
     else {
       gsap.set(['.fo-l', '.fo-b', '.fo-p'], { opacity: 0, y: 18 });
+      gsap.set('.fo-dd', { opacity: 0 });
       const o = { m: 0 };
       gsap.timeline({ scrollTrigger: { trigger: outEl, start: 'top 80%', once: true } })
         .to('.fo-l', { opacity: 1, y: 0, duration: .7, ease: 'power3.out' })
         .to('.fo-b', { opacity: 1, y: 0, duration: .7, ease: 'power3.out' }, .2)
         .to(o, { m: 1, duration: .8, ease: 'power3.inOut', onUpdate: () => mkEl.style.setProperty('--mk', o.m) }, .6)
-        .to('.fo-p', { opacity: 1, y: 0, duration: .7, ease: 'power3.out' }, .8);
+        .to('.fo-p', { opacity: 1, y: 0, duration: .7, ease: 'power3.out' }, .8)
+        .to('.fo-dd', { opacity: 1, duration: .8 }, .5)
+        .fromTo(chips, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .5, stagger: .06, ease: 'back.out(1.8)' }, .9);
     }
   }
   // reveal (unpinned layouts only: when pinned, the section is already in place and nothing should move)
