@@ -99,7 +99,6 @@ body{background:#fafafa}
 .closing .btn-ghost{border-color:var(--c-charcoal);color:var(--c-charcoal)}.closing .btn-ghost:hover{background:var(--c-charcoal);color:#fff}
 
 /* ---------- footer: dark, with small colour accents and hover states (logo untouched) ---------- */
-.fc h3:before{content:'';display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.55rem;background:var(--c-orange)}
 .fc a:hover{color:var(--c-orange)}
 
 

@@ -318,7 +318,7 @@ h2{font-size:clamp(44px,5.6vw,84px)}
 .foot-git{display:inline-block;margin-top:24px;padding:2px 0 4px;border-bottom:1px solid #fff;font:400 17px/17px var(--font);letter-spacing:-.01em;text-transform:uppercase;color:#fff;transition:opacity .2s}
 .foot-soc{display:flex;flex-wrap:wrap;gap:20px;list-style:none;margin:32px 0 0;padding:0}
 .foot-soc a{display:flex;transition:opacity .2s}.foot-soc img{display:block;width:24px;height:24px}
-.footer .foot-reach h2,.footer .foot-nav h2,.footer .foot-eco h2{margin:0;font:300 24px/34px var(--font);font-stretch:98%;letter-spacing:.01em;text-transform:uppercase;color:#fff}
+.footer .foot-reach h2,.footer .foot-nav h2,.footer .foot-eco h2,.footer .fc h2{margin:0;font:300 24px/34px var(--font);font-stretch:98%;letter-spacing:.01em;text-transform:uppercase;color:#fff}
 .footer .foot-hq{margin:24px 0 0;font:600 15px/21px var(--font);color:#fff}
 .foot-reach address{margin-top:8px;font:400 14px/18px var(--font);font-style:normal;color:#ffffffbf}
 .foot-contact{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:16px;font-size:15px;line-height:22.5px}
@@ -333,7 +333,7 @@ h2{font-size:clamp(44px,5.6vw,84px)}
 .foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:48px;padding-top:40px;border-top:1px solid #ffffff26}
 /* wide screens: lower columns sit under the three upper ones (logo, Reach out, Navigation) */
 @media(min-width:1024px){.foot-who{display:flex;justify-content:center}.foot-who>div{width:216px}.foot-who li{white-space:nowrap}.foot-cols .fc{justify-self:end;min-width:194px}}
-.fc h3{font:700 13px var(--font);letter-spacing:.14em;text-transform:uppercase;color:#f49426;line-height:34px;margin:0 0 20px}
+.footer .fc h2{margin-bottom:20px}
 .fc ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .fc a{display:inline-flex;align-items:center;min-height:30px;font-size:15px;color:#e6e3d3;transition:color .2s}
 .wordmark{width:100%;margin:48px 0 24px;fill:#2e3030;stroke:#2e3030;stroke-width:16;paint-order:stroke}
