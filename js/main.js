@@ -52,8 +52,13 @@
   addEventListener('resize', () => moveInd(links.find(l => l.dataset.s === active)));
 
   // the floating "Built by Rooman" badge steps aside over the footer (it would cover "Back to top" and the footer links on phones)
-  const badge = document.querySelector('.built-by');
-  if (badge) ScrollTrigger.create({ trigger: '#footer', start: 'top bottom-=60', onToggle: s => badge.classList.toggle('away', s.isActive) });
+  const footEl = document.getElementById('footer');
+  let badge = null;
+  const chk = () => {
+    badge = badge || document.querySelector('.built-by');   // the badge sits after the scripts in the page, so it is looked up on first use
+    if (badge && footEl) badge.classList.toggle('away', footEl.getBoundingClientRect().top < innerHeight - 60);   // plain check: the footer is taller than the screen, so a scroll trigger ending below the page never fired
+  };
+  addEventListener('scroll', chk, { passive: true }); addEventListener('resize', chk); addEventListener('load', chk);
 
   /* ---------- animated section navigation ---------- */
   function targetY(id) {
@@ -76,7 +81,7 @@
     if (RS.reduce || dist < 4) { scrollTo(0, y); RS.teams && RS.teams.setNavigating(false); id === 'teams' && RS.teams.captureHere(); return; }
     navTween = gsap.to(window, {
       scrollTo: { y, autoKill: true }, duration: RS.clamp(.5 + dist / 6000, .6, 1.2), ease: 'power3.inOut', overwrite: true,
-      onComplete: () => { RS.teams && RS.teams.setNavigating(false); if (id === 'teams') RS.teams.captureHere(); },
+      onComplete: () => { id === 'tour' && RS.tourLanded && RS.tourLanded(); RS.teams && RS.teams.setNavigating(false); if (id === 'teams') RS.teams.captureHere(); },
       onInterrupt: () => { RS.teams && RS.teams.setNavigating(false); }
     });
     history.replaceState(null, '', id === 'home' ? location.pathname : '#' + id);
