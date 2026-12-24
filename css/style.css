@@ -345,8 +345,26 @@ h2{font-size:clamp(44px,5.6vw,84px)}
 @media(min-width:1280px){.foot-grid{grid-template-columns:repeat(10,auto);column-gap:20px}}
 @media(max-width:359px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
 .wordmark{width:100%;margin:48px 0 24px;fill:#2e3030;stroke:#2e3030;stroke-width:16;paint-order:stroke}
-.foot-bottom{display:flex;flex-wrap:wrap}
-.footer .foot-bottom p{font:14px/22px var(--font);color:#a9aaa7}
+/* light strip under the panel: copyright left, legal links right, with a notched tab between them on wide screens */
+.foot-strip{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 16px;margin:20px 0 0;font-size:16px;line-height:19.2px;color:#1a1c1e}
+.footer .foot-strip p{margin:0;color:#1a1c1e}
+.foot-copy span{font-weight:600}
+.foot-notch{display:none}
+.foot-legal{display:flex;gap:24px;justify-self:end;text-transform:uppercase}
+.foot-legal a{display:inline-block;padding:3px 0;margin:-3px 0;color:#1a1c1e;white-space:nowrap;text-decoration:none;transition:opacity .2s}.foot-legal a:hover{opacity:.7}
+@media(max-width:599px){
+  .foot-strip{font-size:13px;line-height:18px}
+  .foot-copy span{display:block}
+  .foot-legal{flex-direction:column;align-items:flex-end;gap:8px}
+}
+@media(min-width:1024px){
+  .foot-strip{grid-template-columns:minmax(18.5em,1fr) minmax(0,844px) minmax(18.5em,1fr);gap:0;margin-top:12px;padding:0 16px}
+  .foot-copy{white-space:nowrap}
+  .foot-notch{display:block;position:relative;align-self:stretch;pointer-events:none}
+  .foot-notch>div{position:absolute;left:0;right:0;bottom:.5px;display:flex;height:39px;color:#1a1c1e}
+  .foot-notch svg{display:block;flex:none}.foot-notch svg:last-child{transform:scaleX(-1)}
+  .foot-notch i{flex:1;margin:0 -1px;background:currentColor}
+}
 @media(max-width:1023px){
   .footer{padding:15px 30px 31px}
   .foot-tab{width:min(280px,calc(100% - 160px))}.foot-top{width:180px;height:34px}
@@ -453,11 +471,16 @@ h2{font-size:clamp(44px,5.6vw,84px)}
   .av-bar{padding:7px}
 }
 
-/* floating "Built by Rooman" badge */
-.built-by{position:fixed;right:clamp(10px,1.6vw,22px);bottom:clamp(10px,1.8vw,22px);z-index:60;display:flex;align-items:center;gap:9px;padding:9px 16px 9px 18px;background:#fff;border-radius:99px;box-shadow:0 8px 26px #0000001f,0 2px 6px #0000000d;color:#454c63;font:500 14px/1 var(--dm,Poppins,sans-serif);text-decoration:none;transition:transform .3s,box-shadow .3s}
+/* floating "Built by Rooman" badge: all of its styles live here; js/main.js raises it at the end of the page */
+.built-by{position:fixed;right:clamp(10px,1.6vw,22px);bottom:clamp(10px,1.8vw,22px);z-index:60;display:flex;align-items:center;gap:9px;padding:9px 16px 9px 18px;background:#fff;border-radius:99px;box-shadow:0 8px 26px #0000001f,0 2px 6px #0000000d;color:#454c63;font:500 14px/1 var(--font);text-decoration:none;transition:transform .3s,box-shadow .3s}
 .built-by img{display:block;height:25px;width:auto}
 .built-by:hover{transform:translateY(-2px);box-shadow:0 12px 30px #00000029}
-@media(max-width:760px){.built-by{padding:7px 12px 7px 14px;font-size:12px;gap:7px}.built-by img{height:20px}}
+@media(max-width:900px){.built-by{transform:scale(.88);transform-origin:right bottom}}
+@media(max-width:760px){
+  .built-by{right:8px;bottom:8px;gap:0;padding:6px 10px;font-size:12px;opacity:.94}
+  .built-by,.built-by:hover{transform:none}
+  .built-by span{display:none}.built-by img{height:17px}
+}
 
 /* ---------- product tour: one CRM window, six stages ---------- */
 .anchor{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none}

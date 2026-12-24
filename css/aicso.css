@@ -220,7 +220,6 @@ h1 .mk-t,h2 .mk-t{font-weight:inherit}
 .cl-btns{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;position:relative;z-index:2}
 .closing .btn{padding:0 1.75rem}
 .closing .btn-ghost{padding:0 calc(1.75rem - 2px)}
-.built-by{font-family:var(--font)}
 
 /* ---------- hero entrance initial state (replaces the old per-line mask) ---------- */
 .js:not(.reduce) .hero h1 .wi{visibility:hidden}

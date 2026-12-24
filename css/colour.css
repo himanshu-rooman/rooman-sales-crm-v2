@@ -159,7 +159,6 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
   .in-ask{grid-template-columns:minmax(0,1fr)}
   .in-ask>*,.ask-l,.ask-r{min-width:0}
   .ask-l p{max-width:none}
-  .built-by{transform:scale(.88);transform-origin:right bottom}
 }
 @media(max-width:380px){
   .in-ask{padding:18px 16px}
@@ -229,11 +228,6 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
   .mv{padding:6px!important;min-height:44px!important;font-size:9.5px!important}.m-big{font-size:18px!important}
   .in-ask{margin-top:10px!important;padding:10px 14px!important;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)!important;gap:10px!important}
 }
-@media(max-width:760px){
-  .built-by{transform:none!important;padding:6px 10px!important;gap:0!important;opacity:.94}
-  .built-by span{display:none}.built-by img{height:17px!important}
-  .built-by{right:8px;bottom:8px}
-}
 
 /* hub: smaller, no outer rings, just the active agent */
 .in-hub{margin:-40px 0 0 -40px!important}
@@ -283,10 +277,8 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
 .brand-crm{background:none;padding:0;border-radius:0;font:800 clamp(1.25rem,1.1rem + .5vw,1.6rem)/1 var(--font);font-stretch:100%;letter-spacing:.02em;color:var(--ink)}
 @media(max-width:420px){.brand{gap:.6rem}.brand-sep{height:1.4rem}.brand-crm{font-size:1.1rem;padding:0}}
 
-/* comfortable touch targets; badge steps aside over the footer */
+/* comfortable touch targets */
 .brand{min-height:2.75rem}
-.built-by{transition:opacity .3s,transform .3s}
-.built-by.away{opacity:0;pointer-events:none;transform:translateY(10px)}
 @media(pointer:coarse){
   .st-m{min-height:2.5rem;padding-top:.5rem;padding-bottom:.5rem}
   .tr-b{min-width:2.75rem;min-height:2.75rem;justify-content:center}
@@ -326,9 +318,6 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
 .ft-ring{position:absolute;z-index:3;pointer-events:none;border:2px solid var(--c-orange);border-radius:10px;opacity:0;box-shadow:0 0 0 0 rgba(244,148,38,.45)}
 @media(max-width:700px){.ft-call,.ft-link,.ft-ring{display:none!important}}
 
-.foot-legal{display:flex;gap:1.4rem}
-.foot-legal a{color:#a9aaa7;text-decoration:none;transition:color .2s}.foot-legal a:hover{color:var(--c-gold)}
-.foot-bottom{justify-content:flex-start;gap:.5rem 2rem}
 
 /* "CRM" sits level with the ROOMAN letters (the logo image has the tagline underneath, so its centre is lower than the wordmark's centre) */
 .brand-crm,.brand-sep{position:relative;top:-4px}
