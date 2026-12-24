@@ -159,7 +159,6 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
   .in-ask{grid-template-columns:minmax(0,1fr)}
   .in-ask>*,.ask-l,.ask-r{min-width:0}
   .ask-l p{max-width:none}
-  .built-by{transform:scale(.88);transform-origin:right bottom}
 }
 @media(max-width:380px){
   .in-ask{padding:18px 16px}
@@ -228,11 +227,6 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
   .in-card>p{font-size:10px!important;line-height:1.3!important}
   .mv{padding:6px!important;min-height:44px!important;font-size:9.5px!important}.m-big{font-size:18px!important}
   .in-ask{margin-top:10px!important;padding:10px 14px!important;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)!important;gap:10px!important}
-}
-@media(max-width:760px){
-  .built-by{transform:none!important;padding:6px 10px!important;gap:0!important;opacity:.94}
-  .built-by span{display:none}.built-by img{height:17px!important}
-  .built-by{right:8px;bottom:8px}
 }
 
 /* hub: smaller, no outer rings, just the active agent */
