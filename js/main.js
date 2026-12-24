@@ -86,7 +86,7 @@
     if (RS.reduce || dist < 4) { scrollTo(0, y); RS.teams && RS.teams.setNavigating(false); id === 'teams' && RS.teams.captureHere(); return; }
     navTween = gsap.to(window, {
       scrollTo: { y, autoKill: true }, duration: RS.clamp(.5 + dist / 6000, .6, 1.2), ease: 'power3.inOut', overwrite: true,
-      onComplete: () => { RS.teams && RS.teams.setNavigating(false); if (id === 'teams') RS.teams.captureHere(); },
+      onComplete: () => { id === 'tour' && RS.tourLanded && RS.tourLanded(); RS.teams && RS.teams.setNavigating(false); if (id === 'teams') RS.teams.captureHere(); },
       onInterrupt: () => { RS.teams && RS.teams.setNavigating(false); }
     });
     history.replaceState(null, '', id === 'home' ? location.pathname : '#' + id);

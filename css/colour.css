@@ -436,3 +436,41 @@ html{scrollbar-width:thin;scrollbar-color:#c4c3bd #fafafa}
 .fo-c:hover,.fo-c.on{animation-play-state:paused;scale:1.06;color:var(--fc);box-shadow:0 12px 22px -10px #1a1c1e77}
 .fo-c:hover:before,.fo-c.on:before{clip-path:circle(75% at 50% 50%)}
 @media(prefers-reduced-motion:reduce){.fo-c:before{transition:none}}
+
+/* nav CRM: same weight as the ROOMAN wordmark (the logo's strokes are heavier than plain Anton) */
+.brand-crm{-webkit-text-stroke:.5px #2a2d6e;paint-order:stroke fill;letter-spacing:.03em;font-size:22.2px}
+@media(max-width:420px){.brand-crm{-webkit-text-stroke:.4px #2a2d6e;font-size:19px}}
+
+/* tablets / phones: leave room under the CRM window for the arrows and counter */
+@media(max-width:900px){.tour .ft-grid{padding-bottom:64px}}
+/* very narrow phones: logo, CRM and Login must not collide */
+@media(max-width:360px){
+  .brand{gap:.4rem}.brand img{width:80px!important}.brand-sep{height:1.2rem}
+  .brand-crm{font-size:15.8px;top:-2.6px;-webkit-text-stroke:.35px #2a2d6e}
+  .btn-nav{padding:.5rem .85rem;font-size:.78rem}
+  .nav-r{gap:.3rem}
+}
+
+/* hero tiles: agent-pill colours with white icons */
+.hchip{background:var(--tb,#f79e33)}
+.hchip svg{stroke:#fff}
+.hchip.hc1{--tb:#f79e33}.hchip.hc2{--tb:#508ccc}.hchip.hc3{--tb:#6d73c2}.hchip.hc4{--tb:#272b69}.hchip.hc5{--tb:#2d7a3e}.hchip.hc6{--tb:#e85338}
+
+/* phones: the same six hero tiles as desktop, packed into the band above the headline */
+@media(max-width:900px){
+  .hchip.hc3,.hchip.hc4,.hchip.hc5,.hchip.hc6{display:grid}
+  .hchip{width:2.3rem;height:2.3rem;border-radius:.75rem}
+  .hchip svg{width:1.1rem;height:1.1rem}
+  .hchip.hc1{left:5%;top:calc(var(--bar) + .7rem);right:auto}
+  .hchip.hc6{left:14%;top:calc(var(--bar) + 3.2rem);right:auto;width:2.1rem;height:2.1rem}
+  .hchip.hc5{left:47%;top:calc(var(--bar) + .6rem);right:auto;width:2.1rem;height:2.1rem}
+  .hchip.hc3{left:66%;top:calc(var(--bar) + 3.7rem);right:auto}
+  .hchip.hc2{right:5%;top:calc(var(--bar) + 1.2rem);left:auto}
+  .hchip.hc4{left:27%;top:calc(var(--bar) + 1.3rem);right:auto;width:2.1rem;height:2.1rem}
+}
+@media(max-width:900px) and (max-height:520px){.hchip.hc3,.hchip.hc4,.hchip.hc5,.hchip.hc6{display:none}}
+
+/* phones: the agent pills drift gently too (small amplitude so the cluster never collides) */
+@keyframes foPillS{0%,100%{translate:0 0}25%{translate:2px -4px}50%{translate:-2px -1px}75%{translate:1px 4px}}
+@media(max-width:900px){.fo-c{animation:foPillS var(--fdur,9s) ease-in-out var(--fdel,0s) infinite}}
+@media(max-width:900px) and (prefers-reduced-motion:reduce){.fo-c{animation:none}}

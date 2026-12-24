@@ -415,6 +415,7 @@
   });
   if (!inView) anim && anim.pause(0);   // only hold the first module back if the section is not already on screen
   // jumping here from a link (Explore CRM, nav): start the screen now and skip its empty first frames, so it is already filled in when the glide lands
+  RS.tourLanded = () => { if (auto && inView && !resumeT) schedule(dwell(cur)); };   // the glide has finished: give the first screen its full time
   RS.tourPrime = () => { if (!anim || RS.reduce) return; if (anim.time() < .9) anim.time(.9); anim.play(); };
 
   // module links elsewhere on the page (footer) open the matching stage and module
